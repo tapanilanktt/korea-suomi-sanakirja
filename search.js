@@ -1,5 +1,5 @@
 /**
- * Hangeul-jamo -hakumoottori ja pisteytys
+ * Hangeul-jamo -hakumoottori, pisteytys ja äänneavain-varahaku (Taso 1 + 2)
  */
 
 const JAMO_HANGUL_START = 0xAC00;
@@ -20,6 +20,54 @@ const JAMO_JONG = [
     'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ',
     'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'
 ];
+
+// --- Äänneavain-kartat (Taso 1 + Taso 2) ---
+// Taso 1: lähes identtiset vokaalit (ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅚ/ㅞ), 받침-neutralisaatio ja äänetön alku-ㅇ
+// Taso 2: konsonanttikolmikot ja läheiset vokaalit (ㅓ/ㅗ, ㅕ/ㅛ)
+const FUZZY_CHO_MAP = {
+    'ㄲ': 'ㄱ', 'ㅋ': 'ㄱ',
+    'ㄸ': 'ㄷ', 'ㅌ': 'ㄷ',
+    'ㅃ': 'ㅂ', 'ㅍ': 'ㅂ',
+    'ㅆ': 'ㅅ',
+    'ㅉ': 'ㅈ', 'ㅊ': 'ㅈ',
+    'ㅇ': '' // äänetön vain tavun alussa
+};
+
+const FUZZY_JUNG_MAP = {
+    'ㅐ': 'ㅔ', 'ㅒ': 'ㅖ',
+    'ㅙ': 'ㅞ', 'ㅚ': 'ㅞ',
+    'ㅓ': 'ㅗ', 'ㅕ': 'ㅛ'
+};
+
+const FUZZY_JONG_MAP = {
+    'ㄲ': 'ㄱ', 'ㅋ': 'ㄱ', 'ㄳ': 'ㄱ', 'ㄺ': 'ㄱ',
+    'ㄵ': 'ㄴ', 'ㄶ': 'ㄴ',
+    'ㅅ': 'ㄷ', 'ㅆ': 'ㄷ', 'ㅈ': 'ㄷ', 'ㅊ': 'ㄷ', 'ㅌ': 'ㄷ', 'ㅎ': 'ㄷ',
+    'ㄼ': 'ㄹ', 'ㄽ': 'ㄹ', 'ㄾ': 'ㄹ', 'ㅀ': 'ㄹ',
+    'ㄻ': 'ㅁ',
+    'ㅍ': 'ㅂ', 'ㅄ': 'ㅂ', 'ㄿ': 'ㅂ'
+    // ㅇ säilyy lopussa ng-äänteenä
+};
+
+// Yksittäisille (irtonaisille) jamoille ilman ㅇ:n poistoa
+const FUZZY_RAW_MAP = {
+    ...FUZZY_JUNG_MAP,
+    'ㄲ': 'ㄱ', 'ㅋ': 'ㄱ', 'ㄳ': 'ㄱ', 'ㄺ': 'ㄱ',
+    'ㄵ': 'ㄴ', 'ㄶ': 'ㄴ',
+    'ㄸ': 'ㄷ', 'ㅌ': 'ㄷ',
+    'ㄼ': 'ㄹ', 'ㄽ': 'ㄹ', 'ㄾ': 'ㄹ', 'ㅀ': 'ㄹ',
+    'ㄻ': 'ㅁ',
+    'ㅃ': 'ㅂ', 'ㅍ': 'ㅂ', 'ㅄ': 'ㅂ', 'ㄿ': 'ㅂ',
+    'ㅆ': 'ㅅ',
+    'ㅉ': 'ㅈ', 'ㅊ': 'ㅈ'
+};
+
+const FUZZY_MIN_NORMAL_RESULTS = 10;
+const MAX_DICT_FALLBACK_RESULTS = 20;
+const MAX_FUZZY_RESULTS = 20;
+
+// Tallentaa lasketut äänneavaimet kertaalleen muistiin (ei vaadi muutoksia app.js:ään)
+const fuzzyJamoCache = new WeakMap();
 
 /**
  * Purkaa korean sanan (enintään maxSyllables tavua) yksittäisiksi jamoiksi.
@@ -49,6 +97,59 @@ function decomposeToJamo(text, maxSyllables = 8) {
         }
     }
     return result;
+}
+
+/**
+ * Muuntaa korean sanan kanoniseksi äänneavaimeksi (Taso 1 + Taso 2).
+ * Esim. "떡볶이", "떡뽀끼" ja "떡뽀기" -> "ㄷㅗㄱㅂㅗㄱㅣ"
+ *
+ * @param {string} text         - Muunnettava teksti
+ * @param {number} maxSyllables - Enimmäismäärä merkkejä ilman välilyöntejä (oletus 12)
+ * @returns {string}            - Normalisoitu äänneavain
+ */
+function toFuzzyJamo(text, maxSyllables = 12) {
+    if (!text) return '';
+    let result = '';
+    let count = 0;
+
+    for (let i = 0; i < text.length && count < maxSyllables; i++) {
+        const ch = text[i];
+        if (/\s/.test(ch)) continue;
+
+        const code = ch.charCodeAt(0);
+        if (code >= JAMO_HANGUL_START && code <= JAMO_HANGUL_END) {
+            const offset = code - JAMO_HANGUL_START;
+            const jong = offset % 28;
+            const jung = Math.floor((offset / 28) % 21);
+            const cho  = Math.floor(offset / (28 * 21));
+
+            const c = JAMO_CHO[cho];
+            const j = JAMO_JUNG[jung];
+            const f = JAMO_JONG[jong];
+
+            result += (c in FUZZY_CHO_MAP ? FUZZY_CHO_MAP[c] : c);
+            result += (j in FUZZY_JUNG_MAP ? FUZZY_JUNG_MAP[j] : j);
+            if (f) {
+                result += (f in FUZZY_JONG_MAP ? FUZZY_JONG_MAP[f] : f);
+            }
+        } else {
+            result += (ch in FUZZY_RAW_MAP ? FUZZY_RAW_MAP[ch] : ch);
+        }
+        count++;
+    }
+    return result;
+}
+
+/**
+ * Palauttaa sanan välimuistitetun äänneavaimen.
+ */
+function getCachedFuzzyJamo(item) {
+    if (fuzzyJamoCache.has(item)) {
+        return fuzzyJamoCache.get(item);
+    }
+    const key = toFuzzyJamo((item.term || '').toLowerCase(), 12);
+    fuzzyJamoCache.set(item, key);
+    return key;
 }
 
 /**
@@ -118,6 +219,26 @@ function getMatchScore(item, q, qJamo, currentMode) {
 }
 
 /**
+ * Laskee äänneavain-varahaun osumapisteet yhdelle sanalle.
+ */
+function getFuzzyScore(item, qFuzzy, currentMode) {
+    const termFuzzy = getCachedFuzzyJamo(item);
+    if (!termFuzzy) return 0;
+
+    let baseScore = 0;
+    if (termFuzzy === qFuzzy) baseScore = 35;
+    else if (termFuzzy.startsWith(qFuzzy)) baseScore = 25;
+    else if (termFuzzy.includes(qFuzzy)) baseScore = 15;
+
+    if (baseScore === 0) return 0;
+
+    if (currentMode === 'food' && item.source === 'food') {
+        return baseScore + 1000;
+    }
+    return baseScore;
+}
+
+/**
  * Järjestää osumat ensin relevanssin, sitten korean aakkosjärjestyksen mukaan.
  */
 function sortMatches(matches) {
@@ -130,13 +251,15 @@ function sortMatches(matches) {
 
 /**
  * Suorittaa haun annetusta listasta ja palauttaa järjestetyn tuloslistan.
- * Ravintola-moodissa ('food') sanakirjahaku aktivoidaan vain jos ruokalajiosumia
- * on alle 10, ja silloinkin sanakirjasta otetaan enintään 20 parasta tulosta.
+ * - Ravintola-moodissa ('food') sanakirjahaku aktivoidaan vain jos ruokalajiosumia
+ *   on alle 10, ja silloinkin sanakirjasta otetaan enintään 20 parasta tulosta.
+ * - Jos normaaleja osumia on alle 10 ja hakusana sisältää hangeulia, ajetaan lisäksi
+ *   äänneavain-varahaku (Taso 1 + 2), jossa varaosumiin asetetaan isFuzzy: true.
  *
  * @param {Array}  list        - Hakulista
  * @param {string} rawQuery    - Käyttäjän syöttämä hakusana
  * @param {string} currentMode - 'dict' tai 'food'
- * @returns {Array}            - [{ item, score }, ...] järjestettynä
+ * @returns {Array}            - [{ item, score, isFuzzy? }, ...] järjestettynä
  */
 function runSearchQuery(list, rawQuery, currentMode) {
     const q = (rawQuery || '').trim().toLowerCase();
@@ -144,7 +267,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
 
     const qJamo = decomposeToJamo(q, 8);
 
-    // Normaali sanakirjamoodi: haetaan koko listasta
+    // Normaali sanakirjamoodi: haetaan ensin koko listasta
     if (currentMode !== 'food') {
         const matches = [];
         for (let i = 0; i < list.length; i++) {
@@ -154,7 +277,31 @@ function runSearchQuery(list, rawQuery, currentMode) {
                 matches.push({ item, score });
             }
         }
-        return sortMatches(matches);
+        sortMatches(matches);
+
+        if (matches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+            return matches;
+        }
+
+        const qFuzzy = toFuzzyJamo(q, 12);
+        if (!containsHangul(q) || q.length < 2 || qFuzzy.length < 3) {
+            return matches;
+        }
+
+        const seen = new Set(matches.map(m => m.item));
+        const fuzzyMatches = [];
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (seen.has(item)) continue;
+
+            const score = getFuzzyScore(item, qFuzzy, currentMode);
+            if (score > 0) {
+                fuzzyMatches.push({ item, score, isFuzzy: true });
+            }
+        }
+        sortMatches(fuzzyMatches);
+
+        return [...matches, ...fuzzyMatches.slice(0, MAX_FUZZY_RESULTS)];
     }
 
     // Ravintolamoodi ('food'): haetaan ensin vain ravintolasanastosta
@@ -171,8 +318,8 @@ function runSearchQuery(list, rawQuery, currentMode) {
 
     sortMatches(foodMatches);
 
-    // Jos ravintolaosumia on 10 tai enemmän, ei haeta sanakirjasta lainkaan
-    if (foodMatches.length >= 10) {
+    // Jos ravintolaosumia on 10 tai enemmän, ei haeta sanakirjasta eikä äänneavaimella
+    if (foodMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
         return foodMatches;
     }
 
@@ -189,7 +336,49 @@ function runSearchQuery(list, rawQuery, currentMode) {
     }
 
     sortMatches(dictMatches);
-    const topDictMatches = dictMatches.slice(0, 20);
+    const topDictMatches = dictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
 
-    return [...foodMatches, ...topDictMatches];
+    // Jos normaali haku (ravintola + sanakirja) tuotti vähintään 10 tulosta, lopetetaan tähän
+    if (foodMatches.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+        return [...foodMatches, ...topDictMatches];
+    }
+
+    // Äänneavain-varahaku ravintolalle ja sanakirjalle (ilman duplikaatteja)
+    const qFuzzy = toFuzzyJamo(q, 12);
+    if (!containsHangul(q) || q.length < 2 || qFuzzy.length < 3) {
+        return [...foodMatches, ...topDictMatches];
+    }
+
+    const seen = new Set([
+        ...foodMatches.map(m => m.item),
+        ...topDictMatches.map(m => m.item)
+    ]);
+
+    const fuzzyFoodMatches = [];
+    const fuzzyDictMatches = [];
+    for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        if (seen.has(item)) continue;
+
+        const score = getFuzzyScore(item, qFuzzy, currentMode);
+        if (score > 0) {
+            if (item.source === 'food') {
+                fuzzyFoodMatches.push({ item, score, isFuzzy: true });
+            } else {
+                fuzzyDictMatches.push({ item, score, isFuzzy: true });
+            }
+        }
+    }
+
+    sortMatches(fuzzyFoodMatches);
+    sortMatches(fuzzyDictMatches);
+
+    const topFuzzyFood = fuzzyFoodMatches.slice(0, MAX_FUZZY_RESULTS);
+    const topFuzzyDict =
+        (foodMatches.length + topFuzzyFood.length >= FUZZY_MIN_NORMAL_RESULTS)
+            ? []
+            : fuzzyDictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
+
+    // Ravintolan äänneavainosumat näytetään ennen sanakirjan varaosumia
+    return [...foodMatches, ...topFuzzyFood, ...topDictMatches, ...topFuzzyDict];
 }
