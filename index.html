@@ -36,7 +36,7 @@
                     <button class="back-btn" onclick="goHome()">← Valikko</button>
                     <h1 id="modeTitle">Sanakirja</h1>
                     <div class="top-row-right">
-                        <button class="help-btn" id="foodHelpBtn" onclick="openHelpModal()" title="Merkkien selitykset" aria-label="Merkkien selitykset" style="display: none;">?</button>
+                        <button class="help-btn" id="helpBtn" onclick="openHelpModal()" title="Ohje" aria-label="Ohje" style="display: none;">?</button>
                     </div>
                 </div>
                 <input type="search" id="searchInput" placeholder="Hae koreaksi (한국어) tai suomeksi..." autocomplete="off">
@@ -51,36 +51,52 @@
         </div>
     </div>
 
-    <!-- OHJEIKKUNA (T–TTTTT ja E–EEEEE) -->
+    <!-- OHJEIKKUNA -->
     <div class="modal-overlay" id="helpModal" onclick="if (event.target === this) closeHelpModal()">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
             <div class="modal-header">
-                <h2 id="helpModalTitle">Merkintöjen selitykset</h2>
+                <h2 id="helpModalTitle">Ohje</h2>
                 <button class="modal-close" onclick="closeHelpModal()" aria-label="Sulje">×</button>
             </div>
             <div class="modal-body">
-                <div class="help-section">
-                    <h3><span class="badge spice">T–TTTTT</span> Tulisuus</h3>
-                    <ul>
-                        <li><strong>Tyhjä</strong> – Ei tulinen / mieto</li>
-                        <li><strong>T</strong> – Hieman tulinen / mausteinen</li>
-                        <li><strong>TT</strong> – Kohtalaisen tulinen</li>
-                        <li><strong>TTT</strong> – Selvästi tulinen</li>
-                        <li><strong>TTTT</strong> – Erittäin tulinen</li>
-                        <li><strong>TTTTT</strong> – Äärimmäisen tulinen</li>
-                    </ul>
+                <!-- Sanakirjan ohje -->
+                <div id="dictHelpContent" style="display: none;">
+                    <div class="help-section">
+                        <h3>📖 Sanakirjan vinkit</h3>
+                        <p class="help-note">Painamalla mitä tahansa hakutuloksen riviä saat esiin lisätietoja sanasta:</p>
+                        <ul>
+                            <li><strong>Ääntämisohje</strong> – Karkea suomenkielinen lukutapa (esim. <em>한국어 → han-gu-go</em>)</li>
+                            <li><strong>Taivutus (해요체)</strong> – Verbeille ja adjektiiveille kohtelias arkikielen <strong>preesens</strong> ja <strong>imperfekti</strong></li>
+                            <li><strong>Kopiointi (📋)</strong> – Kopioi korealaisen sanan leikepöydälle</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="help-section">
-                    <h3><span class="badge exotic">E–EEEEE</span> Eksoottisuus</h3>
-                    <p class="help-note">Kuvaa, kuinka tuttu tai erikoinen ruokalaji on suomalaiselle makumaailmalle.</p>
-                    <ul>
-                        <li><strong>Tyhjä</strong> – Erittäin tuttu ja helppo lähestyä</li>
-                        <li><strong>E</strong> – Lievästi erilainen (esim. kimchi, mausteet)</li>
-                        <li><strong>EE</strong> – Hieman eksoottinen</li>
-                        <li><strong>EEE</strong> – Eksoottinen (esim. raaka liha, merenelävät, soijamaito)</li>
-                        <li><strong>EEEE</strong> – Rohkealle maistajalle (esim. sisäelimet, verimakkara, sorkka)</li>
-                        <li><strong>EEEEE</strong> – Erittäin eksoottinen (esim. kananjalat, juoksutusmaha)</li>
-                    </ul>
+
+                <!-- Ruokalajien ohje -->
+                <div id="foodHelpContent" style="display: none;">
+                    <div class="help-section">
+                        <h3><span class="badge spice">T–TTTTT</span> Tulisuus</h3>
+                        <ul>
+                            <li><strong>Tyhjä</strong> – Ei tulinen / mieto</li>
+                            <li><strong>T</strong> – Hieman tulinen / mausteinen</li>
+                            <li><strong>TT</strong> – Kohtalaisen tulinen</li>
+                            <li><strong>TTT</strong> – Selvästi tulinen</li>
+                            <li><strong>TTTT</strong> – Erittäin tulinen</li>
+                            <li><strong>TTTTT</strong> – Äärimmäisen tulinen</li>
+                        </ul>
+                    </div>
+                    <div class="help-section">
+                        <h3><span class="badge exotic">E–EEEEE</span> Eksoottisuus</h3>
+                        <p class="help-note">Kuvaa, kuinka tuttu tai erikoinen ruokalaji on suomalaiselle makumaailmalle.</p>
+                        <ul>
+                            <li><strong>Tyhjä</strong> – Erittäin tuttu ja helppo lähestyä</li>
+                            <li><strong>E</strong> – Lievästi erilainen (esim. kimchi, mausteet)</li>
+                            <li><strong>EE</strong> – Hieman eksoottinen</li>
+                            <li><strong>EEE</strong> – Eksoottinen (esim. raaka liha, merenelävät, soijamaito)</li>
+                            <li><strong>EEEE</strong> – Rohkealle maistajalle (esim. sisäelimet, verimakkara, sorkka)</li>
+                            <li><strong>EEEEE</strong> – Erittäin eksoottinen (esim. kananjalat, juoksutusmaha)</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

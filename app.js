@@ -292,8 +292,11 @@ const resultsEl = document.getElementById('results');
 const resultsScroll = document.getElementById('resultsScroll');
 const paginationTopEl = document.getElementById('paginationTop');
 const paginationBottomEl = document.getElementById('paginationBottom');
-const helpBtn = document.getElementById('foodHelpBtn');
+const helpBtn = document.getElementById('helpBtn');
 const helpModal = document.getElementById('helpModal');
+const helpModalTitle = document.getElementById('helpModalTitle');
+const dictHelpContent = document.getElementById('dictHelpContent');
+const foodHelpContent = document.getElementById('foodHelpContent');
 
 // Asetetaan aloitustila selaimen historiaan
 history.replaceState({ view: 'home' }, '');
@@ -328,9 +331,19 @@ function goHome(fromButton = true) {
 }
 
 function openHelpModal() {
-    if (helpModal) {
-        helpModal.classList.add('open');
+    if (!helpModal || !currentMode) return;
+
+    if (currentMode === 'dict') {
+        if (helpModalTitle) helpModalTitle.textContent = 'Sanakirjan ohje';
+        if (dictHelpContent) dictHelpContent.style.display = 'block';
+        if (foodHelpContent) foodHelpContent.style.display = 'none';
+    } else {
+        if (helpModalTitle) helpModalTitle.textContent = 'Merkintöjen selitykset';
+        if (dictHelpContent) dictHelpContent.style.display = 'none';
+        if (foodHelpContent) foodHelpContent.style.display = 'block';
     }
+
+    helpModal.classList.add('open');
 }
 
 function closeHelpModal() {
@@ -372,7 +385,8 @@ async function openMode(mode, pushToHistory = true) {
     currentPage = 1;
 
     if (helpBtn) {
-        helpBtn.style.display = (mode === 'food') ? 'flex' : 'none';
+        helpBtn.style.display = 'flex';
+        helpBtn.className = (mode === 'dict') ? 'help-btn help-btn-dict' : 'help-btn help-btn-food';
     }
 
     homeScreen.style.display = 'none';
