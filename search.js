@@ -118,7 +118,20 @@ function getMatchScore(item, q, qJamo, currentMode) {
 }
 
 /**
+ * Järjestää osumat ensin relevanssin, sitten korean aakkosjärjestyksen mukaan.
+ */
+function sortMatches(matches) {
+    matches.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.item.term.localeCompare(b.item.term, 'ko');
+    });
+    return matches;
+}
+
+/**
  * Suorittaa haun annetusta listasta ja palauttaa järjestetyn tuloslistan.
+ * Ravintola-moodissa ('food') sanakirjahaku aktivoidaan vain jos ruokalajiosumia
+ * on alle 10, ja silloinkin sanakirjasta otetaan enintään 20 parasta tulosta.
  *
  * @param {Array}  list        - Hakulista
  * @param {string} rawQuery    - Käyttäjän syöttämä hakusana
@@ -130,20 +143,53 @@ function runSearchQuery(list, rawQuery, currentMode) {
     if (!q) return [];
 
     const qJamo = decomposeToJamo(q, 8);
-    const matches = [];
 
+    // Normaali sanakirjamoodi: haetaan koko listasta
+    if (currentMode !== 'food') {
+        const matches = [];
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            const score = getMatchScore(item, q, qJamo, currentMode);
+            if (score > 0) {
+                matches.push({ item, score });
+            }
+        }
+        return sortMatches(matches);
+    }
+
+    // Ravintolamoodi ('food'): haetaan ensin vain ravintolasanastosta
+    const foodMatches = [];
     for (let i = 0; i < list.length; i++) {
         const item = list[i];
-        const score = getMatchScore(item, q, qJamo, currentMode);
-        if (score > 0) {
-            matches.push({ item, score });
+        if (item.source === 'food') {
+            const score = getMatchScore(item, q, qJamo, currentMode);
+            if (score > 0) {
+                foodMatches.push({ item, score });
+            }
         }
     }
 
-    matches.sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return a.item.term.localeCompare(b.item.term, 'ko');
-    });
+    sortMatches(foodMatches);
 
-    return matches;
+    // Jos ravintolaosumia on 10 tai enemmän, ei haeta sanakirjasta lainkaan
+    if (foodMatches.length >= 10) {
+        return foodMatches;
+    }
+
+    // Jos alle 10, haetaan sanakirjasta ja otetaan vain top 20 tulosta
+    const dictMatches = [];
+    for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        if (item.source === 'dict') {
+            const score = getMatchScore(item, q, qJamo, currentMode);
+            if (score > 0) {
+                dictMatches.push({ item, score });
+            }
+        }
+    }
+
+    sortMatches(dictMatches);
+    const topDictMatches = dictMatches.slice(0, 20);
+
+    return [...foodMatches, ...topDictMatches];
 }
