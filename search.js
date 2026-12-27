@@ -251,10 +251,13 @@ function sortMatches(matches) {
 
 /**
  * Suorittaa haun annetusta listasta ja palauttaa järjestetyn tuloslistan.
- * - Ravintola-moodissa ('food') sanakirjahaku aktivoidaan vain jos ruokalajiosumia
- *   on alle 10, ja silloinkin sanakirjasta otetaan enintään 20 parasta tulosta.
- * - Jos normaaleja osumia on alle 10 ja hakusana sisältää hangeulia, ajetaan lisäksi
- *   äänneavain-varahaku (Taso 1 + 2), jossa varaosumiin asetetaan isFuzzy: true.
+ * - Ravintola-moodissa ('food'):
+ *   1) Normaali ravintolahaku
+ *   2) Jos alle 10 osumaa, äänneavain-varahaku ravintolasta (ennen sanakirjaa)
+ *   3) Jos edelleen alle 10, normaali sanakirjahaku (top 20)
+ *   4) Jos edelleen alle 10, äänneavain-varahaku sanakirjasta (top 20)
+ * - Sanakirja-moodissa ('dict'):
+ *   Normaali haku; jos alle 10 osumaa, äänneavain-varahaku (top 20).
  *
  * @param {Array}  list        - Hakulista
  * @param {string} rawQuery    - Käyttäjän syöttämä hakusana
@@ -266,6 +269,8 @@ function runSearchQuery(list, rawQuery, currentMode) {
     if (!q) return [];
 
     const qJamo = decomposeToJamo(q, 8);
+    const qFuzzy = toFuzzyJamo(q, 12);
+    const canUseFuzzy = containsHangul(q) && q.length >= 2 && qFuzzy.length >= 3;
 
     // Normaali sanakirjamoodi: haetaan ensin koko listasta
     if (currentMode !== 'food') {
@@ -279,12 +284,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
         }
         sortMatches(matches);
 
-        if (matches.length >= FUZZY_MIN_NORMAL_RESULTS) {
-            return matches;
-        }
-
-        const qFuzzy = toFuzzyJamo(q, 12);
-        if (!containsHangul(q) || q.length < 2 || qFuzzy.length < 3) {
+        if (matches.length >= FUZZY_MIN_NORMAL_RESULTS || !canUseFuzzy) {
             return matches;
         }
 
@@ -304,7 +304,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
         return [...matches, ...fuzzyMatches.slice(0, MAX_FUZZY_RESULTS)];
     }
 
-    // Ravintolamoodi ('food'): haetaan ensin vain ravintolasanastosta
+    // 1. Ravintolamoodi ('food'): normaali haku ravintolasanastosta
     const foodMatches = [];
     for (let i = 0; i < list.length; i++) {
         const item = list[i];
@@ -318,12 +318,36 @@ function runSearchQuery(list, rawQuery, currentMode) {
 
     sortMatches(foodMatches);
 
-    // Jos ravintolaosumia on 10 tai enemmän, ei haeta sanakirjasta eikä äänneavaimella
     if (foodMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
         return foodMatches;
     }
 
-    // Jos alle 10, haetaan sanakirjasta ja otetaan vain top 20 tulosta
+    // 2. Jos alle 10 osumaa, äänneavain-varahaku ENSIN ravintolasanastosta
+    //    (jottei sanakirjan 10+ osumaa estä esim. "지개" -> "찌개")
+    const seen = new Set(foodMatches.map(m => m.item));
+    let topFuzzyFood = [];
+
+    if (canUseFuzzy) {
+        const fuzzyFoodMatches = [];
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (item.source !== 'food' || seen.has(item)) continue;
+
+            const score = getFuzzyScore(item, qFuzzy, currentMode);
+            if (score > 0) {
+                fuzzyFoodMatches.push({ item, score, isFuzzy: true });
+                seen.add(item);
+            }
+        }
+        sortMatches(fuzzyFoodMatches);
+        topFuzzyFood = fuzzyFoodMatches.slice(0, MAX_FUZZY_RESULTS);
+    }
+
+    if (foodMatches.length + topFuzzyFood.length >= FUZZY_MIN_NORMAL_RESULTS) {
+        return [...foodMatches, ...topFuzzyFood];
+    }
+
+    // 3. Jos ravintolasta (normaali + äänneavain) edelleen alle 10, haetaan sanakirjasta (top 20)
     const dictMatches = [];
     for (let i = 0; i < list.length; i++) {
         const item = list[i];
@@ -331,6 +355,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
             const score = getMatchScore(item, q, qJamo, currentMode);
             if (score > 0) {
                 dictMatches.push({ item, score });
+                seen.add(item);
             }
         }
     }
@@ -338,47 +363,26 @@ function runSearchQuery(list, rawQuery, currentMode) {
     sortMatches(dictMatches);
     const topDictMatches = dictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
 
-    // Jos normaali haku (ravintola + sanakirja) tuotti vähintään 10 tulosta, lopetetaan tähän
-    if (foodMatches.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return [...foodMatches, ...topDictMatches];
+    if (foodMatches.length + topFuzzyFood.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+        return [...foodMatches, ...topFuzzyFood, ...topDictMatches];
     }
 
-    // Äänneavain-varahaku ravintolalle ja sanakirjalle (ilman duplikaatteja)
-    const qFuzzy = toFuzzyJamo(q, 12);
-    if (!containsHangul(q) || q.length < 2 || qFuzzy.length < 3) {
-        return [...foodMatches, ...topDictMatches];
-    }
+    // 4. Viimeisenä varahakuna sanakirjan äänneavainosumat (top 20)
+    let topFuzzyDict = [];
+    if (canUseFuzzy) {
+        const fuzzyDictMatches = [];
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (item.source !== 'dict' || seen.has(item)) continue;
 
-    const seen = new Set([
-        ...foodMatches.map(m => m.item),
-        ...topDictMatches.map(m => m.item)
-    ]);
-
-    const fuzzyFoodMatches = [];
-    const fuzzyDictMatches = [];
-    for (let i = 0; i < list.length; i++) {
-        const item = list[i];
-        if (seen.has(item)) continue;
-
-        const score = getFuzzyScore(item, qFuzzy, currentMode);
-        if (score > 0) {
-            if (item.source === 'food') {
-                fuzzyFoodMatches.push({ item, score, isFuzzy: true });
-            } else {
+            const score = getFuzzyScore(item, qFuzzy, currentMode);
+            if (score > 0) {
                 fuzzyDictMatches.push({ item, score, isFuzzy: true });
             }
         }
+        sortMatches(fuzzyDictMatches);
+        topFuzzyDict = fuzzyDictMatches.slice(0, MAX_FUZZY_RESULTS);
     }
 
-    sortMatches(fuzzyFoodMatches);
-    sortMatches(fuzzyDictMatches);
-
-    const topFuzzyFood = fuzzyFoodMatches.slice(0, MAX_FUZZY_RESULTS);
-    const topFuzzyDict =
-        (foodMatches.length + topFuzzyFood.length >= FUZZY_MIN_NORMAL_RESULTS)
-            ? []
-            : fuzzyDictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
-
-    // Ravintolan äänneavainosumat näytetään ennen sanakirjan varaosumia
     return [...foodMatches, ...topFuzzyFood, ...topDictMatches, ...topFuzzyDict];
 }
