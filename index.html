@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Korea–Suomi Sanakirja & Ravintola</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ALOITUSVALIKKO -->
+        <div class="home-screen" id="homeScreen">
+            <h1>🇰🇷 Korea–Suomi 🇫🇮</h1>
+            <p>Valitse, kumpaa haluat selata</p>
+            <div class="menu-buttons">
+                <button class="menu-btn btn-dict" onclick="openMode('dict')">
+                    📖 Sanakirja
+                </button>
+                <button class="menu-btn btn-food" onclick="openMode('food')">
+                    🍜 Ravintolasanasto
+                </button>
+            </div>
+        </div>
+
+        <!-- HAKUNÄKYMÄ -->
+        <div class="search-screen" id="searchScreen">
+            <div class="top-bar">
+                <div class="top-row">
+                    <button class="back-btn" onclick="goHome()">← Valikko</button>
+                    <h1 id="modeTitle">Sanakirja</h1>
+                    <div class="top-row-spacer"></div>
+                </div>
+                <input type="search" id="searchInput" placeholder="Hae koreaksi (한국어) tai suomeksi..." autocomplete="off">
+                <div class="status" id="status">Ladataan...</div>
+            </div>
+
+            <div class="results-scroll" id="resultsScroll">
+                <div id="paginationTop"></div>
+                <div class="results" id="results"></div>
+                <div id="paginationBottom"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
