@@ -1,9 +1,10 @@
-const CACHE_NAME = 'korea-suomi-v3';
+const CACHE_NAME = 'korea-suomi-v6';
 
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './style.css',
+    './search.js',
     './app.js',
     './manifest.json',
     './sanakirja.csv',
@@ -12,7 +13,6 @@ const ASSETS_TO_CACHE = [
     './icon-512.png'
 ];
 
-// Asennus: ladataan kaikki tiedostot välimuistiin
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
@@ -22,7 +22,6 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
 
-// Aktivointi: siivotaan vanhat välimuistit jos versio (CACHE_NAME) vaihtuu
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) => {
@@ -38,7 +37,6 @@ self.addEventListener('activate', (event) => {
     self.clients.claim();
 });
 
-// Haku: palautetaan tiedosto välimuistista, tai ladataan verkosta
 self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.match(event.request).then((cachedResponse) => {

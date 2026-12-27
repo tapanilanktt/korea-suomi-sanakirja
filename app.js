@@ -45,9 +45,6 @@ function translatePos(rawPos) {
 /**
  * Generoi korean sanalle karkean suomenkielisen ääntämisohjeen (KISS-versio).
  * Esim. "한국어" -> "han-gu-go", "김치" -> "kim-tši"
- *
- * @param {string} term - Korean sana hangeulilla
- * @returns {string|null} - Ääntämisohje tai null
  */
 function toFinnishPronunciation(term) {
     const clean = (term || '').trim();
@@ -94,7 +91,6 @@ function toFinnishPronunciation(term) {
 
     if (!hasHangul) return null;
 
-    // Yksinkertainen liaison-sääntö (loppukonsonantti siirtyy seuraavan ㅇ-tavun alkuun)
     for (let i = 0; i < syllables.length - 1; i++) {
         const curr = syllables[i];
         const next = syllables[i + 1];
@@ -130,13 +126,7 @@ function toFinnishPronunciation(term) {
 }
 
 /**
- * Taivuttaa korealaisen verbin tai adjektiivin kohteliaaseen arkikieleen (해요체):
- * - preesens (nykyhetki)
- * - imperfekti (mennyt aika)
- *
- * @param {string} term   - Sanan perusmuoto hangeulilla, esim. "가다", "먹다", "예쁘다"
- * @param {string} rawPos - Sarakkeen 2 englanninkielinen sanaluokka, esim. "Verb", "Adjective"
- * @returns {object|null} - { present: "...", past: "..." } tai null jos ei taivutettava
+ * Taivuttaa korealaisen verbin tai adjektiivin kohteliaaseen arkikieleen (해요체).
  */
 function conjugateKorean(term, rawPos) {
     const pos = (rawPos || '').trim().toLowerCase();
@@ -147,18 +137,13 @@ function conjugateKorean(term, rawPos) {
         pos === 'auxiliary adjective'
     );
 
-    if (!isConjugatable) {
-        return null;
-    }
+    if (!isConjugatable) return null;
 
     const clean = (term || '').trim();
-    if (!clean.endsWith('다') || clean.length < 2) {
-        return null;
-    }
+    if (!clean.endsWith('다') || clean.length < 2) return null;
 
     const stem = clean.slice(0, -1);
 
-    // USE CASE 1: Yleisimmät epäsäännölliset / erikoistapaukset (suora switch)
     switch (clean) {
         case '이다':   return { present: '이에요 / 예요', past: '이었어요 / 였어요' };
         case '아니다': return { present: '아니에요',       past: '아니었어요' };
@@ -173,7 +158,6 @@ function conjugateKorean(term, rawPos) {
         case '저렇다': return { present: '저래요',         past: '저랬어요' };
     }
 
-    // USE CASE 2: 하다-verbit ja -adjektiivit
     if (stem.endsWith('하')) {
         const prefix = stem.slice(0, -1);
         return {
@@ -187,19 +171,15 @@ function conjugateKorean(term, rawPos) {
     const HANGUL_START = 0xAC00;
     const HANGUL_END = 0xD7A3;
 
-    if (code < HANGUL_START || code > HANGUL_END) {
-        return null;
-    }
+    if (code < HANGUL_START || code > HANGUL_END) return null;
 
     const offset = code - HANGUL_START;
     const jong = offset % 28;
     const jung = Math.floor((offset / 28) % 21);
     const cho  = Math.floor(offset / (28 * 21));
     const prefix = stem.slice(0, -1);
-
     const isBrightVowel = (jung === 0 || jung === 8);
 
-    // USE CASE 3: ㅂ-epäsäännöllinen
     if (jong === 17) {
         const regularB = ['입다', '잡다', '좁다', '씹다', '접다'];
         if (!regularB.includes(clean)) {
@@ -211,7 +191,6 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // USE CASE 4: 르-epäsäännöllinen
     if (lastChar === '르' && prefix.length > 0) {
         const prevChar = prefix[prefix.length - 1];
         const prevCode = prevChar.charCodeAt(0);
@@ -240,7 +219,6 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // USE CASE 5: ㅡ-vokaaliin päättyvät ilman batchimia
     if (jung === 18 && jong === 0) {
         let useBright = false;
 
@@ -264,7 +242,6 @@ function conjugateKorean(term, rawPos) {
         };
     }
 
-    // USE CASE 6: Vokaaliin päättyvät (ei batchimia)
     if (jong === 0) {
         if (jung === 0 || jung === 4 || jung === 1 || jung === 5) {
             const pastChar = String.fromCharCode(code + 20);
@@ -287,7 +264,6 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // USE CASE 7: Säännöllinen perustaivutus
     if (isBrightVowel) {
         return {
             present: stem + '아요',
@@ -317,7 +293,26 @@ const resultsScroll = document.getElementById('resultsScroll');
 const paginationTopEl = document.getElementById('paginationTop');
 const paginationBottomEl = document.getElementById('paginationBottom');
 
-function goHome() {
+// Asetetaan aloitustila selaimen historiaan
+history.replaceState({ view: 'home' }, '');
+
+// Kuunnellaan puhelimen / selaimen Back-nappia
+window.addEventListener('popstate', (event) => {
+    const state = event.state;
+    if (state && state.view === 'search' && state.mode) {
+        openMode(state.mode, false);
+    } else {
+        goHome(false);
+    }
+});
+
+function goHome(fromButton = true) {
+    if (fromButton && history.state && history.state.view === 'search') {
+        history.back();
+        return;
+    }
+
+    currentMode = null;
     searchScreen.style.display = 'none';
     homeScreen.style.display = 'flex';
     searchInput.value = '';
@@ -338,7 +333,11 @@ async function loadSource(mode) {
     return parsed;
 }
 
-async function openMode(mode) {
+async function openMode(mode, pushToHistory = true) {
+    if (pushToHistory) {
+        history.pushState({ view: 'search', mode }, '');
+    }
+
     currentMode = mode;
     const cfg = SOURCES[mode];
     modeTitle.textContent = cfg.title;
@@ -386,10 +385,15 @@ function parseCSV(text, source) {
         const cols = line.split(';').map(c => c.trim().replace(/^"|"$/g, ''));
 
         if (cols.length >= 1 && cols[0] !== '') {
+            const term = cols[0] || '';
+            // Esipuretaan enintään 8 ensimmäistä tavua jamoiksi omaan metakenttään (search.js)
+            const jamo = decomposeToJamo(term, 8);
+
             if (source === 'food') {
                 list.push({
                     source: 'food',
-                    term: cols[0] || '',
+                    term,
+                    jamo,
                     rawPos: cols[1] || '',
                     pos: translatePos(cols[1] || ''),
                     shortTrans: cols[2] || '',
@@ -401,7 +405,8 @@ function parseCSV(text, source) {
             } else {
                 list.push({
                     source: 'dict',
-                    term: cols[0] || '',
+                    term,
+                    jamo,
                     rawPos: cols[1] || '',
                     pos: translatePos(cols[1] || ''),
                     shortTrans: cols[2] || '',
@@ -416,44 +421,8 @@ function parseCSV(text, source) {
     return list;
 }
 
-function getMatchScore(item, q) {
-    const term = item.term.toLowerCase();
-    const shortTrans = item.shortTrans.toLowerCase();
-    const desc = item.desc.toLowerCase();
-    const descExtra = item.descExtra.toLowerCase();
-
-    const keywords = shortTrans
-        .split('/')
-        .map(k => k.trim().replace(/^"|"$/g, ''))
-        .filter(k => k.length > 0);
-
-    let baseScore = 0;
-    const wordBoundaryRegex = new RegExp(`(^|[\\s,.;:!?()/"'])${escapeRegExp(q)}($|[\\s,.;:!?()/"'])`, 'i');
-
-    if (term === q) baseScore = 100;
-    else if (keywords.some(k => k === q)) baseScore = 95;
-    else if (term.startsWith(q)) baseScore = 85;
-    else if (keywords.some(k => k.startsWith(q))) baseScore = 80;
-    else if (wordBoundaryRegex.test(shortTrans)) baseScore = 65;
-    else if (term.includes(q)) baseScore = 50;
-    else if (shortTrans.includes(q)) baseScore = 40;
-    else if (wordBoundaryRegex.test(desc) || wordBoundaryRegex.test(descExtra)) baseScore = 30;
-    else if (desc.includes(q) || descExtra.includes(q)) baseScore = 10;
-
-    if (baseScore === 0) return 0;
-
-    if (currentMode === 'food' && item.source === 'food') {
-        return baseScore + 1000;
-    }
-    return baseScore;
-}
-
-function escapeRegExp(string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function runSearch(query) {
-    const q = query.trim().toLowerCase();
+    const q = (query || '').trim();
     currentPage = 1;
 
     if (!q) {
@@ -469,21 +438,7 @@ function runSearch(query) {
         return;
     }
 
-    const matches = [];
-    for (let i = 0; i < activeList.length; i++) {
-        const item = activeList[i];
-        const score = getMatchScore(item, q);
-        if (score > 0) {
-            matches.push({ item, score });
-        }
-    }
-
-    matches.sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return a.item.term.localeCompare(b.item.term, 'ko');
-    });
-
-    currentMatches = matches;
+    currentMatches = runSearchQuery(activeList, q, currentMode);
     renderCurrentPage();
 }
 
@@ -567,7 +522,6 @@ function renderCurrentPage() {
             badges += `<span class="badge exotic">✨ ${escapeHtml(item.exotic)}</span>`;
         }
 
-        // 1. Ääntämisohje suomeksi
         const pron = toFinnishPronunciation(item.term);
         let pronHtml = '';
         if (pron) {
@@ -579,7 +533,6 @@ function renderCurrentPage() {
             `;
         }
 
-        // 2. Lisähuomio CSV:stä
         let extraHtml = '';
         if (item.descExtra) {
             extraHtml = `
@@ -588,7 +541,6 @@ function renderCurrentPage() {
             `;
         }
 
-        // 3. Taivutus sarakkeen 2 (rawPos) perusteella
         const conj = conjugateKorean(item.term, item.rawPos);
         let conjHtml = '';
         if (conj) {
@@ -637,13 +589,11 @@ function renderCurrentPage() {
 
         card.innerHTML = html;
 
-        // Lisätiedot avautuvat ja sulkeutuvat vain yläriviä (card-header) napauttamalla
         const header = card.querySelector('.card-header');
         header.addEventListener('click', () => {
             card.classList.toggle('expanded');
         });
 
-        // Kopiointinappi kopioi vain sanan eikä avaa/sulje korttia
         const copyBtn = card.querySelector('.copy-btn');
         copyBtn.addEventListener('click', async (e) => {
             e.stopPropagation();

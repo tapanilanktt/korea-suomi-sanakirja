@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Korea–Suomi Sanakirja & Ravintola</title>
     <link rel="stylesheet" href="style.css">
-	<link rel="manifest" href="manifest.json">
-	<meta name="theme-color" content="#2563eb">
-	<link rel="apple-touch-icon" href="icon-192.png">	
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
     <div class="app-container">
@@ -23,6 +23,9 @@
                     🍜 Ravintolasanasto
                 </button>
             </div>
+            <footer class="home-footer">
+                © 2027 Tekijä Tapanilan kotitietokone tuki
+            </footer>
         </div>
 
         <!-- HAKUNÄKYMÄ -->
@@ -45,15 +48,16 @@
         </div>
     </div>
 
+    <script src="search.js"></script>
     <script src="app.js"></script>
-	<script>
-		if ('serviceWorker' in navigator) {
-			window.addEventListener('load', () => {
-				navigator.serviceWorker.register('./sw.js')
-					.then(() => console.log('Service Worker rekisteröity!'))
-					.catch((err) => console.error('Service Worker -virhe:', err));
-			});
-		}
-	</script>	
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('Service Worker rekisteröity!'))
+                    .catch((err) => console.error('Service Worker -virhe:', err));
+            });
+        }
+    </script>
 </body>
 </html>
