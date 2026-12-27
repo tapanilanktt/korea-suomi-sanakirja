@@ -534,20 +534,26 @@ function renderCurrentPage() {
         const isFallbackDict = (currentMode === 'food' && item.source === 'dict');
         card.className = isFallbackDict ? 'card from-dict' : 'card';
 
-        let badges = '';
+        let headerBadges = '';
         if (isFallbackDict) {
-            badges += `<span class="badge source-dict">📖 Sanakirja</span>`;
+            headerBadges += `<span class="badge source-dict">📖 Sanakirja</span>`;
         }
         // Näytetään sanaluokka (esim. Substantiivi) vain sanakirjaosumissa, ei Ruokalajit-kortissa
         if (item.pos && item.source !== 'food') {
-            badges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
+            headerBadges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
         }
+
+        let foodMetaBadges = '';
         if (item.spice) {
-            badges += `<span class="badge spice">🌶️ ${escapeHtml(item.spice)}</span>`;
+            foodMetaBadges += `<span class="badge spice">🌶️ ${escapeHtml(item.spice)}</span>`;
         }
         if (item.exotic) {
-            badges += `<span class="badge exotic">✨ ${escapeHtml(item.exotic)}</span>`;
+            foodMetaBadges += `<span class="badge exotic">✨ ${escapeHtml(item.exotic)}</span>`;
         }
+
+        const foodMetaRowHtml = foodMetaBadges
+            ? `<div class="badge-row">${foodMetaBadges}</div>`
+            : '';
 
         const pron = toFinnishPronunciation(item.term);
         let pronHtml = '';
@@ -588,8 +594,11 @@ function renderCurrentPage() {
         let html = `
             <div class="card-header">
                 <div class="card-header-left">
-                    <span class="term">${escapeHtml(item.term)}</span>
-                    ${badges}
+                    <div class="card-title-row">
+                        <span class="term">${escapeHtml(item.term)}</span>
+                        ${headerBadges}
+                    </div>
+                    ${foodMetaRowHtml}
                 </div>
                 <div class="card-header-actions">
                     <button type="button" class="copy-btn" title="Kopioi sana">📋</button>
