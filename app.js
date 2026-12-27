@@ -5,7 +5,7 @@ const SOURCES = {
         placeholder: 'Hae koreaksi (한국어) tai suomeksi...'
     },
     food: {
-        title: '🍜 Ravintolasanasto',
+        title: '🍜 Ruokalajit',
         file: 'korean_ruokalajit.csv',
         placeholder: 'Hae ruokalajia tai sanaa (esim. bibimbap, 김치)...'
     }
@@ -292,6 +292,8 @@ const resultsEl = document.getElementById('results');
 const resultsScroll = document.getElementById('resultsScroll');
 const paginationTopEl = document.getElementById('paginationTop');
 const paginationBottomEl = document.getElementById('paginationBottom');
+const helpBtn = document.getElementById('foodHelpBtn');
+const helpModal = document.getElementById('helpModal');
 
 // Asetetaan aloitustila selaimen historiaan
 history.replaceState({ view: 'home' }, '');
@@ -313,6 +315,8 @@ function goHome(fromButton = true) {
     }
 
     currentMode = null;
+    closeHelpModal();
+    if (helpBtn) helpBtn.style.display = 'none';
     searchScreen.style.display = 'none';
     homeScreen.style.display = 'flex';
     searchInput.value = '';
@@ -322,6 +326,24 @@ function goHome(fromButton = true) {
     currentMatches = [];
     currentPage = 1;
 }
+
+function openHelpModal() {
+    if (helpModal) {
+        helpModal.classList.add('open');
+    }
+}
+
+function closeHelpModal() {
+    if (helpModal) {
+        helpModal.classList.remove('open');
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeHelpModal();
+    }
+});
 
 async function loadSource(mode) {
     if (cache[mode]) return cache[mode];
@@ -348,6 +370,10 @@ async function openMode(mode, pushToHistory = true) {
     paginationBottomEl.innerHTML = '';
     currentMatches = [];
     currentPage = 1;
+
+    if (helpBtn) {
+        helpBtn.style.display = (mode === 'food') ? 'flex' : 'none';
+    }
 
     homeScreen.style.display = 'none';
     searchScreen.style.display = 'flex';
@@ -512,7 +538,8 @@ function renderCurrentPage() {
         if (isFallbackDict) {
             badges += `<span class="badge source-dict">📖 Sanakirja</span>`;
         }
-        if (item.pos) {
+        // Näytetään sanaluokka (esim. Substantiivi) vain sanakirjaosumissa, ei Ruokalajit-kortissa
+        if (item.pos && item.source !== 'food') {
             badges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
         }
         if (item.spice) {
