@@ -43,6 +43,93 @@ function translatePos(rawPos) {
 }
 
 /**
+ * Generoi korean sanalle karkean suomenkielisen ääntämisohjeen (KISS-versio).
+ * Esim. "한국어" -> "han-gu-go", "김치" -> "kim-tši"
+ *
+ * @param {string} term - Korean sana hangeulilla
+ * @returns {string|null} - Ääntämisohje tai null
+ */
+function toFinnishPronunciation(term) {
+    const clean = (term || '').trim();
+    if (!clean) return null;
+
+    const HANGUL_START = 0xAC00;
+    const HANGUL_END = 0xD7A3;
+
+    const CHO_MAP = [
+        'k', 'kk', 'n', 't', 'tt', 'r', 'm', 'p', 'pp', 's',
+        'ss', '', 'tš', 'ttš', 'tšh', 'kh', 'th', 'ph', 'h'
+    ];
+    const CHO_VOICED_MAP = [
+        'g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's',
+        'ss', '', 'dž', 'ttš', 'tšh', 'kh', 'th', 'ph', 'h'
+    ];
+    const JUNG_MAP = [
+        'a', 'e', 'ja', 'je', 'o', 'e', 'jo', 'je', 'o', 'wa',
+        'we', 'we', 'jo', 'u', 'wo', 'we', 'wi', 'ju', 'y', 'yi', 'i'
+    ];
+    const JONG_MAP = [
+        '', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k',
+        'm', 'p', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't',
+        't', 'ng', 't', 't', 'k', 't', 'p', 't'
+    ];
+
+    let hasHangul = false;
+    const syllables = [];
+
+    for (let i = 0; i < clean.length; i++) {
+        const code = clean.charCodeAt(i);
+        if (code < HANGUL_START || code > HANGUL_END) {
+            syllables.push({ raw: clean[i] });
+            continue;
+        }
+        hasHangul = true;
+        const offset = code - HANGUL_START;
+        syllables.push({
+            cho: Math.floor(offset / (28 * 21)),
+            jung: Math.floor((offset / 28) % 21),
+            jong: offset % 28
+        });
+    }
+
+    if (!hasHangul) return null;
+
+    // Yksinkertainen liaison-sääntö (loppukonsonantti siirtyy seuraavan ㅇ-tavun alkuun)
+    for (let i = 0; i < syllables.length - 1; i++) {
+        const curr = syllables[i];
+        const next = syllables[i + 1];
+        if (!curr.raw && !next.raw && curr.jong > 0 && curr.jong !== 21 && next.cho === 11) {
+            const jongToCho = {
+                1: 0, 4: 2, 7: 3, 8: 5, 16: 6, 17: 7,
+                19: 9, 22: 12, 23: 14, 24: 15, 25: 16, 26: 17
+            };
+            if (jongToCho[curr.jong] !== undefined) {
+                next.cho = jongToCho[curr.jong];
+                curr.jong = 0;
+            }
+        }
+    }
+
+    const parts = [];
+    for (let i = 0; i < syllables.length; i++) {
+        const s = syllables[i];
+        if (s.raw) {
+            parts.push(s.raw);
+            continue;
+        }
+
+        const isBetweenVowels = (i > 0 && !syllables[i - 1].raw && syllables[i - 1].jong === 0);
+        const choStr = isBetweenVowels ? CHO_VOICED_MAP[s.cho] : CHO_MAP[s.cho];
+        const jungStr = JUNG_MAP[s.jung];
+        const jongStr = JONG_MAP[s.jong];
+
+        parts.push(choStr + jungStr + jongStr);
+    }
+
+    return parts.join('-').replace(/\s*-\s*/g, ' ');
+}
+
+/**
  * Taivuttaa korealaisen verbin tai adjektiivin kohteliaaseen arkikieleen (해요체):
  * - preesens (nykyhetki)
  * - imperfekti (mennyt aika)
@@ -52,7 +139,6 @@ function translatePos(rawPos) {
  * @returns {object|null} - { present: "...", past: "..." } tai null jos ei taivutettava
  */
 function conjugateKorean(term, rawPos) {
-    // 1. Tarkistetaan sarakkeen 2 (englanninkielinen metatieto) perusteella, taivutetaanko sana
     const pos = (rawPos || '').trim().toLowerCase();
     const isConjugatable = (
         pos === 'verb' ||
@@ -65,18 +151,14 @@ function conjugateKorean(term, rawPos) {
         return null;
     }
 
-    // 2. Perusmuodon pitää loppua "다"-tavuun ja olla vähintään 2 merkkiä pitkä
     const clean = (term || '').trim();
     if (!clean.endsWith('다') || clean.length < 2) {
         return null;
     }
 
-    // Irrotetaan vartalo (poistetaan lopusta "다")
     const stem = clean.slice(0, -1);
 
-    // =========================================================================
     // USE CASE 1: Yleisimmät epäsäännölliset / erikoistapaukset (suora switch)
-    // =========================================================================
     switch (clean) {
         case '이다':   return { present: '이에요 / 예요', past: '이었어요 / 였어요' };
         case '아니다': return { present: '아니에요',       past: '아니었어요' };
@@ -91,9 +173,7 @@ function conjugateKorean(term, rawPos) {
         case '저렇다': return { present: '저래요',         past: '저랬어요' };
     }
 
-    // =========================================================================
-    // USE CASE 2: 하다-verbit ja -adjektiivit (esim. 공부하다, 좋아하다)
-    // =========================================================================
+    // USE CASE 2: 하다-verbit ja -adjektiivit
     if (stem.endsWith('하')) {
         const prefix = stem.slice(0, -1);
         return {
@@ -102,32 +182,24 @@ function conjugateKorean(term, rawPos) {
         };
     }
 
-    // =========================================================================
-    // Puretaan vartalon viimeinen tavu (Hangeul Unicode -kaava)
-    // =========================================================================
     const lastChar = stem[stem.length - 1];
     const code = lastChar.charCodeAt(0);
     const HANGUL_START = 0xAC00;
     const HANGUL_END = 0xD7A3;
 
-    // Jos viimeinen merkki ei ole hangeul-tavu, ei yritetä taivuttaa
     if (code < HANGUL_START || code > HANGUL_END) {
         return null;
     }
 
     const offset = code - HANGUL_START;
-    const jong = offset % 28;                         // loppukonsonantti (batchim), 0 = ei ole
-    const jung = Math.floor((offset / 28) % 21);      // vokaali (0=ㅏ, 4=ㅓ, 8=ㅗ, 13=ㅜ, 18=ㅡ, 20=ㅣ, ...)
-    const cho  = Math.floor(offset / (28 * 21));      // alkukonsonantti
+    const jong = offset % 28;
+    const jung = Math.floor((offset / 28) % 21);
+    const cho  = Math.floor(offset / (28 * 21));
     const prefix = stem.slice(0, -1);
 
-    // Apumuuttuja: onko vokaali "valoisa" (ㅏ = 0, ㅗ = 8)
     const isBrightVowel = (jung === 0 || jung === 8);
 
-    // =========================================================================
-    // USE CASE 3: ㅂ-epäsäännöllinen (esim. 춥다 -> 추워요, 쉽다 -> 쉬워요)
-    // jong === 17 tarkoittaa ㅂ-loppukonsonanttia
-    // =========================================================================
+    // USE CASE 3: ㅂ-epäsäännöllinen
     if (jong === 17) {
         const regularB = ['입다', '잡다', '좁다', '씹다', '접다'];
         if (!regularB.includes(clean)) {
@@ -139,9 +211,7 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // =========================================================================
-    // USE CASE 4: 르-epäsäännöllinen (esim. 모르다 -> 몰라요, 부르다 -> 불러요)
-    // =========================================================================
+    // USE CASE 4: 르-epäsäännöllinen
     if (lastChar === '르' && prefix.length > 0) {
         const prevChar = prefix[prefix.length - 1];
         const prevCode = prevChar.charCodeAt(0);
@@ -170,9 +240,7 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // =========================================================================
-    // USE CASE 5: ㅡ-vokaaliin päättyvät ilman batchimia (esim. 쓰다 -> 써요, 예쁘다 -> 예뻐요)
-    // =========================================================================
+    // USE CASE 5: ㅡ-vokaaliin päättyvät ilman batchimia
     if (jung === 18 && jong === 0) {
         let useBright = false;
 
@@ -186,9 +254,9 @@ function conjugateKorean(term, rawPos) {
             }
         }
 
-        const newJung = useBright ? 0 : 4; // 0 = ㅏ, 4 = ㅓ
+        const newJung = useBright ? 0 : 4;
         const merged = String.fromCharCode(HANGUL_START + (cho * 21 + newJung) * 28);
-        const pastChar = String.fromCharCode(HANGUL_START + (cho * 21 + newJung) * 28 + 20); // 20 = ㅆ
+        const pastChar = String.fromCharCode(HANGUL_START + (cho * 21 + newJung) * 28 + 20);
 
         return {
             present: prefix + merged + '요',
@@ -196,12 +264,10 @@ function conjugateKorean(term, rawPos) {
         };
     }
 
-    // =========================================================================
-    // USE CASE 6: Vokaaliin päättyvät (ei batchimia, jong === 0)
-    // =========================================================================
+    // USE CASE 6: Vokaaliin päättyvät (ei batchimia)
     if (jong === 0) {
         if (jung === 0 || jung === 4 || jung === 1 || jung === 5) {
-            const pastChar = String.fromCharCode(code + 20); // + ㅆ
+            const pastChar = String.fromCharCode(code + 20);
             return { present: stem + '요', past: prefix + pastChar + '어요' };
         }
         if (jung === 8) {
@@ -221,10 +287,7 @@ function conjugateKorean(term, rawPos) {
         }
     }
 
-    // =========================================================================
-    // USE CASE 7: Säännöllinen perustaivutus (on batchim tai muut vokaalit)
-    // esim. 먹다 -> 먹어요 / 먹었어요, 좋다 -> 좋아요 / 좋았어요
-    // =========================================================================
+    // USE CASE 7: Säännöllinen perustaivutus
     if (isBrightVowel) {
         return {
             present: stem + '아요',
@@ -415,7 +478,6 @@ function runSearch(query) {
         }
     }
 
-    // Järjestys: ensin relevanssipisteet, tasapisteissä korean aakkosjärjestys (가, 나, 다...)
     matches.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
         return a.item.term.localeCompare(b.item.term, 'ko');
@@ -505,7 +567,28 @@ function renderCurrentPage() {
             badges += `<span class="badge exotic">✨ ${escapeHtml(item.exotic)}</span>`;
         }
 
-        // Lasketaan taivutus sarakkeen 2 (rawPos) perusteella
+        // 1. Ääntämisohje suomeksi
+        const pron = toFinnishPronunciation(item.term);
+        let pronHtml = '';
+        if (pron) {
+            pronHtml = `
+                <div class="details-label">Ääntäminen (suomeksi)</div>
+                <div class="conjugation-box" style="margin-bottom: 8px;">
+                    <div><strong>${escapeHtml(pron)}</strong></div>
+                </div>
+            `;
+        }
+
+        // 2. Lisähuomio CSV:stä
+        let extraHtml = '';
+        if (item.descExtra) {
+            extraHtml = `
+                <div class="details-label">Lisähuomio</div>
+                <div class="desc-extra" style="margin-top:0; padding-top:0; border-top:none; margin-bottom:8px;">${escapeHtml(item.descExtra)}</div>
+            `;
+        }
+
+        // 3. Taivutus sarakkeen 2 (rawPos) perusteella
         const conj = conjugateKorean(item.term, item.rawPos);
         let conjHtml = '';
         if (conj) {
@@ -518,15 +601,7 @@ function renderCurrentPage() {
             `;
         }
 
-        let extraHtml = '';
-        if (item.descExtra) {
-            extraHtml = `
-                <div class="details-label">Lisähuomio</div>
-                <div class="desc-extra" style="margin-top:0; padding-top:0; border-top:none; margin-bottom:8px;">${escapeHtml(item.descExtra)}</div>
-            `;
-        }
-
-        const hasDetails = Boolean(extraHtml || conjHtml);
+        const hasDetails = Boolean(pronHtml || extraHtml || conjHtml);
         const placeholderHtml = hasDetails
             ? ''
             : `<div class="details-placeholder">Ei lisätietoja sanasta <strong>${escapeHtml(item.term)}</strong>.</div>`;
@@ -550,6 +625,7 @@ function renderCurrentPage() {
 
         html += `
             <div class="card-details">
+                ${pronHtml}
                 ${extraHtml}
                 ${conjHtml}
                 ${placeholderHtml}
