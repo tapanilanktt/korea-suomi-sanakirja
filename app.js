@@ -612,7 +612,10 @@ function renderCurrentPage() {
                     <span class="term">${escapeHtml(item.term)}</span>
                     ${badges}
                 </div>
-                <span class="expand-icon">▾</span>
+                <div class="card-header-actions">
+                    <button type="button" class="copy-btn" title="Kopioi sana">📋</button>
+                    <span class="expand-icon">▾</span>
+                </div>
             </div>
         `;
 
@@ -634,8 +637,27 @@ function renderCurrentPage() {
 
         card.innerHTML = html;
 
-        card.addEventListener('click', () => {
+        // Lisätiedot avautuvat ja sulkeutuvat vain yläriviä (card-header) napauttamalla
+        const header = card.querySelector('.card-header');
+        header.addEventListener('click', () => {
             card.classList.toggle('expanded');
+        });
+
+        // Kopiointinappi kopioi vain sanan eikä avaa/sulje korttia
+        const copyBtn = card.querySelector('.copy-btn');
+        copyBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            try {
+                await navigator.clipboard.writeText(item.term);
+                copyBtn.textContent = '✓';
+                copyBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyBtn.textContent = '📋';
+                    copyBtn.classList.remove('copied');
+                }, 1200);
+            } catch (err) {
+                console.error('Kopiointi epäonnistui:', err);
+            }
         });
 
         resultsEl.appendChild(card);

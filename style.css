@@ -197,13 +197,7 @@ input[type="search"]:focus {
     padding: 16px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     border: 1px solid var(--border);
-    cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.card:active {
-    transform: scale(0.99);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .card.expanded {
@@ -220,12 +214,16 @@ input[type="search"]:focus {
     border-left-color: var(--primary);
 }
 
+/* Klikattava ylärivi lisätietojen avaamiseen */
 .card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
 
 .card-header-left {
@@ -233,6 +231,34 @@ input[type="search"]:focus {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
+}
+
+.card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.copy-btn {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.copy-btn:active {
+    background: #e2e8f0;
+}
+
+.copy-btn.copied {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
 }
 
 .expand-icon {
