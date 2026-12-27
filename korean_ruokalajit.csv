@@ -1,91 +1,91 @@
-﻿비빔밥;Noun;bibimbap;Sekuruoka. Riisikulho, jonka päällä on erilaisia vihanneksia, lihaa, kananmunaa ja gochujang-chilitahnaa.;T–TT (säädettävissä kastikkeen määrällä);E
-돌솥비빔밥;Noun;dolsotbibimbap;Kivikulhobibimbap. Kuumassa kivikulhossa tarjoiltu bibimbap, jossa riisin pohja rapeutuu (nurungji).;T–TT;E
-육회비빔밥;Noun;yukhoebibimbap;Raakalihabibimbap. Bibimbap, jonka päällä on seesamiöljyllä ja päärynällä maustettua raakaa naudanlihaa (yukhoe).;T–TT;EEE
-김밥;Noun;gimbap;Merilevärulla. Kuivattuun merileväarkkiin käärittyä seesamiöljyllä maustettua riisiä ja täytteitä (retiisi, porkkana, pinaatti, kananmuna).;;
-참치김밥;Noun;chamchigimbap;Tonnikalamerilevärulla. Gimbap, jossa on täytteenä majoneesilla maustettua tonnikalaa ja perillanlehtiä.;;
-불고기김밥;Noun;bulgogigimbap;Bulgogimerilevärulla. Gimbap, jossa on täytteenä makeahkoa marinoitua naudanlihaa (bulgogi).;;
-치즈김밥;Noun;chijeugimbap;Juustomerilevärulla. Gimbap, johon on lisätty viipaloitua sulatejuustoa.;;
-김치볶음밥;Noun;kimchibokkeumbap;Paistettu kimchiriisi. Kimchin ja riisin kanssa paistettu ruoka, päällä usein paistettu kananmuna.;TT;E
-새우볶음밥;Noun;saeubokkeumbap;Paistettu katkarapuriisi. Katkarapujen, vihannesten ja kananmunan kanssa paistettu riisi.;;
-제육덮밥;Noun;jeyukdeopbap;Tulinen porsasriisi. Gochujang-kastikkeessa paistettua porsaanlihaa ja vihanneksia riisin päällä.;TTT;E
-오징어덮밥;Noun;ojingeodeopbap;Tulinen kalmaririisi. Tulisessa chilikastikkeessa paistettua kalmaria ja vihanneksia riisin päällä.;TTT;EE
-불고기덮밥;Noun;bulgogideopbap;Bulgogiriisi. Marinoitua naudanlihaa (bulgogi) ja vihanneksia riisin päällä.;;
-국밥;Noun;gukbap;Keittoriisi. Yleisnimitys liha- tai mereneläväliemessä tarjoillulle keitolle, johon riisi on jo sekoitettu.;T–TT (myös mieto);EE
-돼지국밥;Noun;dwaejigukbap;Porsaankeittoriisi. Erityisesti Busanin seudun klassikko: täyteläinen porsaanluuliemi, porsaanlihaa ja riisiä.;(maustetaan itse tulisella dadaegi-tahnalla);EE
-소고기국밥;Noun;sogogigukbap;Naudanlihakeittoriisi. Mausteinen tai kirkas naudanliha- ja vihanneskeitto, jossa riisi mukana.;T–TTT;E
-죽;Noun;juk;Riisipuuro. Hitaasti keitetty suolainen puuro riisistä ja vedestä tai liemestä, usein kanan tai vihannesten kanssa.;;E
-전복죽;Noun;jeonbokjuk;Abaloniriisipuuro. Ylellinen ja ravitseva riisipuuro abalonisimpukasta ja seesamiöljystä.;;EEE
-김치;Noun;kimchi;Kimchi. Perinteinen korealainen hapatettu vihanneslisuke, useimmiten kiinankaalista ja retiisistä.;TT;E
-깍두기;Noun;kkakdugi;Retiisikimchi. Kuutioidusta korealaisesta retiisistä (mu) tehty rapea ja raikas kimchi.;TT;E
-동치미;Noun;dongchimi;Vesikimchi. Kirkas, mieto ja raikas hapatettu retiisiliemi ilman chilijauhetta.;;EE
-계란말이;Noun;gyeranmari;Korealainen munakasrulla. Ohuesta munakaskerroksesta rullattu suolainen lisuke, jonka sisällä voi olla vihanneksia tai merilevää.;;
-계란찜;Noun;gyeranjjim;Höyrytetty munakas. Kuohkea, suolainen kivikulhossa höyrytetty kananmunaruoka.;;E
-육회;Noun;yukhoe;Korealainen tartarpihvi. Ohueksi suikaloitu raaka naudanliha seesamiöljyllä, päärynäsuikaleilla ja munankeltuaisella.;;EEE
-불고기;Noun;bulgogi;Marinoitu liha. Ohueksi siivutettu, makeahkolla soijakastikepohjaisella marinadilla maustettu naudanliha.;;
-삼겹살;Noun;samgyeopsal;Porsaankylki. Pöytägrillissä kypsennettäviä paksuja, marinoimattomia porsaankylkiviipaleita.;;
-목살;Noun;moksal;Porsaanniska. Vähärasvaisempi ja mehevä pöytägrilliliha kuin samgyeopsal.;;
-갈비;Noun;galbi;Grillikyljet. Marinoituja tai marinoimattomia naudan tai porsaan kylkipaloja.;;
-닭갈비;Noun;dakgalbi;Tulinen pannukana. Isolla rautapannulla paistettua mausteista kanaa, kaalia, bataattia ja riisikakkuja.;TTT;E
-치즈닭갈비;Noun;chijeudakgalbi;Juustoinen tulinen pannukana. Dakgalbi, jonka päälle sulatetaan runsaasti mozzarellaa.;TT;
-족발;Noun;jokbal;Haudutettu porsaansorkka. Soijakastikkeessa, inkiväärissä ja mausteissa hitaasti haudutettua mureaa porsaanjalkaa.;(tulinen versio buljokbal TTTT);EEEE
-보쌈;Noun;bossam;Keitetty porsaanliha. Mausteliemessä mureaksi keitettyä porsaankylkeä, syödään salaatin ja makean kimchin kanssa.;(lisukkeet T–TT);EE
-곱창;Noun;gopchang;Grillatut porsaan tai naudan suolet. Erittäin suosittu ravintolaruoka ja juomalisuke, rapea pinta ja pehmeä sisus.;(tulinen versio TTT);EEEE
-막창;Noun;makchang;Grillattu juoksutusmaha / peräsuoli. Paksumpaa ja sitkeämpää kuin gopchang, suosittu Daegun alueella.;;EEEEE
-닭발;Noun;dakbal;Tuliset kananjalat. Erittäin tulisessa chilikastikkeessa paistettuja tai grillattuja kananjalkoja, suosittu iltaruoka.;TTTT–TTTTT;EEEEE
-치킨;Noun;chikin;Korealainen paistettu kana. Kaksoisfriteerattu erittäin rapea kana sellaisenaan (huraideu).;;
-양념치킨;Noun;yangnyeomchikin;Maustettu korealainen kana. Rapea paistettu kana makeassa ja miedosti tulisessa gochujang-valkosipulikastikkeessa.;T–TT;
-돈까스;Noun;donkkaseu;Korealainen porsaanleike. Korppujauhoissa friteerattu litteä porsaanleike ruskean kastikkeen ja kaalisalaatin kera.;;
-치즈돈까스;Noun;chijeudonkkaseu;Juustoporsaanleike. Donkkaseu, jonka sisällä on runsaasti sulavaa juustoa.;;
-김치찌개;Noun;kimchijjigae;Kimchipata. Tulisahko ja hapokas pata kypsyneestä kimchistä ja tofusta.;TT–TTT;E
-고기김치찌개;Noun;gogikimchijjigae;Lihakimchipata. Kimchijjigae, jossa on runsaasti porsaan- tai naudanlihaa.;TT–TTT;E
-돼지김치찌개;Noun;dwaejikimchijjigae;Porsaskimchipata. Erittäin yleinen kimchijjigae-versio porsaanlihalla (usein samgyeopsal).;TT–TTT;E
-참치김치찌개;Noun;chamchikimchijjigae;Tonnikalakimchipata. Suosittu arkinen kimchijjigae, jossa lihan sijaan käytetään säilyketonnikalaa.;TT–TTT;E
-스팸김치찌개;Noun;seupaemkimchijjigae;Spam-kimchipata. Kimchijjigae, jossa on kuutioitua säilykelihaa (Spam).;TT–TTT;E
-된장찌개;Noun;doenjangjjigae;Soijapaputahnapata. Suolainen ja täyteläinen pata fermentoidulla doenjang-tahnalla, tofulla ja vihanneksilla.;T;EE
-차돌된장찌개;Noun;chadoldoenjangjjigae;Naudankylki-soijapapupata. Doenjangjjigae, johon on lisätty ohutta ja rasvaista naudankylkeä (chadolbaegi). Erittäin suosittu grilliravintoloissa.;T;E
-해물된장찌개;Noun;haemuldoenjangjjigae;Merenelävä-soijapapupata. Doenjangjjigae simpukoilla, katkaravuilla ja kalmarilla.;T;EE
-청국장;Noun;cheonggukjang;Voimakas soijapapupata. Pitkään fermentoidusta soijapavusta tehty pata, jolla on erittäin voimakas tuoksu.;T;EEEE
-순두부찌개;Noun;sundubujjigae;Pehmeä tofupata. Erittäin pehmeästä tofusta valmistettu, tyypillisesti tulinen pata kivikulhossa.;TTT;EE
-해물순두부찌개;Noun;haemulsundubujjigae;Merenelävä-tofupata. Yleisin sundubujjigae-versio: pehmeä tofupata simpukoilla ja katkaravuilla.;TTT;EE
-소고기순두부찌개;Noun;sogogisundubujjigae;Naudanliha-tofupata. Pehmeä tofupata ohuilla naudanlihasuikaleilla.;TTT;E
-돼지순두부찌개;Noun;dwaejisundubujjigae;Porsas-tofupata. Pehmeä tofupata porsaanlihalla.;TTT;E
-부대찌개;Noun;budaejjigae;Sotilaspata. Tulinen sekopata, jossa kimchi, nakit, spam-liha, pavut ja ramyeon-nuudelit.;TT–TTT;E
-삼계탕;Noun;samgyetang;Ginseng-kanakeitto. Kokonainen nuori kana täytettynä tahmealla riisillä, ginsengillä, jujuballa ja valkosipulilla.;;EE
-설렁탕;Noun;seolleongtang;Naudanluuliemi. Maidonvalkea, mieto keitto, jota on haudutettu naudan luista tunteja.;;EE
-곰탕;Noun;gomtang;Pitkään haudutettu naudanlihakeitto. Kirkkaampi ja lihaisampi kuin seolleongtang.;;EE
-갈비탕;Noun;galbitang;Naudankylkikeitto. Kirkas, täyteläinen keitto luullisista naudankyljistä ja lasinuudeleista.;;E
-감자탕;Noun;gamjatang;Porsaanselkäkeitto. Täyteläinen ja tulinen keitto porsaan selkäluista, perunoista ja perillan siemenistä.;TT–TTT;EEE
-해장국;Noun;haejangguk;Krapulakeitto. Runsas liha-, luu- tai vihanneskeitto, syödään aamulla tai illanvieton jälkeen.;T–TTT;EEE
-뼈해장국;Noun;ppyeohaejangguk;Luu-krapulakeitto. Yksittäiselle hengelle tarjoiltu gamjatang-tyyppinen keitto porsaan selkäluulla.;TT–TTT;EEE
-육개장;Noun;yukgaejang;Tulinen naudanlihakeitto. Revittyä naudanlihaa, kevätsipulia, pavunituja ja lasinuudeleita punaisessa liemessä.;TTT;EE
-미역국;Noun;miyeokguk;Merileväkeitto. Kevyt ja ravitseva keitto wakame-merilevästä ja naudanlihasta tai simpukoista.;;EE
-순대국;Noun;sundaeguk;Verimakkarakeitto. Täyteläinen porsaanluuliemi, jossa korealaista verimakkaraa (sundae) ja lihaa.;T–TT (myös mieto);EEEE
-냉면;Noun;naengmyeon;Kylmät nuudelit. Yleisnimitys jääkylmille tattari- tai tärkkelysnuudeleille.;T–TTT (myös mieto);EE
-물냉면;Noun;mulnaengmyeon;Kylmät nuudelit liemessä. Jääkylmä, raikas ja hieman hapan naudanliha- tai dongchimi-liemi.;;EE
-비빔냉면;Noun;bibimnaengmyeon;Tuliset kylmät nuudelit. Kylmät nuudelit makeassa ja tulisessa gochujang-kastikkeessa ilman lientä.;TTT;EE
-자장면;Noun;jajangmyeon;Mustapapunuudelit. Korealais-kiinalainen klassikko: paksut vehnänuudelit mustassa soijapapukastikkeessa (chunjang).;;E
-짬뽕;Noun;jjamppong;Tulinen merenelävänuudelikeitto. Korealais-kiinalainen runsas keitto kalmarilla, simpukoilla ja vihanneksilla.;TTT–TTTT;E
-해물짬뽕;Noun;haemuljjamppong;Runsasmereellinen jjamppong. Jjamppong extra-määrällä simpukoita, kalmaria ja katkarapuja.;TTT–TTTT;E
-차돌짬뽕;Noun;chadoljjamppong;Naudankylkijjamppong. Täyteläisempi ja rasvaisempi jjamppong ohuella naudankyljellä (chadolbaegi).;TTT–TTTT;E
-칼국수;Noun;kalguksu;Veitsellä leikatut nuudelit. Käsintehtyjä paksuja vehnänuudeleita kevyessä äyriäis- tai kanaliemessä.;;E
-바지락칼국수;Noun;bajirakkalguksu;Simpukka-veitsinuudelit. Yleisin ravintolaversio kalguksusta: kirkas liemi täynnä pieniä simpukoita (bajirak).;;EE
-닭칼국수;Noun;dakkalguksu;Kana-veitsinuudelit. Kalguksu miedossa kanaliemessä ja revityssä kanassa.;;
-잔치국수;Noun;janchiguksu;Juhlanuudelikeitto. Ohuita vehnänuudeleita lämpimässä anjovisliemessä kesäkurpitsan ja kananmunan kera.;;E
-잡채;Noun;japchae;Lasinuudelipaistos. Bataattitärkkelysnuudeleita paistettuna vihannesten ja lihan kanssa soija-seesamikastikkeessa.;;
-라면;Noun;ramyeon;Korealaiset nuudelit. Mausteinen nuudelikeitto, usein lisätään kananmunaa, juustoa tai riisikakkuja.;TT–TTTT;
-치즈라면;Noun;chijeulamyeon;Juustoramyeon. Tulinen nuudelikeitto, jonka päälle on sulatettu juustoviipale pehmentämään makua.;T–TT;
-떡라면;Noun;tteokramyeon;Riisikakkuramyeon. Ramyeon, johon on lisätty viipaloituja riisikakkuja (tteok).;TT–TTT;E
-콩국수;Noun;kongguksu;Kylmät soijamaitonuudelit. Kesäruoka: nuudelit paksussa, viileässä ja pähkinäisessä soijapapujuomassa.;;EEE
-파전;Noun;pajeon;Kevätsipulilettu. Suolainen pannukakku, jossa on runsaasti kevätsipulia.;;
-해물파전;Noun;haemulpajeon;Merenelävä-kevätsipulilettu. Pajeon, johon on lisätty kalmaria, katkarapuja ja simpukoita.;;E
-김치전;Noun;kimchijeon;Kimchilettu. Rapeaksi paistettu suolainen pannukakku hienonnetusta kimchistä.;TT;E
-빈대떡;Noun;bindaetteok;Mungpapulettu. Paksu, rapeaksi paistettu mungpavusta ja iduista tehty suolainen lettu.;;E
-떡볶이;Noun;tteokbokki;Tuliset riisikakut. Sitkeitä riisikakkuja tulisessa ja makeassa gochujang-kastikkeessa.;TTT;EE
-로제떡볶이;Noun;rozetteokbokki;Rosé-riisikakut. Moderni tteokbokki, jonka tuliseen kastikkeeseen on lisätty kermaa tai maitoa.;TT;E
-치즈떡볶이;Noun;chijeutteokbokki;Juusto-riisikakut. Tteokbokki, jonka päälle on sulatettu runsaasti juustoa.;TT;E
-어묵;Noun;eomuk;Kalakakku. Kalatahnasta tehtyjä kakkuja vartaissa lämpimässä liemessä (tunnetaan myös nimellä odeng).;;EE
-순대;Noun;sundae;Korealainen verimakkara. Lasinuudeleilla, ohralla ja sianverellä täytetty höyrytetty makkara.;;EEE
-튀김;Noun;twigim;Friteeratut naposteltavat. Yleisnimitys friteeratuille kasviksille, kalmarille ja lasinuudelirullille.;;
-호떡;Noun;hotteok;Makea täytetty lettu. Paistettu lettu, jonka sisällä on sulaa fariinisokeria, kanelia ja pähkinöitä.;;
-붕어빵;Noun;bungeoppang;Kalaleivonnainen. Kalanmuotoinen makea vohveli, jonka sisällä on punapaputahnaa tai vaniljakreemiä.;;E
-빙수;Noun;bingsu;Jäämurskajälkiruoka. Ohueksi raastettua maitojäätä makeutetuilla punaisilla pavuilla tai hedelmillä.;;
+﻿비빔밥;Substantiivi;bibimbap;Sekuruoka. Riisikulho, jonka päällä on erilaisia vihanneksia, lihaa, kananmunaa ja gochujang-chilitahnaa.;T–TT (säädettävissä kastikkeen määrällä);E
+돌솥비빔밥;Substantiivi;dolsotbibimbap;Kivikulhobibimbap. Kuumassa kivikulhossa tarjoiltu bibimbap, jossa riisin pohja rapeutuu (nurungji).;T–TT;E
+육회비빔밥;Substantiivi;yukhoebibimbap;Raakalihabibimbap. Bibimbap, jonka päällä on seesamiöljyllä ja päärynällä maustettua raakaa naudanlihaa (yukhoe).;T–TT;EEE
+김밥;Substantiivi;gimbap / kimbap;Merilevärulla. Kuivattuun merileväarkkiin käärittyä seesamiöljyllä maustettua riisiä ja täytteitä (retiisi, porkkana, pinaatti, kananmuna).;;
+참치김밥;Substantiivi;chamchigimbap / chamchikimbap;Tonnikalamerilevärulla. Gimbap, jossa on täytteenä majoneesilla maustettua tonnikalaa ja perillanlehtiä.;;
+불고기김밥;Substantiivi;bulgogigimbap / bulgogikimbap;Bulgogimerilevärulla. Gimbap, jossa on täytteenä makeahkoa marinoitua naudanlihaa (bulgogi).;;
+치즈김밥;Substantiivi;chijeugimbap / chijeukimbap;Juustomerilevärulla. Gimbap, johon on lisätty viipaloitua sulatejuustoa.;;
+김치볶음밥;Substantiivi;kimchibokkeumbap;Paistettu kimchiriisi. Kimchin ja riisin kanssa paistettu ruoka, päällä usein paistettu kananmuna.;TT;E
+새우볶음밥;Substantiivi;saeubokkeumbap;Paistettu katkarapuriisi. Katkarapujen, vihannesten ja kananmunan kanssa paistettu riisi.;;
+제육덮밥;Substantiivi;jeyukdeopbap;Tulinen porsasriisi. Gochujang-kastikkeessa paistettua porsaanlihaa ja vihanneksia riisin päällä.;TTT;E
+오징어덮밥;Substantiivi;ojingeodeopbap;Tulinen kalmaririisi. Tulisessa chilikastikkeessa paistettua kalmaria ja vihanneksia riisin päällä.;TTT;EE
+불고기덮밥;Substantiivi;bulgogideopbap;Bulgogiriisi. Marinoitua naudanlihaa (bulgogi) ja vihanneksia riisin päällä.;;
+국밥;Substantiivi;gukbap;Keittoriisi. Yleisnimitys liha- tai mereneläväliemessä tarjoillulle keitolle, johon riisi on jo sekoitettu.;T–TT (myös mieto);EE
+돼지국밥;Substantiivi;dwaejigukbap;Porsaankeittoriisi. Erityisesti Busanin seudun klassikko: täyteläinen porsaanluuliemi, porsaanlihaa ja riisiä.;(maustetaan itse tulisella dadaegi-tahnalla);EE
+소고기국밥;Substantiivi;sogogigukbap;Naudanlihakeittoriisi. Mausteinen tai kirkas naudanliha- ja vihanneskeitto, jossa riisi mukana.;T–TTT;E
+죽;Substantiivi;juk;Riisipuuro. Hitaasti keitetty suolainen puuro riisistä ja vedestä tai liemestä, usein kanan tai vihannesten kanssa.;;E
+전복죽;Substantiivi;jeonbokjuk;Abaloniriisipuuro. Ylellinen ja ravitseva riisipuuro abalonisimpukasta ja seesamiöljystä.;;EEE
+김치;Substantiivi;kimchi;Kimchi. Perinteinen korealainen hapatettu vihanneslisuke, useimmiten kiinankaalista ja retiisistä.;TT;E
+깍두기;Substantiivi;kkakdugi;Retiisikimchi. Kuutioidusta korealaisesta retiisistä (mu) tehty rapea ja raikas kimchi.;TT;E
+동치미;Substantiivi;dongchimi;Vesikimchi. Kirkas, mieto ja raikas hapatettu retiisiliemi ilman chilijauhetta.;;EE
+계란말이;Substantiivi;gyeranmari;Korealainen munakasrulla. Ohuesta munakaskerroksesta rullattu suolainen lisuke, jonka sisällä voi olla vihanneksia tai merilevää.;;
+계란찜;Substantiivi;gyeranjjim;Höyrytetty munakas. Kuohkea, suolainen kivikulhossa höyrytetty kananmunaruoka.;;E
+육회;Substantiivi;yukhoe;Korealainen tartarpihvi. Ohueksi suikaloitu raaka naudanliha seesamiöljyllä, päärynäsuikaleilla ja munankeltuaisella.;;EEE
+불고기;Substantiivi;bulgogi;Marinoitu liha. Ohueksi siivutettu, makeahkolla soijakastikepohjaisella marinadilla maustettu naudanliha.;;
+삼겹살;Substantiivi;samgyeopsal;Porsaankylki. Pöytägrillissä kypsennettäviä paksuja, marinoimattomia porsaankylkiviipaleita.;;
+목살;Substantiivi;moksal;Porsaanniska. Vähärasvaisempi ja mehevä pöytägrilliliha kuin samgyeopsal.;;
+갈비;Substantiivi;galbi;Grillikyljet. Marinoituja tai marinoimattomia naudan tai porsaan kylkipaloja.;;
+닭갈비;Substantiivi;dakgalbi;Tulinen pannukana. Isolla rautapannulla paistettua mausteista kanaa, kaalia, bataattia ja riisikakkuja.;TTT;E
+치즈닭갈비;Substantiivi;chijeudakgalbi;Juustoinen tulinen pannukana. Dakgalbi, jonka päälle sulatetaan runsaasti mozzarellaa.;TT;
+족발;Substantiivi;jokbal;Haudutettu porsaansorkka. Soijakastikkeessa, inkiväärissä ja mausteissa hitaasti haudutettua mureaa porsaanjalkaa.;(tulinen versio buljokbal TTTT);EEEE
+보쌈;Substantiivi;bossam;Keitetty porsaanliha. Mausteliemessä mureaksi keitettyä porsaankylkeä, syödään salaatin ja makean kimchin kanssa.;(lisukkeet T–TT);EE
+곱창;Substantiivi;gopchang;Grillatut porsaan tai naudan suolet. Erittäin suosittu ravintolaruoka ja juomalisuke, rapea pinta ja pehmeä sisus.;(tulinen versio TTT);EEEE
+막창;Substantiivi;makchang;Grillattu juoksutusmaha / peräsuoli. Paksumpaa ja sitkeämpää kuin gopchang, suosittu Daegun alueella.;;EEEEE
+닭발;Substantiivi;dakbal;Tuliset kananjalat. Erittäin tulisessa chilikastikkeessa paistettuja tai grillattuja kananjalkoja, suosittu iltaruoka.;TTTT–TTTTT;EEEEE
+치킨;Substantiivi;chikin;Korealainen paistettu kana. Kaksoisfriteerattu erittäin rapea kana sellaisenaan (huraideu).;;
+양념치킨;Substantiivi;yangnyeomchikin;Maustettu korealainen kana. Rapea paistettu kana makeassa ja miedosti tulisessa gochujang-valkosipulikastikkeessa.;T–TT;
+돈까스;Substantiivi;donkkaseu;Korealainen porsaanleike. Korppujauhoissa friteerattu litteä porsaanleike ruskean kastikkeen ja kaalisalaatin kera.;;
+치즈돈까스;Substantiivi;chijeudonkkaseu;Juustoporsaanleike. Donkkaseu, jonka sisällä on runsaasti sulavaa juustoa.;;
+김치찌개;Substantiivi;kimchijjigae;Kimchipata. Tulisahko ja hapokas pata kypsyneestä kimchistä ja tofusta.;TT–TTT;E
+고기김치찌개;Substantiivi;gogikimchijjigae;Lihakimchipata. Kimchijjigae, jossa on runsaasti porsaan- tai naudanlihaa.;TT–TTT;E
+돼지김치찌개;Substantiivi;dwaejikimchijjigae;Porsaskimchipata. Erittäin yleinen kimchijjigae-versio porsaanlihalla (usein samgyeopsal).;TT–TTT;E
+참치김치찌개;Substantiivi;chamchikimchijjigae;Tonnikalakimchipata. Suosittu arkinen kimchijjigae, jossa lihan sijaan käytetään säilyketonnikalaa.;TT–TTT;E
+스팸김치찌개;Substantiivi;seupaemkimchijjigae;Spam-kimchipata. Kimchijjigae, jossa on kuutioitua säilykelihaa (Spam).;TT–TTT;E
+된장찌개;Substantiivi;doenjangjjigae;Soijapaputahnapata. Suolainen ja täyteläinen pata fermentoidulla doenjang-tahnalla, tofulla ja vihanneksilla.;T;EE
+차돌된장찌개;Substantiivi;chadoldoenjangjjigae;Naudankylki-soijapapupata. Doenjangjjigae, johon on lisätty ohutta ja rasvaista naudankylkeä (chadolbaegi). Erittäin suosittu grilliravintoloissa.;T;E
+해물된장찌개;Substantiivi;haemuldoenjangjjigae;Merenelävä-soijapapupata. Doenjangjjigae simpukoilla, katkaravuilla ja kalmarilla.;T;EE
+청국장;Substantiivi;cheonggukjang;Voimakas soijapapupata. Pitkään fermentoidusta soijapavusta tehty pata, jolla on erittäin voimakas tuoksu.;T;EEEE
+순두부찌개;Substantiivi;sundubujjigae;Pehmeä tofupata. Erittäin pehmeästä tofusta valmistettu, tyypillisesti tulinen pata kivikulhossa.;TTT;EE
+해물순두부찌개;Substantiivi;haemulsundubujjigae;Merenelävä-tofupata. Yleisin sundubujjigae-versio: pehmeä tofupata simpukoilla ja katkaravuilla.;TTT;EE
+소고기순두부찌개;Substantiivi;sogogisundubujjigae;Naudanliha-tofupata. Pehmeä tofupata ohuilla naudanlihasuikaleilla.;TTT;E
+돼지순두부찌개;Substantiivi;dwaejisundubujjigae;Porsas-tofupata. Pehmeä tofupata porsaanlihalla.;TTT;E
+부대찌개;Substantiivi;budaejjigae;Sotilaspata. Tulinen sekopata, jossa kimchi, nakit, spam-liha, pavut ja ramyeon-nuudelit.;TT–TTT;E
+삼계탕;Substantiivi;samgyetang;Ginseng-kanakeitto. Kokonainen nuori kana täytettynä tahmealla riisillä, ginsengillä, jujuballa ja valkosipulilla.;;EE
+설렁탕;Substantiivi;seolleongtang;Naudanluuliemi. Maidonvalkea, mieto keitto, jota on haudutettu naudan luista tunteja.;;EE
+곰탕;Substantiivi;gomtang;Pitkään haudutettu naudanlihakeitto. Kirkkaampi ja lihaisampi kuin seolleongtang.;;EE
+갈비탕;Substantiivi;galbitang;Naudankylkikeitto. Kirkas, täyteläinen keitto luullisista naudankyljistä ja lasinuudeleista.;;E
+감자탕;Substantiivi;gamjatang;Porsaanselkäkeitto. Täyteläinen ja tulinen keitto porsaan selkäluista, perunoista ja perillan siemenistä.;TT–TTT;EEE
+해장국;Substantiivi;haejangguk;Krapulakeitto. Runsas liha-, luu- tai vihanneskeitto, syödään aamulla tai illanvieton jälkeen.;T–TTT;EEE
+뼈해장국;Substantiivi;ppyeohaejangguk;Luu-krapulakeitto. Yksittäiselle hengelle tarjoiltu gamjatang-tyyppinen keitto porsaan selkäluulla.;TT–TTT;EEE
+육개장;Substantiivi;yukgaejang;Tulinen naudanlihakeitto. Revittyä naudanlihaa, kevätsipulia, pavunituja ja lasinuudeleita punaisessa liemessä.;TTT;EE
+미역국;Substantiivi;miyeokguk;Merileväkeitto. Kevyt ja ravitseva keitto wakame-merilevästä ja naudanlihasta tai simpukoista.;;EE
+순대국;Substantiivi;sundaeguk;Verimakkarakeitto. Täyteläinen porsaanluuliemi, jossa korealaista verimakkaraa (sundae) ja lihaa.;T–TT (myös mieto);EEEE
+냉면;Substantiivi;naengmyeon;Kylmät nuudelit. Yleisnimitys jääkylmille tattari- tai tärkkelysnuudeleille.;T–TTT (myös mieto);EE
+물냉면;Substantiivi;mulnaengmyeon;Kylmät nuudelit liemessä. Jääkylmä, raikas ja hieman hapan naudanliha- tai dongchimi-liemi.;;EE
+비빔냉면;Substantiivi;bibimnaengmyeon;Tuliset kylmät nuudelit. Kylmät nuudelit makeassa ja tulisessa gochujang-kastikkeessa ilman lientä.;TTT;EE
+자장면;Substantiivi;jajangmyeon / jjajangmyeon;Mustapapunuudelit. Korealais-kiinalainen klassikko: paksut vehnänuudelit mustassa soijapapukastikkeessa (chunjang).;;E
+짬뽕;Substantiivi;jjamppong;Tulinen merenelävänuudelikeitto. Korealais-kiinalainen runsas keitto kalmarilla, simpukoilla ja vihanneksilla.;TTT–TTTT;E
+해물짬뽕;Substantiivi;haemuljjamppong;Runsasmereellinen jjamppong. Jjamppong extra-määrällä simpukoita, kalmaria ja katkarapuja.;TTT–TTTT;E
+차돌짬뽕;Substantiivi;chadoljjamppong;Naudankylkijjamppong. Täyteläisempi ja rasvaisempi jjamppong ohuella naudankyljellä (chadolbaegi).;TTT–TTTT;E
+칼국수;Substantiivi;kalguksu;Veitsellä leikatut nuudelit. Käsintehtyjä paksuja vehnänuudeleita kevyessä äyriäis- tai kanaliemessä.;;E
+바지락칼국수;Substantiivi;bajirakkalguksu;Simpukka-veitsinuudelit. Yleisin ravintolaversio kalguksusta: kirkas liemi täynnä pieniä simpukoita (bajirak).;;EE
+닭칼국수;Substantiivi;dakkalguksu;Kana-veitsinuudelit. Kalguksu miedossa kanaliemessä ja revityssä kanassa.;;
+잔치국수;Substantiivi;janchiguksu;Juhlanuudelikeitto. Ohuita vehnänuudeleita lämpimässä anjovisliemessä kesäkurpitsan ja kananmunan kera.;;E
+잡채;Substantiivi;japchae;Lasinuudelipaistos. Bataattitärkkelysnuudeleita paistettuna vihannesten ja lihan kanssa soija-seesamikastikkeessa.;;
+라면;Substantiivi;ramyeon / ramen;Korealaiset nuudelit. Mausteinen nuudelikeitto, usein lisätään kananmunaa, juustoa tai riisikakkuja.;TT–TTTT;
+치즈라면;Substantiivi;chijeuramyeon / chijeu ramen;Juustoramyeon. Tulinen nuudelikeitto, jonka päälle on sulatettu juustoviipale pehmentämään makua.;T–TT;
+떡라면;Substantiivi;tteokramyeon;Riisikakkuramyeon. Ramyeon, johon on lisätty viipaloituja riisikakkuja (tteok).;TT–TTT;E
+콩국수;Substantiivi;kongguksu;Kylmät soijamaitonuudelit. Kesäruoka: nuudelit paksussa, viileässä ja pähkinäisessä soijapapujuomassa.;;EEE
+파전;Substantiivi;pajeon;Kevätsipulilettu. Suolainen pannukakku, jossa on runsaasti kevätsipulia.;;
+해물파전;Substantiivi;haemulpajeon;Merenelävä-kevätsipulilettu. Pajeon, johon on lisätty kalmaria, katkarapuja ja simpukoita.;;E
+김치전;Substantiivi;kimchijeon;Kimchilettu. Rapeaksi paistettu suolainen pannukakku hienonnetusta kimchistä.;TT;E
+빈대떡;Substantiivi;bindaetteok;Mungpapulettu. Paksu, rapeaksi paistettu mungpavusta ja iduista tehty suolainen lettu.;;E
+떡볶이;Substantiivi;tteokbokki / topokki;Tuliset riisikakut. Sitkeitä riisikakkuja tulisessa ja makeassa gochujang-kastikkeessa.;TTT;EE
+로제떡볶이;Substantiivi;rojettokbokki / rozetteokbokki;Rosé-riisikakut. Moderni tteokbokki, jonka tuliseen kastikkeeseen on lisätty kermaa tai maitoa.;TT;E
+치즈떡볶이;Substantiivi;chijeutteokbokki;Juusto-riisikakut. Tteokbokki, jonka päälle on sulatettu runsaasti juustoa.;TT;E
+어묵;Substantiivi;eomuk;Kalakakku. Kalatahnasta tehtyjä kakkuja vartaissa lämpimässä liemessä (tunnetaan myös nimellä odeng).;;EE
+순대;Substantiivi;sundae;Korealainen verimakkara. Lasinuudeleilla, ohralla ja sianverellä täytetty höyrytetty makkara.;;EEE
+튀김;Substantiivi;twigim;Friteeratut naposteltavat. Yleisnimitys friteeratuille kasviksille, kalmarille ja lasinuudelirullille.;;
+호떡;Substantiivi;hotteok;Makea täytetty lettu. Paistettu lettu, jonka sisällä on sulaa fariinisokeria, kanelia ja pähkinöitä.;;
+붕어빵;Substantiivi;bungeoppang;Kalaleivonnainen. Kalanmuotoinen makea vohveli, jonka sisällä on punapaputahnaa tai vaniljakreemiä.;;E
+빙수;Substantiivi;bingsu;Jäämurskajälkiruoka. Ohueksi raastettua maitojäätä makeutetuilla punaisilla pavuilla tai hedelmillä.;;
