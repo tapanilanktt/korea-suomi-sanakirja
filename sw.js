@@ -1,4 +1,4 @@
-const CACHE_NAME = 'korea-suomi-v1';
+const CACHE_NAME = 'korea-suomi-v2';
 
 const ASSETS_TO_CACHE = [
     './',
