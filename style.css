@@ -244,10 +244,6 @@ body {
     transition: transform 0.12s ease, background-color 0.2s ease;
 }
 
-.help-btn:hover {
-    background: var(--food-hover);
-}
-
 .help-btn:active {
     transform: scale(0.92);
 }
@@ -659,6 +655,62 @@ body {
 
 .help-section li strong {
     color: var(--text);
+}
+
+/* ===== PALAUTE ===== */
+.feedback-link-btn {
+    margin-top: 24px;
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.feedback-link-btn:active {
+    background: var(--border);
+}
+
+.feedback-textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--card-muted);
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.feedback-textarea:focus {
+    border-color: var(--primary);
+    background: var(--card);
+}
+
+.feedback-status {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    min-height: 1.2em;
+}
+
+.feedback-status.success {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.feedback-submit-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    font-size: 1rem;
 }
 
 /* ===== ANIMAATIOT ===== */

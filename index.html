@@ -23,8 +23,11 @@
                     🍜 Ruokalajit
                 </button>
             </div>
+            <button class="feedback-link-btn" onclick="openFeedbackModal()">
+                💬 Anna palautetta
+            </button>
             <footer class="home-footer">
-                <div class="app-version">Versio 1.10</div>
+                <div class="app-version">Versio 1.11</div>
                 <div>© 2027 Tapanilan kotitietokonetuki</div>
             </footer>
         </div>
@@ -65,9 +68,9 @@
                         <h3>📖 Sanakirjan vinkit</h3>
                         <p class="help-note">Painamalla mitä tahansa hakutuloksen riviä saat esiin lisätietoja sanasta:</p>
                         <ul>
-                            <li><strong>Ääntämisohje</strong><br>Karkea suomenkielinen lukutapa (esim. <em>한국어 → han-gu-go</em>)<br><br></li>
-                            <li><strong>Taivutus (해요체)</strong><br>Verbeille ja adjektiiveille kohtelias arkikielen <strong>preesens</strong> ja <strong>imperfekti</strong><br><br></li>
-                            <li><strong>Kopiointi (📋)</strong><br>Kopioi korealaisen sanan leikepöydälle<br><br></li>
+                            <li><strong>Ääntämisohje</strong> – Karkea suomenkielinen lukutapa (esim. <em>한국어 → han-gu-go</em>)</li>
+                            <li><strong>Taivutus (해요체)</strong> – Verbeille ja adjektiiveille kohtelias arkikielen <strong>preesens</strong> ja <strong>imperfekti</strong></li>
+                            <li><strong>Kopiointi (📋)</strong> – Kopioi korealaisen sanan leikepöydälle</li>
                         </ul>
                     </div>
                 </div>
@@ -98,6 +101,24 @@
                         </ul>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PALAUTEIKKUNA -->
+    <div class="modal-overlay" id="feedbackModal" onclick="if (event.target === this) closeFeedbackModal()">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+            <div class="modal-header">
+                <h2 id="feedbackModalTitle">Anna palautetta</h2>
+                <button class="modal-close" onclick="closeFeedbackModal()" aria-label="Sulje">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="help-note">Puuttuuko jokin sana tai ruokalaji? Löysitkö virheen? Kirjoita viesti alla olevaan kenttään.</p>
+                <textarea id="feedbackText" class="feedback-textarea" rows="4" placeholder="Kirjoita palautteesi tähän..."></textarea>
+                <div class="feedback-status" id="feedbackStatus"></div>
+                <button type="button" class="menu-btn btn-dict feedback-submit-btn" id="feedbackSubmitBtn" onclick="submitFeedback()">
+                    Lähetä palaute
+                </button>
             </div>
         </div>
     </div>
