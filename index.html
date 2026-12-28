@@ -27,7 +27,7 @@
                 💬 Anna palautetta
             </button>
             <footer class="home-footer">
-                <div class="app-version">Versio 1.11</div>
+                <div class="app-version">Versio 1.12</div>
                 <div>© 2027 Tapanilan kotitietokonetuki</div>
             </footer>
         </div>
@@ -42,7 +42,10 @@
                         <button class="help-btn" id="helpBtn" onclick="openHelpModal()" title="Ohje" aria-label="Ohje" style="display: none;">?</button>
                     </div>
                 </div>
-                <input type="search" id="searchInput" placeholder="Hae koreaksi (한국어) tai suomeksi..." autocomplete="off">
+                <div class="search-input-row">
+                    <input type="search" id="searchInput" placeholder="Hae koreaksi (한국어) tai suomeksi..." autocomplete="off">
+                    <button type="button" class="kb-toggle-btn" id="kbToggleBtn" onclick="toggleHangulKeyboard()" title="Hangeul-näppäimistö" aria-label="Hangeul-näppäimistö">⌨️</button>
+                </div>
                 <div class="status" id="status">Ladataan...</div>
             </div>
 
@@ -51,6 +54,8 @@
                 <div class="results" id="results"></div>
                 <div id="paginationBottom"></div>
             </div>
+
+            <div class="hangul-keyboard" id="hangulKeyboard" aria-label="Hangeul-näppäimistö"></div>
         </div>
     </div>
 
@@ -124,6 +129,7 @@
     </div>
 
     <script src="search.js"></script>
+    <script src="keyboard.js"></script>
     <script src="app.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
