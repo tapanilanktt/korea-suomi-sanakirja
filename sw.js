@@ -1,10 +1,12 @@
-const CACHE_NAME = 'korea-suomi-v18';
+const CACHE_NAME = 'korea-suomi-v19';
 
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './style.css',
     './search.js',
+    './feedback.js',
+    './korean.js',
     './app.js',
     './manifest.json',
     './sanakirja.csv',
