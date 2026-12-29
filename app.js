@@ -14,6 +14,19 @@ const SOURCES = {
 // Sivutuksen koko: montako osumaa näytetään per sivu
 const PAGE_SIZE = 20;
 
+// Asetusten tallennusavain
+const SETTING_SHOW_HANJA_KEY = 'settingShowHanja';
+
+function loadShowHanjaSetting() {
+    try {
+        return localStorage.getItem(SETTING_SHOW_HANJA_KEY) === 'true';
+    } catch (err) {
+        return false;
+    }
+}
+
+let showHanja = loadShowHanjaSetting();
+
 let currentMode = null;
 let cache = { dict: null, food: null };
 let activeList = [];
@@ -22,6 +35,7 @@ let currentPage = 1;
 
 const homeScreen = document.getElementById('homeScreen');
 const searchScreen = document.getElementById('searchScreen');
+const settingsScreen = document.getElementById('settingsScreen');
 const modeTitle = document.getElementById('modeTitle');
 const searchInput = document.getElementById('searchInput');
 const statusEl = document.getElementById('status');
@@ -34,6 +48,20 @@ const helpModal = document.getElementById('helpModal');
 const helpModalTitle = document.getElementById('helpModalTitle');
 const dictHelpContent = document.getElementById('dictHelpContent');
 const foodHelpContent = document.getElementById('foodHelpContent');
+const showHanjaCheckbox = document.getElementById('showHanjaCheckbox');
+
+// Alustetaan asetusten valintaruutu
+if (showHanjaCheckbox) {
+    showHanjaCheckbox.checked = showHanja;
+    showHanjaCheckbox.addEventListener('change', (e) => {
+        showHanja = e.target.checked;
+        try {
+            localStorage.setItem(SETTING_SHOW_HANJA_KEY, String(showHanja));
+        } catch (err) {
+            console.error('Asetuksen tallennus epäonnistui:', err);
+        }
+    });
+}
 
 // Asetetaan aloitustila selaimen historiaan
 history.replaceState({ view: 'home' }, '');
@@ -43,13 +71,15 @@ window.addEventListener('popstate', (event) => {
     const state = event.state;
     if (state && state.view === 'search' && state.mode) {
         openMode(state.mode, false);
+    } else if (state && state.view === 'settings') {
+        openSettings(false);
     } else {
         goHome(false);
     }
 });
 
 function goHome(fromButton = true) {
-    if (fromButton && history.state && history.state.view === 'search') {
+    if (fromButton && history.state && (history.state.view === 'search' || history.state.view === 'settings')) {
         history.back();
         return;
     }
@@ -57,8 +87,12 @@ function goHome(fromButton = true) {
     currentMode = null;
     closeHelpModal();
     closeFeedbackModal();
+    if (typeof toggleHangulKeyboard === 'function') {
+        toggleHangulKeyboard(false);
+    }
     if (helpBtn) helpBtn.style.display = 'none';
     searchScreen.style.display = 'none';
+    settingsScreen.style.display = 'none';
     homeScreen.style.display = 'flex';
     searchInput.value = '';
     resultsEl.innerHTML = '';
@@ -66,6 +100,24 @@ function goHome(fromButton = true) {
     paginationBottomEl.innerHTML = '';
     currentMatches = [];
     currentPage = 1;
+}
+
+function openSettings(pushToHistory = true) {
+    if (pushToHistory) {
+        history.pushState({ view: 'settings' }, '');
+    }
+
+    currentMode = null;
+    closeHelpModal();
+    closeFeedbackModal();
+    if (typeof toggleHangulKeyboard === 'function') {
+        toggleHangulKeyboard(false);
+    }
+    if (helpBtn) helpBtn.style.display = 'none';
+
+    homeScreen.style.display = 'none';
+    searchScreen.style.display = 'none';
+    settingsScreen.style.display = 'flex';
 }
 
 function openHelpModal() {
@@ -129,6 +181,7 @@ async function openMode(mode, pushToHistory = true) {
     }
 
     homeScreen.style.display = 'none';
+    settingsScreen.style.display = 'none';
     searchScreen.style.display = 'flex';
 
     statusEl.textContent = 'Ladataan...';
@@ -165,7 +218,6 @@ function parseCSV(text, source) {
 
         if (cols.length >= 1 && cols[0] !== '') {
             const term = cols[0] || '';
-            // Esipuretaan enintään 8 ensimmäistä tavua jamoiksi omaan metakenttään (search.js)
             const jamo = decomposeToJamo(term, 8);
 
             if (source === 'food') {
@@ -173,6 +225,8 @@ function parseCSV(text, source) {
                     source: 'food',
                     term,
                     jamo,
+                    hanja: '',
+                    hanjaLen: 0,
                     rawPos: cols[1] || '',
                     pos: translatePos(cols[1] || ''),
                     shortTrans: cols[2] || '',
@@ -182,15 +236,19 @@ function parseCSV(text, source) {
                     descExtra: ''
                 });
             } else {
+                // sanakirja.csv: hangeul;hanja;sanaluokka;suomennos;kuvaus;lisäkuvaus;...
+                const hanja = extractHanja(cols[1] || '');
                 list.push({
                     source: 'dict',
                     term,
                     jamo,
-                    rawPos: cols[1] || '',
-                    pos: translatePos(cols[1] || ''),
-                    shortTrans: cols[2] || '',
-                    desc: cols[3] || '',
-                    descExtra: cols[4] || '',
+                    hanja,
+                    hanjaLen: Array.from(hanja).length,
+                    rawPos: cols[2] || '',
+                    pos: translatePos(cols[2] || ''),
+                    shortTrans: cols[3] || '',
+                    desc: cols[4] || '',
+                    descExtra: cols[5] || '',
                     spice: '',
                     exotic: ''
                 });
@@ -296,6 +354,15 @@ function renderCurrentPage() {
             headerBadges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
         }
 
+        let hanjaButtonsHtml = '';
+        if (currentMode === 'dict' && showHanja && item.hanja) {
+            const chars = Array.from(item.hanja);
+            const btns = chars.map((ch) =>
+                `<button type="button" class="hanja-btn" data-hanja="${escapeHtml(ch)}" title="Hae hanjalla ${escapeHtml(ch)}">${escapeHtml(ch)}</button>`
+            ).join('');
+            hanjaButtonsHtml = `<div class="hanja-row">${btns}</div>`;
+        }
+
         let foodMetaBadges = '';
         if (item.spice) {
             foodMetaBadges += `<span class="badge spice">🌶️ ${escapeHtml(item.spice)}</span>`;
@@ -351,6 +418,7 @@ function renderCurrentPage() {
                         <span class="term">${escapeHtml(item.term)}</span>
                         ${headerBadges}
                     </div>
+                    ${hanjaButtonsHtml}
                     ${foodMetaRowHtml}
                 </div>
                 <div class="card-header-actions">
@@ -381,6 +449,16 @@ function renderCurrentPage() {
         const header = card.querySelector('.card-header');
         header.addEventListener('click', () => {
             card.classList.toggle('expanded');
+        });
+
+        card.querySelectorAll('.hanja-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ch = btn.dataset.hanja || '';
+                if (!ch) return;
+                searchInput.value = ch;
+                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            });
         });
 
         const copyBtn = card.querySelector('.copy-btn');

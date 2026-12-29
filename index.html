@@ -23,11 +23,13 @@
                     🍜 Ruokalajit
                 </button>
             </div>
-            <button class="feedback-link-btn" onclick="openFeedbackModal()">
-                💬 Anna palautetta
-            </button>
+            <div class="home-secondary-actions">
+                <button class="feedback-link-btn" onclick="openSettings()">
+                    ⚙️ Asetukset
+                </button>
+            </div>
             <footer class="home-footer">
-                <div class="app-version">Versio 1.20</div>
+                <div class="app-version">Versio 1.21</div>
                 <div>© 2027 Tapanilan kotitietokonetuki</div>
             </footer>
         </div>
@@ -56,6 +58,51 @@
             </div>
 
             <div class="hangul-keyboard" id="hangulKeyboard" aria-label="Hangeul-näppäimistö"></div>
+        </div>
+
+        <!-- ASETUKSET-NÄKYMÄ -->
+        <div class="settings-screen" id="settingsScreen">
+            <div class="top-bar">
+                <div class="top-row">
+                    <button class="back-btn" onclick="goHome()">← Valikko</button>
+                    <h1>⚙️ Asetukset</h1>
+                    <div class="top-row-right"></div>
+                </div>
+            </div>
+
+            <div class="results-scroll settings-scroll">
+                <div class="settings-section" id="settingsList">
+                    <h2>Yleiset asetukset</h2>
+                    <label class="settings-toggle-row" for="showHanjaCheckbox">
+                        <div class="settings-toggle-text">
+                            <strong>Näytä hanja</strong>
+                            <span>Näyttää sinokorealaisten sanojen hanja-merkit painikkeina sanakirjakorteissa.</span>
+                        </div>
+                        <input type="checkbox" id="showHanjaCheckbox" class="settings-checkbox">
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Tietoja</h2>
+                    <div class="settings-info-row">
+                        <span>Versio</span>
+                        <strong>1.21</strong>
+                    </div>
+                    <div class="settings-info-row">
+                        <span>Tekijä</span>
+                        <strong>Tapanilan kotitietokonetuki</strong>
+                    </div>
+                </div>
+				<div class="top-bar">
+					<div class="top-row">
+						<button class="feedback-link-btn" onclick="openFeedbackModal()">
+							💬 Anna palautetta
+						</button>
+						<div class="top-row-right"></div>
+					</div>
+				</div>
+				
+            </div>
         </div>
     </div>
 
