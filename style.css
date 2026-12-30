@@ -335,6 +335,80 @@ body {
     color: var(--muted);
 }
 
+/* ===== HANJA-POLKU (BREADCRUMB) ===== */
+.hanja-breadcrumb {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.hanja-breadcrumb::-webkit-scrollbar {
+    display: none;
+}
+
+.hanja-breadcrumb.visible {
+    display: flex;
+}
+
+.breadcrumb-btn {
+    flex-shrink: 0;
+    background: var(--card-muted);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--primary);
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+.breadcrumb-btn:active {
+    background: var(--primary-soft);
+    transform: scale(0.95);
+}
+
+.breadcrumb-root {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    font-weight: 700;
+}
+
+.breadcrumb-sep {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    user-select: none;
+}
+
+.breadcrumb-ellipsis {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 2px;
+    user-select: none;
+}
+
+.breadcrumb-current {
+    flex-shrink: 0;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
 /* ===== TULOSALUE ===== */
 .results-scroll {
     flex: 1;
@@ -384,10 +458,39 @@ body {
     margin-bottom: 10px;
 }
 
-.settings-placeholder {
-    font-size: 0.9rem;
+.settings-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.settings-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.settings-toggle-text strong {
+    font-size: 0.96rem;
+    color: var(--text);
+}
+
+.settings-toggle-text span {
+    font-size: 0.84rem;
     color: var(--muted);
-    font-style: italic;
+    line-height: 1.4;
+}
+
+.settings-checkbox {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary);
+    cursor: pointer;
 }
 
 .settings-info-row {
@@ -543,6 +646,46 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+}
+
+/* ===== HANJA-PAINIKKEET ===== */
+.hanja-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.hanja-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--card-muted);
+    color: var(--text);
+    font-size: 1.19rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.hanja-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.hanja-btn:active {
+    background: #cbd5e1;
+    transform: scale(0.94);
 }
 
 .term {

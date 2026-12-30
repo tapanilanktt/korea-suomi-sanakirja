@@ -1,5 +1,6 @@
 /**
- * Hangeul-jamo -hakumoottori, hanja-haku, pisteytys ja äänneavain-varahaku (Taso 1 + 2)
+ * Hangeul-jamo -hakumoottori, hanja-haku, pisteytys, äänneavain-varahaku (Taso 1 + 2)
+ * ja 0-osuman 3-portainen hangeul-varahaku (päätteiden karsinta, nasaalistuminen ja taivutusindeksi).
  */
 
 const JAMO_HANGUL_START = 0xAC00;
@@ -84,12 +85,348 @@ const FUZZY_RAW_MAP = {
     'ㅉ': 'ㅈ', 'ㅊ': 'ㅈ'
 };
 
+// Pehmeämpi vokaalikartta vain 0-osuman varahakuun (esim. 아신네요 / 아시워요 -> 아쉽다)
+const SOFT_FUZZY_JUNG_MAP = {
+    ...FUZZY_JUNG_MAP,
+    'ㅟ': 'ㅣ'
+};
+
+const SOFT_FUZZY_RAW_MAP = {
+    ...FUZZY_RAW_MAP,
+    'ㅟ': 'ㅣ'
+};
+
+// Siirtosääntö (연음) pehmeään varahakuun
+const LIAISON_SINGLE_JONG_TO_CHO = {
+    1: 0,   // ㄱ
+    2: 1,   // ㄲ
+    4: 2,   // ㄴ
+    7: 3,   // ㄷ
+    8: 5,   // ㄹ
+    16: 6,  // ㅁ
+    17: 7,  // ㅂ
+    19: 9,  // ㅅ
+    20: 10, // ㅆ
+    22: 12, // ㅈ
+    23: 14, // ㅊ
+    24: 15, // ㅋ
+    25: 16, // ㅌ
+    26: 17  // ㅍ
+};
+
+const LIAISON_COMPOUND_JONG = {
+    3:  [1, 9],   // ㄳ -> ㄱ + ㅅ
+    5:  [4, 12],  // ㄵ -> ㄴ + ㅈ
+    9:  [8, 0],   // ㄺ -> ㄹ + ㄱ
+    10: [8, 6],   // ㄻ -> ㄹ + ㅁ
+    11: [8, 7],   // ㄼ -> ㄹ + ㅂ
+    12: [8, 9],   // ㄽ -> ㄹ + ㅅ
+    13: [8, 16],  // ㄾ -> ㄹ + ㅌ
+    14: [8, 17],  // ㄿ -> ㄹ + ㅍ
+    18: [17, 9]   // ㅄ -> ㅂ + ㅅ
+};
+
 const FUZZY_MIN_NORMAL_RESULTS = 10;
 const MAX_DICT_FALLBACK_RESULTS = 20;
 const MAX_FUZZY_RESULTS = 20;
+const MAX_FALLBACK_RESULTS = 20;
 
-// Tallentaa lasketut äänneavaimet kertaalleen muistiin
+// Välimuistit (rakennetaan laiskasti tarpeen mukaan)
 const fuzzyJamoCache = new WeakMap();
+const softFuzzyJamoCache = new WeakMap();
+const reverseConjugationCache = new WeakMap();
+
+// Päätteiden ja partikkelien karsintasäännöt (järjestetään alla pisimmästä lyhimpään)
+// type: 'verb' (vartalo + 다 ensisijainen), 'noun' (vartalo sellaisenaan), 'both'
+// isNasalTrigger: pääte alkaa ㄴ/ㅁ -> 비음화-kääntö (ㅁ->ㅂ, ㄴ->ㄷ, ㅇ->ㄱ + varalla ㄴ↔ㅂ)
+// addB: ㅂ-epäsäännöllinen (esim. 아쉬운, 매운, 아쉬우면 -> 아쉽다, 맵다)
+// allowStripB / allowStripN / allowStripL: supistetun 받침-konsonantin poisto (갑니다, 아픈데, 할게요)
+// allowAddR: ㄹ-epäsäännöllinen (esim. 만드네요, 아세요 -> 만들다, 알다)
+const SUFFIX_RULES = [
+    // Verbi- ja adjektiivipäätteet
+    { suffix: '으시겠어요', type: 'verb' },
+    { suffix: '으셨어요',   type: 'verb' },
+    { suffix: '으셨네요',   type: 'verb' },
+    { suffix: '으십니다',   type: 'verb' },
+    { suffix: '으시네요',   type: 'verb' },
+    { suffix: '시겠어요',   type: 'verb' },
+    { suffix: '시겠네요',   type: 'verb' },
+    { suffix: '우시네요',   type: 'verb', addB: true },
+    { suffix: '우셨어요',   type: 'verb', addB: true },
+    { suffix: '어주세요',   type: 'verb' },
+    { suffix: '아주세요',   type: 'verb' },
+    { suffix: '해주세요',   type: 'verb' },
+    { suffix: '지마세요',   type: 'verb' },
+    { suffix: '겠습니다',   type: 'verb' },
+    { suffix: '겠습니까',   type: 'verb' },
+    { suffix: '었습니까',   type: 'verb' },
+    { suffix: '았습니까',   type: 'verb' },
+    { suffix: '했습니까',   type: 'verb' },
+    { suffix: '었습니다',   type: 'verb' },
+    { suffix: '았습니다',   type: 'verb' },
+    { suffix: '했습니다',   type: 'verb' },
+    { suffix: '었잖아요',   type: 'verb' },
+    { suffix: '았잖아요',   type: 'verb' },
+    { suffix: '했잖아요',   type: 'verb' },
+    { suffix: '었는데요',   type: 'verb' },
+    { suffix: '았는데요',   type: 'verb' },
+    { suffix: '했는데요',   type: 'verb' },
+    { suffix: '었으니까',   type: 'verb' },
+    { suffix: '았으니까',   type: 'verb' },
+    { suffix: '했으니까',   type: 'verb' },
+    { suffix: '으신가요',   type: 'verb' },
+    { suffix: '으실까요',   type: 'verb' },
+    { suffix: '으니까요',   type: 'verb' },
+    { suffix: '겠어요',     type: 'verb' },
+    { suffix: '겠네요',     type: 'verb' },
+    { suffix: '었네요',     type: 'verb' },
+    { suffix: '았네요',     type: 'verb' },
+    { suffix: '했네요',     type: 'verb' },
+    { suffix: '였네요',     type: 'verb' },
+    { suffix: '었어요',     type: 'verb' },
+    { suffix: '았어요',     type: 'verb' },
+    { suffix: '했어요',     type: 'verb' },
+    { suffix: '였어요',     type: 'verb' },
+    { suffix: '었는데',     type: 'verb' },
+    { suffix: '았는데',     type: 'verb' },
+    { suffix: '했는데',     type: 'verb' },
+    { suffix: '였는데',     type: 'verb' },
+    { suffix: '었지만',     type: 'verb' },
+    { suffix: '았지만',     type: 'verb' },
+    { suffix: '했지만',     type: 'verb' },
+    { suffix: '였지만',     type: 'verb' },
+    { suffix: '었으면',     type: 'verb' },
+    { suffix: '았으면',     type: 'verb' },
+    { suffix: '했으면',     type: 'verb' },
+    { suffix: '었으니',     type: 'verb' },
+    { suffix: '았으니',     type: 'verb' },
+    { suffix: '했으니',     type: 'verb' },
+    { suffix: '었군요',     type: 'verb' },
+    { suffix: '았군요',     type: 'verb' },
+    { suffix: '했군요',     type: 'verb' },
+    { suffix: '었구나',     type: 'verb' },
+    { suffix: '았구나',     type: 'verb' },
+    { suffix: '했구나',     type: 'verb' },
+    { suffix: '셨어요',     type: 'verb', allowAddR: true },
+    { suffix: '셨네요',     type: 'verb', allowAddR: true },
+    { suffix: '십니다',     type: 'verb', allowAddR: true },
+    { suffix: '시네요',     type: 'verb', allowAddR: true },
+    { suffix: '으세요',     type: 'verb' },
+    { suffix: '으시죠',     type: 'verb' },
+    { suffix: '으려고',     type: 'verb' },
+    { suffix: '으려면',     type: 'verb' },
+    { suffix: '으니까',     type: 'verb' },
+    { suffix: '을까요',     type: 'verb' },
+    { suffix: '을게요',     type: 'verb' },
+    { suffix: 'ㄹ까요',     type: 'verb' },
+    { suffix: '습니다',     type: 'verb' },
+    { suffix: '습니까',     type: 'verb' },
+    { suffix: '는데요',     type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는군요',     type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는구나',     type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는가요',     type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는걸요',     type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '거든요',     type: 'verb' },
+    { suffix: '잖아요',     type: 'verb' },
+    { suffix: '거예요',     type: 'verb', allowStripL: true },
+    { suffix: '지않아',     type: 'verb' },
+    { suffix: '지마요',     type: 'verb' },
+    { suffix: '지말고',     type: 'verb' },
+    { suffix: '우세요',     type: 'verb', addB: true },
+    { suffix: '우니까',     type: 'verb', addB: true },
+    { suffix: '겠어',       type: 'verb' },
+    { suffix: '겠네',       type: 'verb' },
+    { suffix: '겠다',       type: 'verb' },
+    { suffix: '겠지',       type: 'verb' },
+    { suffix: '었어',       type: 'verb' },
+    { suffix: '았어',       type: 'verb' },
+    { suffix: '했어',       type: 'verb' },
+    { suffix: '였어',       type: 'verb' },
+    { suffix: '었네',       type: 'verb' },
+    { suffix: '았네',       type: 'verb' },
+    { suffix: '했네',       type: 'verb' },
+    { suffix: '였네',       type: 'verb' },
+    { suffix: '었다',       type: 'verb' },
+    { suffix: '았다',       type: 'verb' },
+    { suffix: '했다',       type: 'verb' },
+    { suffix: '였다',       type: 'verb' },
+    { suffix: '었고',       type: 'verb' },
+    { suffix: '았고',       type: 'verb' },
+    { suffix: '했고',       type: 'verb' },
+    { suffix: '였고',       type: 'verb' },
+    { suffix: '어서',       type: 'verb' },
+    { suffix: '아서',       type: 'verb' },
+    { suffix: '해서',       type: 'verb' },
+    { suffix: '여서',       type: 'verb' },
+    { suffix: '어요',       type: 'verb' },
+    { suffix: '아요',       type: 'verb' },
+    { suffix: '해요',       type: 'verb' },
+    { suffix: '여요',       type: 'verb' },
+    { suffix: '으면',       type: 'verb' },
+    { suffix: '으니',       type: 'verb' },
+    { suffix: '으며',       type: 'verb' },
+    { suffix: '으러',       type: 'verb' },
+    { suffix: '으신',       type: 'verb' },
+    { suffix: '으실',       type: 'verb' },
+    { suffix: '으시',       type: 'verb' },
+    { suffix: '은데',       type: 'verb' },
+    { suffix: '는데',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는지',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는걸',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는게',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는거',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는건',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '니까',       type: 'verb', isNasalTrigger: true, allowStripB: true, allowAddR: true },
+    { suffix: '니깐',       type: 'verb', isNasalTrigger: true, allowStripB: true, allowAddR: true },
+    { suffix: '니다',       type: 'verb', isNasalTrigger: true, allowStripB: true, allowAddR: true },
+    { suffix: '나요',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '냐고',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '네요',       type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '군요',       type: 'verb' },
+    { suffix: '구나',       type: 'verb' },
+    { suffix: '지만',       type: 'verb' },
+    { suffix: '잖아',       type: 'verb' },
+    { suffix: '거든',       type: 'verb' },
+    { suffix: '거야',       type: 'verb', allowStripL: true },
+    { suffix: '거지',       type: 'verb', allowStripL: true },
+    { suffix: '세요',       type: 'verb', allowAddR: true },
+    { suffix: '셔요',       type: 'verb', allowAddR: true },
+    { suffix: '시죠',       type: 'verb', allowAddR: true },
+    { suffix: '시다',       type: 'verb', allowAddR: true },
+    { suffix: '시면',       type: 'verb', allowAddR: true },
+    { suffix: '시니',       type: 'verb', allowAddR: true },
+    { suffix: '고요',       type: 'verb' },
+    { suffix: '고서',       type: 'verb' },
+    { suffix: '고는',       type: 'verb' },
+    { suffix: '지요',       type: 'verb' },
+    { suffix: '자고',       type: 'verb' },
+    { suffix: '자는',       type: 'verb' },
+    { suffix: '면서',       type: 'verb', isNasalTrigger: true },
+    { suffix: '도록',       type: 'verb' },
+    { suffix: '다가',       type: 'verb' },
+    { suffix: '더니',       type: 'verb' },
+    { suffix: '던데',       type: 'verb' },
+    { suffix: '게요',       type: 'verb', allowStripL: true },
+    { suffix: '까요',       type: 'verb', allowStripL: true },
+    { suffix: '우면',       type: 'verb', addB: true },
+    { suffix: '운데',       type: 'verb', addB: true },
+    { suffix: '우니',       type: 'verb', addB: true },
+    { suffix: '우실',       type: 'verb', addB: true },
+    { suffix: '우신',       type: 'verb', addB: true },
+    { suffix: '네',         type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '는',         type: 'both', isNasalTrigger: true, allowAddR: true },
+    { suffix: '니',         type: 'verb', isNasalTrigger: true, allowStripN: true, allowAddR: true },
+    { suffix: '나',         type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '냐',         type: 'verb', isNasalTrigger: true, allowAddR: true },
+    { suffix: '면',         type: 'verb', isNasalTrigger: true },
+    { suffix: '며',         type: 'verb', isNasalTrigger: true },
+    { suffix: '데',         type: 'verb', allowStripN: true },
+    { suffix: '다',         type: 'verb', allowStripN: true },
+    { suffix: '고',         type: 'verb' },
+    { suffix: '지',         type: 'verb', allowStripN: true },
+    { suffix: '죠',         type: 'verb' },
+    { suffix: '서',         type: 'verb' },
+    { suffix: '어',         type: 'verb' },
+    { suffix: '아',         type: 'verb' },
+    { suffix: '여',         type: 'verb' },
+    { suffix: '해',         type: 'verb' },
+    { suffix: '요',         type: 'verb' },
+    { suffix: '자',         type: 'verb' },
+    { suffix: '든',         type: 'verb' },
+    { suffix: '게',         type: 'verb', allowStripN: true },
+    { suffix: '기',         type: 'verb' },
+    { suffix: '던',         type: 'verb' },
+    { suffix: '군',         type: 'verb' },
+    { suffix: '운',         type: 'verb', addB: true },
+    { suffix: '울',         type: 'verb', addB: true },
+
+    // Substantiivien partikkelit
+    { suffix: '에서는',     type: 'noun' },
+    { suffix: '에서도',     type: 'noun' },
+    { suffix: '에게서',     type: 'noun' },
+    { suffix: '으로는',     type: 'noun' },
+    { suffix: '으로도',     type: 'noun' },
+    { suffix: '이지만',     type: 'noun' },
+    { suffix: '이에요',     type: 'noun' },
+    { suffix: '이예요',     type: 'noun' },
+    { suffix: '이었어',     type: 'noun' },
+    { suffix: '이었네',     type: 'noun' },
+    { suffix: '이네요',     type: 'noun' },
+    { suffix: '이지요',     type: 'noun' },
+    { suffix: '인가요',     type: 'noun' },
+    { suffix: '에서',       type: 'noun' },
+    { suffix: '에게',       type: 'noun' },
+    { suffix: '한테',       type: 'noun' },
+    { suffix: '부터',       type: 'noun' },
+    { suffix: '까지',       type: 'noun' },
+    { suffix: '보다',       type: 'noun' },
+    { suffix: '처럼',       type: 'noun' },
+    { suffix: '만큼',       type: 'noun' },
+    { suffix: '이랑',       type: 'noun' },
+    { suffix: '하고',       type: 'both' },
+    { suffix: '이나',       type: 'noun' },
+    { suffix: '으로',       type: 'noun' },
+    { suffix: '와는',       type: 'noun' },
+    { suffix: '과는',       type: 'noun' },
+    { suffix: '에는',       type: 'noun' },
+    { suffix: '에도',       type: 'noun' },
+    { suffix: '에만',       type: 'noun' },
+    { suffix: '로는',       type: 'noun' },
+    { suffix: '로도',       type: 'noun' },
+    { suffix: '로만',       type: 'noun' },
+    { suffix: '들이',       type: 'noun' },
+    { suffix: '들을',       type: 'noun' },
+    { suffix: '들은',       type: 'noun' },
+    { suffix: '들도',       type: 'noun' },
+    { suffix: '들의',       type: 'noun' },
+    { suffix: '예요',       type: 'noun' },
+    { suffix: '에요',       type: 'noun' },
+    { suffix: '였어',       type: 'noun' },
+    { suffix: '였네',       type: 'noun' },
+    { suffix: '이야',       type: 'noun' },
+    { suffix: '이죠',       type: 'noun' },
+    { suffix: '인가',       type: 'noun' },
+    { suffix: '인지',       type: 'noun' },
+    { suffix: '인데',       type: 'noun' },
+    { suffix: '은',         type: 'both' },
+    { suffix: '을',         type: 'both' },
+    { suffix: '를',         type: 'noun' },
+    { suffix: '이',         type: 'noun' },
+    { suffix: '가',         type: 'noun' },
+    { suffix: '에',         type: 'noun' },
+    { suffix: '의',         type: 'noun' },
+    { suffix: '도',         type: 'noun' },
+    { suffix: '만',         type: 'noun' },
+    { suffix: '로',         type: 'noun' },
+    { suffix: '와',         type: 'noun' },
+    { suffix: '과',         type: 'noun' },
+    { suffix: '랑',         type: 'noun' },
+    { suffix: '들',         type: 'noun' },
+    { suffix: '야',         type: 'noun' }
+].sort((a, b) => b.suffix.length - a.suffix.length);
+
+function decomposeChar(ch) {
+    if (!ch) return null;
+    const code = ch.charCodeAt(0);
+    if (code < JAMO_HANGUL_START || code > JAMO_HANGUL_END) return null;
+    const offset = code - JAMO_HANGUL_START;
+    return {
+        cho: Math.floor(offset / (28 * 21)),
+        jung: Math.floor((offset / 28) % 21),
+        jong: offset % 28
+    };
+}
+
+function composeChar(cho, jung, jong = 0) {
+    return String.fromCharCode(JAMO_HANGUL_START + (cho * 21 + jung) * 28 + jong);
+}
+
+function replaceLastJong(word, newJong) {
+    if (!word) return null;
+    const last = decomposeChar(word[word.length - 1]);
+    if (!last) return null;
+    return word.slice(0, -1) + composeChar(last.cho, last.jung, newJong);
+}
 
 /**
  * Purkaa korean sanan (enintään maxSyllables tavua) yksittäisiksi jamoiksi.
@@ -101,14 +438,9 @@ function decomposeToJamo(text, maxSyllables = 8) {
     let result = '';
 
     for (let i = 0; i < slice.length; i++) {
-        const code = slice.charCodeAt(i);
-        if (code >= JAMO_HANGUL_START && code <= JAMO_HANGUL_END) {
-            const offset = code - JAMO_HANGUL_START;
-            const jong = offset % 28;
-            const jung = Math.floor((offset / 28) % 21);
-            const cho  = Math.floor(offset / (28 * 21));
-
-            result += JAMO_CHO[cho] + JAMO_JUNG[jung] + JAMO_JONG[jong];
+        const parts = decomposeChar(slice[i]);
+        if (parts) {
+            result += JAMO_CHO[parts.cho] + JAMO_JUNG[parts.jung] + JAMO_JONG[parts.jong];
         } else {
             result += slice[i];
         }
@@ -128,16 +460,11 @@ function toFuzzyJamo(text, maxSyllables = 12) {
         const ch = text[i];
         if (/\s/.test(ch)) continue;
 
-        const code = ch.charCodeAt(0);
-        if (code >= JAMO_HANGUL_START && code <= JAMO_HANGUL_END) {
-            const offset = code - JAMO_HANGUL_START;
-            const jong = offset % 28;
-            const jung = Math.floor((offset / 28) % 21);
-            const cho  = Math.floor(offset / (28 * 21));
-
-            const c = JAMO_CHO[cho];
-            const j = JAMO_JUNG[jung];
-            const f = JAMO_JONG[jong];
+        const parts = decomposeChar(ch);
+        if (parts) {
+            const c = JAMO_CHO[parts.cho];
+            const j = JAMO_JUNG[parts.jung];
+            const f = JAMO_JONG[parts.jong];
 
             result += (c in FUZZY_CHO_MAP ? FUZZY_CHO_MAP[c] : c);
             result += (j in FUZZY_JUNG_MAP ? FUZZY_JUNG_MAP[j] : j);
@@ -152,6 +479,73 @@ function toFuzzyJamo(text, maxSyllables = 12) {
     return result;
 }
 
+/**
+ * Pehmeämpi äänneavain vain 0-osuman varahakuun:
+ * yhdistää ㅟ -> ㅣ ja soveltaa korean siirtosääntöä (연음) ennen ㅇ:tä.
+ * Esim. "맛있다" ja "마싣다" -> "ㅁㅏㅅㅣㄷㄷㅏ", "아쉽다" ja "아십다" -> "ㅏㅅㅣㅂㄷㅏ".
+ */
+function toSoftFuzzyJamo(text, maxSyllables = 12) {
+    if (!text) return '';
+    const syllables = [];
+
+    for (let i = 0; i < text.length && syllables.length < maxSyllables; i++) {
+        const ch = text[i];
+        if (/\s/.test(ch)) continue;
+
+        const parts = decomposeChar(ch);
+        if (parts) {
+            syllables.push(parts);
+        } else {
+            syllables.push({ raw: ch });
+        }
+    }
+
+    // Siirtosääntö (연음) ennen äänetöntä alku-ㅇ:tä
+    for (let i = 0; i < syllables.length - 1; i++) {
+        const curr = syllables[i];
+        const next = syllables[i + 1];
+        if (curr.raw || next.raw || curr.jong === 0 || curr.jong === 21 || next.cho !== 11) {
+            continue;
+        }
+
+        if (curr.jong === 27) {
+            curr.jong = 0;
+        } else if (curr.jong === 6) {
+            curr.jong = 4;
+        } else if (curr.jong === 15) {
+            curr.jong = 8;
+        } else if (LIAISON_COMPOUND_JONG[curr.jong]) {
+            const [stay, move] = LIAISON_COMPOUND_JONG[curr.jong];
+            curr.jong = stay;
+            next.cho = move;
+        } else if (LIAISON_SINGLE_JONG_TO_CHO[curr.jong] !== undefined) {
+            next.cho = LIAISON_SINGLE_JONG_TO_CHO[curr.jong];
+            curr.jong = 0;
+        }
+    }
+
+    let result = '';
+    for (let i = 0; i < syllables.length; i++) {
+        const s = syllables[i];
+        if (s.raw) {
+            result += (s.raw in SOFT_FUZZY_RAW_MAP ? SOFT_FUZZY_RAW_MAP[s.raw] : s.raw);
+            continue;
+        }
+
+        const c = JAMO_CHO[s.cho];
+        const j = JAMO_JUNG[s.jung];
+        const f = JAMO_JONG[s.jong];
+
+        result += (c in FUZZY_CHO_MAP ? FUZZY_CHO_MAP[c] : c);
+        result += (j in SOFT_FUZZY_JUNG_MAP ? SOFT_FUZZY_JUNG_MAP[j] : j);
+        if (f) {
+            result += (f in FUZZY_JONG_MAP ? FUZZY_JONG_MAP[f] : f);
+        }
+    }
+
+    return result;
+}
+
 function getCachedFuzzyJamo(item) {
     if (fuzzyJamoCache.has(item)) {
         return fuzzyJamoCache.get(item);
@@ -161,12 +555,95 @@ function getCachedFuzzyJamo(item) {
     return key;
 }
 
+function getCachedSoftFuzzyJamo(item) {
+    if (softFuzzyJamoCache.has(item)) {
+        return softFuzzyJamoCache.get(item);
+    }
+    const key = toSoftFuzzyJamo((item.term || '').toLowerCase(), 12);
+    softFuzzyJamoCache.set(item, key);
+    return key;
+}
+
 function containsHangul(text) {
     return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(text);
 }
 
 function escapeRegExp(string) {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function addToMapList(map, key, item) {
+    if (!key) return;
+    let arr = map.get(key);
+    if (!arr) {
+        arr = [];
+        map.set(key, arr);
+    }
+    if (!arr.includes(item)) {
+        arr.push(item);
+    }
+}
+
+/**
+ * Rakentaa laiskasti käänteisen taivutusindeksin korean.js:n conjugateKorean()-funktiosta.
+ */
+function getReverseConjugationIndex(list) {
+    if (reverseConjugationCache.has(list)) {
+        return reverseConjugationCache.get(list);
+    }
+
+    const index = {
+        exact: new Map(),
+        stem: new Map(),
+        softExact: new Map(),
+        softStem: new Map()
+    };
+
+    if (typeof conjugateKorean === 'function') {
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            if (!item.rawPos || !item.term) continue;
+
+            const conj = conjugateKorean(item.term, item.rawPos);
+            if (!conj) continue;
+
+            const forms = [];
+            if (conj.present) {
+                conj.present.split('/').forEach(f => {
+                    const clean = f.trim();
+                    if (clean) forms.push({ full: clean, stem: clean.endsWith('요') ? clean.slice(0, -1) : '' });
+                });
+            }
+            if (conj.past) {
+                conj.past.split('/').forEach(f => {
+                    const clean = f.trim();
+                    if (clean) forms.push({ full: clean, stem: clean.endsWith('어요') ? clean.slice(0, -2) : '' });
+                });
+            }
+
+            for (let k = 0; k < forms.length; k++) {
+                const { full, stem } = forms[k];
+                addToMapList(index.exact, full, item);
+                const fullSoft = toSoftFuzzyJamo(full, 12);
+                if (fullSoft.length >= 3) {
+                    addToMapList(index.softExact, fullSoft, item);
+                }
+
+                if (stem) {
+                    addToMapList(index.stem, stem, item);
+                    if (stem.length >= 2) {
+                        const stemSoft = toSoftFuzzyJamo(stem, 12);
+                        if (stemSoft.length >= 3) {
+                            addToMapList(index.softStem, stemSoft, item);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    reverseConjugationCache.set(list, index);
+    return index;
 }
 
 /**
@@ -268,13 +745,262 @@ function sortMatches(matches) {
     return matches;
 }
 
-function runSearchQuery(list, rawQuery, currentMode) {
+function setBestScore(map, key, score) {
+    if (!key) return;
+    if (!map.has(key) || score > map.get(key)) {
+        map.set(key, score);
+    }
+}
+
+function setBestItemScore(map, item, score) {
+    if (!map.has(item) || score > map.get(item)) {
+        map.set(item, score);
+    }
+}
+
+function collectFallbackMatches(list, exactCandidates, softCandidates, revHits) {
+    const resultScores = new Map();
+
+    // Käänteisen taivutusindeksin osumat
+    revHits.forEach((score, item) => {
+        setBestItemScore(resultScores, item, score);
+    });
+
+    // Suorat ja pehmeät äänneavainosumat koko listasta
+    const hasSoft = softCandidates.size > 0;
+    for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const exactScore = exactCandidates.get(item.term);
+        if (exactScore !== undefined) {
+            setBestItemScore(resultScores, item, exactScore);
+            continue;
+        }
+        if (hasSoft && item.term.length >= 2) {
+            const softKey = getCachedSoftFuzzyJamo(item);
+            const softScore = softCandidates.get(softKey);
+            if (softScore !== undefined) {
+                setBestItemScore(resultScores, item, softScore);
+            }
+        }
+    }
+
+    const matches = [];
+    resultScores.forEach((score, item) => {
+        matches.push({ item, score, isFallback: true });
+    });
+
+    matches.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.item.term.length !== b.item.term.length) {
+            return a.item.term.length - b.item.term.length;
+        }
+        return a.item.term.localeCompare(b.item.term, 'ko');
+    });
+
+    return matches.slice(0, MAX_FALLBACK_RESULTS);
+}
+
+/**
+ * 3-portainen 0-osuman hangeul-varahaku:
+ * 1) Päätteiden/partikkelien karsinta + -다-ehdokas
+ * 2) Nasaalistumisen kääntö + pehmeämpi äänneavain (ㅟ->ㅣ, 연음)
+ * 3) Käänteinen taivutusindeksi korean.js:n conjugateKorean()-funktiolla
+ */
+function runSuffixFallback(list, q, currentMode) {
+    if (!containsHangul(q) || q.length < 2) {
+        return { matches: [], fallbackQuery: null };
+    }
+
+    const revIndex = getReverseConjugationIndex(list);
+    const exactCandidates = new Map();
+    const softCandidates = new Map();
+    const revHits = new Map();
+
+    const addSoft = (word, score) => {
+        if (!word || word.length < 2) return;
+        const soft = toSoftFuzzyJamo(word, 12);
+        if (soft.length >= 3) {
+            setBestScore(softCandidates, soft, score);
+        }
+    };
+
+    // Vaihe 3a: suora osuma käänteisestä taivutusindeksistä (esim. 아쉬워요, 아쉬웠어요, 들어요, 몰라요)
+    const exactRev = revIndex.exact.get(q);
+    if (exactRev) {
+        exactRev.forEach(item => setBestItemScore(revHits, item, 98));
+    }
+    const qSoft = toSoftFuzzyJamo(q, 12);
+    if (qSoft.length >= 3) {
+        const softRev = revIndex.softExact.get(qSoft);
+        if (softRev) {
+            softRev.forEach(item => setBestItemScore(revHits, item, 72));
+        }
+    }
+
+    // Supistettu sananloppuinen 받침 ilman päätettä (esim. 예쁜 -> 예쁘다, 아픔 -> 아프다)
+    const qLast = decomposeChar(q[q.length - 1]);
+    if (qLast && q.length >= 2 && (qLast.jong === 4 || qLast.jong === 16)) {
+        const stripped = q.slice(0, -1) + composeChar(qLast.cho, qLast.jung, 0);
+        setBestScore(exactCandidates, stripped + '다', 84);
+        addSoft(stripped + '다', 64);
+    }
+
+    // Vaihe 1 & 2 (+ 3b): päätteiden karsinta
+    for (let i = 0; i < SUFFIX_RULES.length; i++) {
+        const rule = SUFFIX_RULES[i];
+        if (!q.endsWith(rule.suffix)) continue;
+
+        const stem = q.slice(0, -rule.suffix.length);
+        if (!stem) continue;
+
+        const bonus = Math.min(rule.suffix.length, 5) * 0.2;
+
+        // Käänteinen taivutusvartalo (esim. 아쉬워서 -> 아쉬워 -> 아쉽다, 아쉬웠네요 -> 아쉬웠 -> 아쉽다)
+        const stemRev = revIndex.stem.get(stem);
+        if (stemRev) {
+            stemRev.forEach(item => setBestItemScore(revHits, item, 90 + bonus));
+        }
+        if (stem.length >= 2) {
+            const stemSoft = toSoftFuzzyJamo(stem, 12);
+            if (stemSoft.length >= 3) {
+                const softStemRev = revIndex.softStem.get(stemSoft);
+                if (softStemRev) {
+                    softStemRev.forEach(item => setBestItemScore(revHits, item, 68 + bonus));
+                }
+            }
+        }
+
+        // Suorat ehdokkaat
+        if (rule.type === 'noun') {
+            setBestScore(exactCandidates, stem, 96 + bonus);
+            addSoft(stem, 66 + bonus);
+        } else if (rule.type === 'both') {
+            setBestScore(exactCandidates, stem + '다', 95 + bonus);
+            setBestScore(exactCandidates, stem, 94 + bonus);
+            addSoft(stem + '다', 66 + bonus);
+            addSoft(stem, 64 + bonus);
+        } else {
+            setBestScore(exactCandidates, stem + '다', 95 + bonus);
+            setBestScore(exactCandidates, stem, 85 + bonus);
+            addSoft(stem + '다', 68 + bonus);
+        }
+
+        const last = decomposeChar(stem[stem.length - 1]);
+        if (!last) continue;
+
+        // ㅂ-epäsäännöllinen (esim. 아쉬운, 매운, 아쉬우면 -> 아쉽다, 맵다)
+        if (rule.addB && last.jong === 0) {
+            const withB = replaceLastJong(stem, 17);
+            if (withB) {
+                setBestScore(exactCandidates, withB + '다', 87 + bonus);
+                addSoft(withB + '다', 67 + bonus);
+            }
+        }
+
+        // Supistetun 받침:n poisto (갑니다 -> 가다, 아픈데 -> 아프다, 할게요 -> 하다)
+        if (rule.allowStripB && last.jong === 17) {
+            const withoutB = replaceLastJong(stem, 0);
+            if (withoutB) setBestScore(exactCandidates, withoutB + '다', 84 + bonus);
+        }
+        if (rule.allowStripN && last.jong === 4) {
+            const withoutN = replaceLastJong(stem, 0);
+            if (withoutN) setBestScore(exactCandidates, withoutN + '다', 84 + bonus);
+        }
+        if (rule.allowStripL && last.jong === 8) {
+            const withoutL = replaceLastJong(stem, 0);
+            if (withoutL) setBestScore(exactCandidates, withoutL + '다', 84 + bonus);
+        }
+
+        // ㄹ-epäsäännöllinen (esim. 만드네요, 아세요 -> 만들다, 알다)
+        if (rule.allowAddR && last.jong === 0) {
+            const withR = replaceLastJong(stem, 8);
+            if (withR) setBestScore(exactCandidates, withR + '다', 82 + bonus);
+        }
+
+        // Nasaalistumisen (비음화) kääntö ㄴ/ㅁ-alkuisen päätteen edellä
+        if (rule.isNasalTrigger) {
+            if (last.jong === 16) {
+                // ㅁ -> ㅂ (esim. 아쉼네요 / 아심네요 -> 아쉽다)
+                const asB = replaceLastJong(stem, 17);
+                if (asB) {
+                    setBestScore(exactCandidates, asB + '다', 88 + bonus);
+                    addSoft(asB + '다', 68 + bonus);
+                }
+                // Varalla ㅁ <-> ㄴ sekaannus (ㅁ -> ㄷ)
+                const asD = replaceLastJong(stem, 7);
+                if (asD) {
+                    setBestScore(exactCandidates, asD + '다', 60 + bonus);
+                    addSoft(asD + '다', 55 + bonus);
+                }
+            } else if (last.jong === 4) {
+                // ㄴ -> ㄷ (esim. 인네요 -> 있다, 마신네요 -> 맛있다)
+                const asD = replaceLastJong(stem, 7);
+                if (asD) {
+                    setBestScore(exactCandidates, asD + '다', 88 + bonus);
+                    addSoft(asD + '다', 68 + bonus);
+                }
+                // Varalla ㄴ <-> ㅁ kuulovirhe (ㄴ -> ㅂ, esim. 아신네요 -> 아쉽다)
+                const asB = replaceLastJong(stem, 17);
+                if (asB) {
+                    setBestScore(exactCandidates, asB + '다', 60 + bonus);
+                    addSoft(asB + '다', 55 + bonus);
+                }
+            } else if (last.jong === 21) {
+                // ㅇ -> ㄱ (esim. 멍는 -> 먹다)
+                const asG = replaceLastJong(stem, 1);
+                if (asG) {
+                    setBestScore(exactCandidates, asG + '다', 88 + bonus);
+                    addSoft(asG + '다', 68 + bonus);
+                }
+            }
+        }
+    }
+
+    if (currentMode === 'food') {
+        const foodOnly = [];
+        const dictOnly = [];
+        for (let i = 0; i < list.length; i++) {
+            if (list[i].source === 'food') foodOnly.push(list[i]);
+            else dictOnly.push(list[i]);
+        }
+
+        const foodRev = new Map();
+        const dictRev = new Map();
+        revHits.forEach((score, item) => {
+            if (item.source === 'food') foodRev.set(item, score);
+            else dictRev.set(item, score);
+        });
+
+        const foodRes = collectFallbackMatches(foodOnly, exactCandidates, softCandidates, foodRev);
+        if (foodRes.length > 0) {
+            return { matches: foodRes, fallbackQuery: foodRes[0].item.term };
+        }
+        const dictRes = collectFallbackMatches(dictOnly, exactCandidates, softCandidates, dictRev);
+        return {
+            matches: dictRes,
+            fallbackQuery: dictRes.length > 0 ? dictRes[0].item.term : null
+        };
+    }
+
+    const matches = collectFallbackMatches(list, exactCandidates, softCandidates, revHits);
+    return {
+        matches,
+        fallbackQuery: matches.length > 0 ? matches[0].item.term : null
+    };
+}
+
+/**
+ * Suorittaa haun ja palauttaa sekä osumat että mahdollisen 0-osuman varahaun tiedon.
+ *
+ * @returns {{ matches: Array, fallbackQuery: string|null }}
+ */
+function runSearchQueryWithMeta(list, rawQuery, currentMode) {
     const q = (rawQuery || '').trim().toLowerCase();
-    if (!q) return [];
+    if (!q) return { matches: [], fallbackQuery: null };
 
     // Sanakirjamoodissa hanja-haku ohittaa jamo- ja fuzzy-haun
     if (currentMode !== 'food' && containsHanja(q)) {
-        return runHanjaSearch(list, q);
+        return { matches: runHanjaSearch(list, q), fallbackQuery: null };
     }
 
     const qJamo = decomposeToJamo(q, 8);
@@ -293,24 +1019,33 @@ function runSearchQuery(list, rawQuery, currentMode) {
         }
         sortMatches(matches);
 
-        if (matches.length >= FUZZY_MIN_NORMAL_RESULTS || !canUseFuzzy) {
-            return matches;
+        if (matches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+            return { matches, fallbackQuery: null };
         }
 
-        const seen = new Set(matches.map(m => m.item));
-        const fuzzyMatches = [];
-        for (let i = 0; i < list.length; i++) {
-            const item = list[i];
-            if (seen.has(item)) continue;
+        let fuzzyMatches = [];
+        if (canUseFuzzy) {
+            const seen = new Set(matches.map(m => m.item));
+            for (let i = 0; i < list.length; i++) {
+                const item = list[i];
+                if (seen.has(item)) continue;
 
-            const score = getFuzzyScore(item, qFuzzy, currentMode);
-            if (score > 0) {
-                fuzzyMatches.push({ item, score, isFuzzy: true });
+                const score = getFuzzyScore(item, qFuzzy, currentMode);
+                if (score > 0) {
+                    fuzzyMatches.push({ item, score, isFuzzy: true });
+                }
             }
+            sortMatches(fuzzyMatches);
+            fuzzyMatches = fuzzyMatches.slice(0, MAX_FUZZY_RESULTS);
         }
-        sortMatches(fuzzyMatches);
 
-        return [...matches, ...fuzzyMatches.slice(0, MAX_FUZZY_RESULTS)];
+        const combined = [...matches, ...fuzzyMatches];
+        if (combined.length > 0) {
+            return { matches: combined, fallbackQuery: null };
+        }
+
+        // 0 osumaa -> 3-portainen hangeul-varahaku
+        return runSuffixFallback(list, q, currentMode);
     }
 
     // 1. Ravintolamoodi ('food'): normaali haku ravintolasanastosta
@@ -328,7 +1063,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
     sortMatches(foodMatches);
 
     if (foodMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return foodMatches;
+        return { matches: foodMatches, fallbackQuery: null };
     }
 
     // 2. Äänneavain-varahaku ENSIN ravintolasanastosta
@@ -352,7 +1087,7 @@ function runSearchQuery(list, rawQuery, currentMode) {
     }
 
     if (foodMatches.length + topFuzzyFood.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return [...foodMatches, ...topFuzzyFood];
+        return { matches: [...foodMatches, ...topFuzzyFood], fallbackQuery: null };
     }
 
     // 3. Normaali sanakirjahaku (top 20)
@@ -372,7 +1107,10 @@ function runSearchQuery(list, rawQuery, currentMode) {
     const topDictMatches = dictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
 
     if (foodMatches.length + topFuzzyFood.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return [...foodMatches, ...topFuzzyFood, ...topDictMatches];
+        return {
+            matches: [...foodMatches, ...topFuzzyFood, ...topDictMatches],
+            fallbackQuery: null
+        };
     }
 
     // 4. Sanakirjan äänneavainosumat (top 20)
@@ -392,5 +1130,18 @@ function runSearchQuery(list, rawQuery, currentMode) {
         topFuzzyDict = fuzzyDictMatches.slice(0, MAX_FUZZY_RESULTS);
     }
 
-    return [...foodMatches, ...topFuzzyFood, ...topDictMatches, ...topFuzzyDict];
+    const combined = [...foodMatches, ...topFuzzyFood, ...topDictMatches, ...topFuzzyDict];
+    if (combined.length > 0) {
+        return { matches: combined, fallbackQuery: null };
+    }
+
+    // 0 osumaa -> 3-portainen hangeul-varahaku
+    return runSuffixFallback(list, q, currentMode);
+}
+
+/**
+ * Yhteensopivuusfunktio: palauttaa pelkän osumalistan.
+ */
+function runSearchQuery(list, rawQuery, currentMode) {
+    return runSearchQueryWithMeta(list, rawQuery, currentMode).matches;
 }
