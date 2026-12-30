@@ -391,6 +391,7 @@ function buildHanjaInfoItem(hanjaChar) {
         source: 'hanja',
         term: hanjaChar,
         jamo: '',
+        choseong: '',
         hanja: '',
         hanjaLen: 0,
         rawPos: '',
@@ -472,12 +473,14 @@ function parseCSV(text, source) {
         if (cols.length >= 1 && cols[0] !== '') {
             const term = cols[0] || '';
             const jamo = decomposeToJamo(term, 8);
+            const choseong = extractChoseong(term, 12);
 
             if (source === 'food') {
                 list.push({
                     source: 'food',
                     term,
                     jamo,
+                    choseong,
                     hanja: '',
                     hanjaLen: 0,
                     rawPos: cols[1] || '',
@@ -495,6 +498,7 @@ function parseCSV(text, source) {
                     source: 'dict',
                     term,
                     jamo,
+                    choseong,
                     hanja,
                     hanjaLen: Array.from(hanja).length,
                     rawPos: cols[2] || '',
