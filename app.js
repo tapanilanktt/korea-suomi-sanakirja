@@ -339,9 +339,12 @@ function parseHanjaCharsCSV(text) {
         const hanja = extractHanja(cols[0] || '');
         if (!hanja) continue;
 
+        // hanja;hangeul;suomennos/merkitys;sukunimi hangeul;sukunimi romanisaatio
         const entry = {
             reading: cols[1] || '',
-            meaning: cols[2] || ''
+            meaning: cols[2] || '',
+            surnameHangul: cols[3] || '',
+            surnameRom: cols[4] || ''
         };
 
         if (!map.has(hanja)) {
@@ -359,9 +362,20 @@ function buildHanjaInfoItem(hanjaChar) {
     if (!entries || entries.length === 0) return null;
 
     const readings = [];
+    const surnames = [];
+
     entries.forEach((e) => {
         if (e.reading && !readings.includes(e.reading)) {
             readings.push(e.reading);
+        }
+
+        if (e.surnameHangul || e.surnameRom) {
+            const label = (e.surnameHangul && e.surnameRom)
+                ? `${e.surnameHangul} (${e.surnameRom})`
+                : (e.surnameHangul || e.surnameRom);
+            if (!surnames.includes(label)) {
+                surnames.push(label);
+            }
         }
     });
 
@@ -383,7 +397,7 @@ function buildHanjaInfoItem(hanjaChar) {
         pos: 'Hanja',
         shortTrans,
         desc,
-        descExtra: '',
+        descExtra: surnames.join(' / '),
         spice: '',
         exotic: ''
     };
@@ -666,8 +680,9 @@ function renderCurrentPage(restoreScrollTop = 0) {
 
         let extraHtml = '';
         if (item.descExtra) {
+            const extraLabel = item.source === 'hanja' ? 'Sukunimi' : 'Lisähuomio';
             extraHtml = `
-                <div class="details-label">Lisähuomio</div>
+                <div class="details-label">${extraLabel}</div>
                 <div class="desc-extra" style="margin-top:0; padding-top:0; border-top:none; margin-bottom:8px;">${escapeHtml(item.descExtra)}</div>
             `;
         }
