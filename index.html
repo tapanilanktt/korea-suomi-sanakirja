@@ -22,6 +22,9 @@
                 <button class="menu-btn btn-food" onclick="openMode('food')">
                     🍜 Ruokalajit
                 </button>
+				<button class="menu-btn btn-hanja" id="hanjaMenuBtn" onclick="openMode('hanja')" style="display: none;">
+                    🀄 Hanjat
+                </button>				
             </div>
             <div class="home-secondary-actions">
                 <button class="feedback-link-btn" onclick="openSettings()">
@@ -29,7 +32,7 @@
                 </button>
             </div>
             <footer class="home-footer">
-                <div class="app-version">Versio 1.21</div>
+                <div class="app-version">Versio 1.30</div>
                 <div>© 2027 Tapanilan kotitietokonetuki</div>
             </footer>
         </div>
@@ -87,7 +90,7 @@
                     <h2>Tietoja</h2>
                     <div class="settings-info-row">
                         <span>Versio</span>
-                        <strong>1.21</strong>
+                        <strong>1.30</strong>
                     </div>
                     <div class="settings-info-row">
                         <span>Tekijä</span>
@@ -153,6 +156,19 @@
                         </ul>
                     </div>
                 </div>
+				
+				<!-- Hanjojen ohje -->
+                <div id="hanjaHelpContent" style="display: none;">
+                    <div class="help-section">
+                        <h3>🀄 Hanjat-näkymä</h3>
+                        <p class="help-note">Tässä näkymässä voit selata ja hakea pelkkiä hanja-merkkejä:</p>
+                        <ul>
+                            <li><strong>Haku</strong> – Hakee hanja-merkillä, korealaisella lukutavalla (esim. <em>학</em>), suomennoksella tai sukunimellä</li>
+                            <li><strong>Sanat sanakirjassa →</strong> – Avaa merkin Sanakirjan puolella ja näyttää kaikki sanat, joissa se esiintyy</li>
+                            <li><strong>Takaisin</strong> – Palaa suoraan takaisin Hanjat-näkymän edelliseen hakuun</li>
+                        </ul>
+                    </div>
+                </div>				
             </div>
         </div>
     </div>

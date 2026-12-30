@@ -1,3 +1,5 @@
+const HANJA_CHARS_FILE = 'hanja_merkit.csv';
+
 const SOURCES = {
     dict: {
         title: '📖 Sanakirja',
@@ -8,10 +10,13 @@ const SOURCES = {
         title: '🍜 Ruokalajit',
         file: 'korean_ruokalajit.csv',
         placeholder: 'Hae ruokalajia tai sanaa (esim. bibimbap, 김치)...'
+    },
+    hanja: {
+        title: '🀄 Hanjat',
+        file: HANJA_CHARS_FILE,
+        placeholder: 'Hae hanjaa, lukutapaa (학), merkitystä tai sukunimeä...'
     }
 };
-
-const HANJA_CHARS_FILE = 'hanja_merkit.csv';
 
 // Sivutuksen koko: montako osumaa näytetään per sivu
 const PAGE_SIZE = 20;
@@ -44,6 +49,9 @@ let hanjaStack = [];
 let hanjaTrimmed = false;
 let currentHistoryDepth = 0;
 
+// Paluutilannekuva Hanjat-näkymästä sanakirjan ristilinkin jälkeen
+let hanjaReturnSnapshot = null;
+
 const homeScreen = document.getElementById('homeScreen');
 const searchScreen = document.getElementById('searchScreen');
 const settingsScreen = document.getElementById('settingsScreen');
@@ -60,13 +68,23 @@ const helpModal = document.getElementById('helpModal');
 const helpModalTitle = document.getElementById('helpModalTitle');
 const dictHelpContent = document.getElementById('dictHelpContent');
 const foodHelpContent = document.getElementById('foodHelpContent');
+const hanjaHelpContent = document.getElementById('hanjaHelpContent');
 const showHanjaCheckbox = document.getElementById('showHanjaCheckbox');
+const hanjaMenuBtn = document.getElementById('hanjaMenuBtn');
 
-// Alustetaan asetusten valintaruutu
+function syncHanjaMenuVisibility() {
+    if (hanjaMenuBtn) {
+        hanjaMenuBtn.style.display = showHanja ? 'flex' : 'none';
+    }
+}
+
+syncHanjaMenuVisibility();
+
 if (showHanjaCheckbox) {
     showHanjaCheckbox.checked = showHanja;
     showHanjaCheckbox.addEventListener('change', (e) => {
         showHanja = e.target.checked;
+        syncHanjaMenuVisibility();
         try {
             localStorage.setItem(SETTING_SHOW_HANJA_KEY, String(showHanja));
         } catch (err) {
@@ -175,11 +193,75 @@ function restoreHanjaSnapshot(snapshot) {
     runSearch(snapshot.query, snapshot.page || 1, snapshot.scrollTop || 0);
 }
 
+async function openHanjaInDict(hanjaChar) {
+    if (!hanjaChar) return;
+
+    // Tallennetaan paluutilannekuva Hanjat-näkymästä
+    hanjaReturnSnapshot = {
+        query: (searchInput.value || '').trim(),
+        page: currentPage,
+        scrollTop: resultsScroll ? resultsScroll.scrollTop : 0
+    };
+
+    currentHistoryDepth = 0;
+    history.pushState({ view: 'search', mode: 'dict', historyDepth: 0, fromHanja: true }, '');
+
+    await openMode('dict', false);
+    searchInput.value = hanjaChar;
+    runSearch(hanjaChar, 1, 0);
+}
+
+function runHanjaListSearch(list, rawQuery) {
+    const q = (rawQuery || '').trim().toLowerCase();
+    if (!q) return [];
+
+    const matches = [];
+    for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const term = (item.term || '').toLowerCase();
+        const shortTrans = (item.shortTrans || '').toLowerCase();
+        const desc = (item.desc || '').toLowerCase();
+        const descExtra = (item.descExtra || '').toLowerCase();
+
+        let score = 0;
+        if (term === q) score = 100;
+        else if (shortTrans === q) score = 95;
+        else if (shortTrans.startsWith(q)) score = 80;
+        else if (shortTrans.includes(q)) score = 60;
+        else if (desc.startsWith(q)) score = 50;
+        else if (desc.includes(q)) score = 35;
+        else if (descExtra.includes(q)) score = 25;
+
+        if (score > 0) {
+            matches.push({ item, score });
+        }
+    }
+
+    matches.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.item.term.localeCompare(b.item.term, 'ko');
+    });
+
+    return matches;
+}
+
 // Kuunnellaan puhelimen / selaimen Back-nappia
 window.addEventListener('popstate', (event) => {
     const state = event.state;
     if (state && state.view === 'search' && state.mode) {
         const targetDepth = typeof state.historyDepth === 'number' ? state.historyDepth : 0;
+
+        // Paluu ristilinkistä takaisin Hanjat-näkymään
+        if (state.mode === 'hanja' && currentMode === 'dict' && hanjaReturnSnapshot) {
+            const snap = hanjaReturnSnapshot;
+            hanjaReturnSnapshot = null;
+            currentHistoryDepth = targetDepth;
+            openMode('hanja', false).then(() => {
+                searchInput.value = snap.query;
+                runSearch(snap.query, snap.page || 1, snap.scrollTop || 0);
+            });
+            return;
+        }
 
         // Sama hakunäkymä ja hanja-polku on aktiivinen -> palataan polkua taaksepäin
         if (currentMode === state.mode && hanjaStack.length > 0) {
@@ -212,6 +294,7 @@ window.addEventListener('popstate', (event) => {
         openSettings(false);
     } else {
         currentHistoryDepth = 0;
+        hanjaReturnSnapshot = null;
         goHome(false);
     }
 });
@@ -273,13 +356,18 @@ function openSettings(pushToHistory = true) {
 function openHelpModal() {
     if (!helpModal || !currentMode) return;
 
+    if (dictHelpContent) dictHelpContent.style.display = 'none';
+    if (foodHelpContent) foodHelpContent.style.display = 'none';
+    if (hanjaHelpContent) hanjaHelpContent.style.display = 'none';
+
     if (currentMode === 'dict') {
         if (helpModalTitle) helpModalTitle.textContent = 'Sanakirjan ohje';
         if (dictHelpContent) dictHelpContent.style.display = 'block';
-        if (foodHelpContent) foodHelpContent.style.display = 'none';
+    } else if (currentMode === 'hanja') {
+        if (helpModalTitle) helpModalTitle.textContent = 'Hanjojen ohje';
+        if (hanjaHelpContent) hanjaHelpContent.style.display = 'block';
     } else {
         if (helpModalTitle) helpModalTitle.textContent = 'Merkintöjen selitykset';
-        if (dictHelpContent) dictHelpContent.style.display = 'none';
         if (foodHelpContent) foodHelpContent.style.display = 'block';
     }
 
@@ -428,7 +516,9 @@ async function openMode(mode, pushToHistory = true) {
 
     if (helpBtn) {
         helpBtn.style.display = 'flex';
-        helpBtn.className = (mode === 'dict') ? 'help-btn help-btn-dict' : 'help-btn help-btn-food';
+        if (mode === 'dict') helpBtn.className = 'help-btn help-btn-dict';
+        else if (mode === 'hanja') helpBtn.className = 'help-btn help-btn-hanja';
+        else helpBtn.className = 'help-btn help-btn-food';
     }
 
     homeScreen.style.display = 'none';
@@ -445,6 +535,24 @@ async function openMode(mode, pushToHistory = true) {
             ]);
             activeList = dictData;
             statusEl.textContent = `Ladattu ${dictData.length} sanaa. Kirjoita hakusana.`;
+        } else if (mode === 'hanja') {
+            const hanjaMap = await loadHanjaChars();
+            const hanjaItems = [];
+            hanjaMap.forEach((_, ch) => {
+                const item = buildHanjaInfoItem(ch);
+                if (item) hanjaItems.push(item);
+            });
+			hanjaItems.sort((a, b) => {
+				const ra = a.shortTrans || '';
+				const rb = b.shortTrans || '';
+				// Jos lukutapa puuttuu, siirretään loppuun
+				if (!ra && rb) return 1;
+				if (ra && !rb) return -1;
+				const cmp = ra.localeCompare(rb, 'ko');
+				return cmp !== 0 ? cmp : a.term.localeCompare(b.term, 'ko');
+			});			
+            activeList = hanjaItems;
+            runSearch('', 1, 0);
         } else {
             const [foodData, dictData] = await Promise.all([
                 loadSource('food'),
@@ -519,7 +627,15 @@ function runSearch(query, restorePage = 1, restoreScrollTop = 0) {
     const q = (query || '').trim();
     currentPage = restorePage;
 
-    if (!q) {
+	if (!q) {
+        if (currentMode === 'hanja') {
+            currentMatches = activeList.map(item => ({ item, score: 0 }));
+            currentFallbackQuery = null;
+            renderHanjaBreadcrumb();
+            renderCurrentPage(restoreScrollTop);
+            return;
+        }
+
         currentMatches = [];
         currentFallbackQuery = null;
         resultsEl.innerHTML = '';
@@ -531,6 +647,14 @@ function runSearch(query, restorePage = 1, restoreScrollTop = 0) {
         } else {
             statusEl.textContent = `Ladattu ${activeList.length} sanaa. Kirjoita hakusana.`;
         }
+        return;
+    }
+
+    if (currentMode === 'hanja') {
+        currentMatches = runHanjaListSearch(activeList, q);
+        currentFallbackQuery = null;
+        renderHanjaBreadcrumb();
+        renderCurrentPage(restoreScrollTop);
         return;
     }
 
@@ -731,6 +855,9 @@ function renderCurrentPage(restoreScrollTop = 0) {
         if (item.desc) {
             html += `<div class="desc">${escapeHtml(item.desc)}</div>`;
         }
+        if (currentMode === 'hanja') {
+            html += `<button type="button" class="hanja-dict-link-btn" data-dict-hanja="${escapeHtml(item.term)}">Sanat sanakirjassa →</button>`;
+        }
 
         html += `
             <div class="card-details">
@@ -753,6 +880,14 @@ function renderCurrentPage(restoreScrollTop = 0) {
                 e.stopPropagation();
                 const ch = btn.dataset.hanja || '';
                 navigateByHanja(ch);
+            });
+        });
+
+        card.querySelectorAll('.hanja-dict-link-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ch = btn.dataset.dictHanja || '';
+                openHanjaInDict(ch);
             });
         });
 

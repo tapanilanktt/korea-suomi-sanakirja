@@ -37,6 +37,10 @@
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 18px;
+	
+	--hanja: #4f46e5;
+    --hanja-hover: #4338ca;
+    --hanja-soft: #eef2ff;	
 }
 
 * {
@@ -1035,6 +1039,49 @@ body {
     min-height: 48px;
     padding: 12px 18px;
     font-size: 1rem;
+}
+
+/* ===== HANJAT ===== */
+.btn-hanja {
+    background-color: var(--hanja);
+}
+
+.btn-hanja:hover {
+    background-color: var(--hanja-hover);
+}
+
+.help-btn-hanja {
+    background: var(--hanja);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+.help-btn-hanja:hover {
+    background: var(--hanja-hover);
+}
+
+.hanja-dict-link-btn {
+    margin-top: 10px;
+    background: var(--hanja-soft);
+    border: 1px solid #c7d2fe;
+    color: var(--hanja);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.hanja-dict-link-btn:hover {
+    background: #e0e7ff;
+}
+
+.hanja-dict-link-btn:active {
+    transform: scale(0.96);
 }
 
 /* ===== ANIMAATIOT ===== */

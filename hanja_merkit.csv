@@ -182,7 +182,7 @@
 來;래/내;tulla, tuleva;;
 擊;격;lyödä, hyökätä, iskeä;;
 度;도;aste, mitta, kerta, laki;;
-回;회;kerta, kääntyä, kiertää, palata;;
+回;회;kerta, kääntyä, palata;;
 脫;탈;riisua, paeta, päästä eroon;;
 白;백;valkoinen, puhdas, selvä;백;Baek
 難;난;vaikea, hätä, katastrofi;;
@@ -294,7 +294,7 @@
 精;정;hieno, henki, ydin, ahkera;;
 速;속;nopea, vauhti;;
 算;산;laskea, laskelma;;
-絕;절;katkaista, ehdoton, äärimmäinen, lakata;;
+絕;절;katkaista, ehdoton, äärimmäinen;;
 標;표;merkki, maali, otsikko;;
 席;석;istuin, paikka, matto;;
 層;층;kerros, luokka;;
@@ -369,7 +369,7 @@
 評;평;arvioida, arvostelu;;
 管;관;putki, hallita, valvoa;;
 納;납;maksaa, toimittaa, ottaa vastaan;;
-參;참/삼;osallistua, vierailla, viitata (참), kolme (vir.) (삼);;
+參;참;osallistua, vierailla, viitata;;
 屬;속;kuulua, luokka, alainen;;
 登;등;nousta, kiivetä, kirjata;;
 筆;필;sivellin, kynä, kirjoitus;;
@@ -488,7 +488,7 @@
 推;추/퇴;työntää, päätellä, suositella;;
 與;여;antaa, yhdessä, ja;;
 使;사;käyttää, saada tekemään, lähettiläs;;
-床;상;sänky, pöytä, vuode, alusta;;
+床;상;sänky, pöytä, alusta;;
 混;혼;sekoittaa, sekava;;
 占;점;ennustaa, vallata, miehittää;;
 父;부;isä;;
@@ -764,6 +764,7 @@
 短;단;lyhyt, puute;;
 副;부;vara-, ali-, apulainen;;
 千;천;tuhat;천;Cheon
+嘆;탄;huokaista, valittaa, ihailla;;
 飮;음;juoda, juoma;;
 星;성;tähti;;
 桶;통;ämpäri, tynnyri, astia;;
@@ -936,6 +937,7 @@
 秋;추;syksy;추;Choo
 撤;철;poistaa, purkaa, vetäytyä;;
 盤;반;tarjotin, levy, pelilauta;;
+廻;회;kääntyä, kiertää, palata;;
 閑;한;rauhallinen, vapaa, joutilas;;
 詩;시;runo, runous;;
 據;거;perustua, nojata, todiste;;
@@ -1022,6 +1024,7 @@
 懲;징;rangaista, kurittaa, varoittaa;;
 勇;용;rohkea, urheus;;
 返;반;palauttaa, palata;;
+飜;번;kääntää, kääntää toisinpäin;;
 駐;주;oleskella, sijoittaa, pysäköidä;;
 抑;억;tukahduttaa, hillitä, painaa;;
 違;위;rikkoa, olla eri mieltä, poiketa;;
@@ -1203,7 +1206,7 @@
 濫;남/람;tulvia, liioitella, väärinkäyttää;;
 焦;초;palaa, kärventyä, levoton;;
 累;누/루;kerrostaa, kertyä, vaiva;;
-泄;설;vuotaa, erittää, purkaa, paljastaa;;
+泄;설;vuotaa, erittää, purkaa;;
 醜;추;ruma, inhottava, häpeällinen;;
 斟;짐;kaataa juomaa, harkita;;
 飯;반;riisi, ateria;;
@@ -1437,7 +1440,7 @@
 疲;피;väsynyt, uupunut;;
 披;피;avata, paljastaa, levittää;;
 午;오;keskipäivä;;
-飢;기;nälkä, nähdä nälkää, nälänhätä;;
+飢;기;nälkä, nähdä nälkää;;
 酬;수;palkita, maksaa, kaataa juomaa;;
 昏;혼;hämärä, sekava, mennä tainnoksiin;;
 忽;홀;äkkiä, huolimaton;;
@@ -1480,6 +1483,7 @@
 衡;형;vaaka, tasapaino, mitata;;
 弊;폐;haitta, kulunut, nöyrä (oma);;
 雷;뢰/뇌;ukkonen;;
+姙;임;olla raskaana;;
 川;천;joki, puro;;
 屋;옥;talo, rakennus, huone;;
 該;해;kyseinen, sopiva, kattaa;;
@@ -1501,6 +1505,7 @@
 惶;황;pelästynyt, kunnioittava;;
 皇;황;keisari;;
 酵;효;käyminen, hiiva;;
+迹;적;jälki;;
 甓;벽;tiili;;
 希;희;toivoa, harvinainen;;
 軸;축;akseli, rulla, keskus;;
@@ -1534,7 +1539,7 @@
 妨;방;estää, haitata;;
 縫;봉;ommella, sauma;;
 拍;박;taputtaa, lyödä, tahti;;
-翻;번;kääntää, kääntyä ympäri, kääntää toisinpäin;;
+翻;번;kääntää, kääntyä ympäri;;
 裕;유;runsas, varakas, väljä;;
 措;조;asettaa, järjestää, toimia;;
 騷;소;melu, meteli, levoton;;
@@ -1656,12 +1661,14 @@
 獸;수;peto, villieläin;;
 菊;국;krysanteemi;;
 潰;궤;murtua, romahtaa, haavautua;;
+裡;리;sisäpuoli, vuori;;
 愼;신;varovainen, huolellinen;신;Shin
 於;어;paikassa, -ssa, -lle;;
 畸;기;epämuodostunut, outo, pariton;;
 丁;정;mies, naula, neljäs (järj.), työmies;정;Jung
 藉;자;lainata, perustella, levittää;;
 隷;예;orja, alainen;;
+痹;비;puutua, halvaantua;;
 凌;능;ylittää, loukata, jää;;
 緖;서;alku, langanpää, tunne;;
 麻;마;hamppu, pellava, puutua;;
@@ -1694,7 +1701,7 @@
 躊;주;epäröidä;;
 躇;저;epäröidä;;
 猖;창;villi, raivoisa;;
-悽;처;surullinen, kylmä, kolkko;;
+悽;처;surullinen, kolkko;;
 澱;전;sakastua, sakka, tärkkelys;;
 髥;염;parta;;
 鉢;발;kulho, ruukku;;
@@ -1742,6 +1749,7 @@
 騎;기;ratsastaa, ratsumies;;
 仰;앙;katsoa ylös, kunnioittaa;;
 伍;오;viiden ryhmä, rivi, toveri;;
+煖;난;lämmin;;
 泌;비;erittää, vuotaa;;
 麵;면;nuudeli, jauho;;
 茶;다;tee;;
@@ -1797,6 +1805,7 @@
 扱;급;käsitellä, ottaa;;
 睦;목;sopusointuinen, ystävällinen;;
 囊;낭;pussi, säkki;;
+牀;상;sänky, pöytä, vuode;;
 撲;박;lyödä, iskeä, painia;;
 綻;탄;ratketa, aueta;;
 閥;벌;klikki, suku, klaani;;
@@ -1804,7 +1813,7 @@
 幣;폐;raha, seteli, lahjasilkki;;
 抛;포;heittää, hylätä;;
 徙;사;muuttaa, siirtyä;;
-裏;리/이;sisäpuoli, kääntöpuoli, vuori;;
+裏;리/이;sisäpuoli, kääntöpuoli;;
 竊;절;varastaa, salaa;;
 肪;방;rasva;;
 禍;화;onnettomuus, katastrofi;;
@@ -1851,10 +1860,10 @@
 旨;지;tarkoitus, herkullinen, käsky;;
 苟;구;huolimaton, todella, jos;;
 糧;량/양;ruoka, muona, vilja;;
-龜;구/균;kilpikonna (구), halkeilla, rakoilla (균);;
+龜;균;halkeilla, rakoilla;;
 錦;금;brokadi, värikäs;;
 瑟;슬;kielisoitin (sitrantapainen);;
-棋;기;shakki, lautapeli (baduk/go);;
+棋;기;shakki, baduk/go;;
 礎;초;peruskivi, perusta;;
 裸;나/라;alaston;;
 傘;산;sateenvarjo, varjo;;
@@ -1930,7 +1939,7 @@
 瀝;력;tippua, valuttaa, suodattaa;;
 膚;부;iho;;
 涵;함;kastua, sisältää, ymmärtää;;
-蹟;적;jälki, teko, saavutus (esim. 業績, 奇蹟);;
+蹟;적;jälki, teko, saavutus;;
 孟;맹;vanhin, alku, ankara;맹;Maeng
 歇;헐;levätä, lakata, haalistua;;
 峻;준;jyrkkä, korkea, ankara;;
@@ -1952,6 +1961,7 @@
 做;주;tehdä, valmistaa;;
 藤;등;rottinki, köynnös, sinisade;;
 勘;감;tutkia, arvioida, harkita;;
+强;강;vahva, voimakas;;
 凱;개;voitto, riemulaulu;;
 皆;개;kaikki;;
 倨;거;ylimielinen, kyykistyä;;
@@ -1990,6 +2000,7 @@
 烙;낙;polttaa, polttomerkitä;;
 捏;날;vaivata, keksiä valhe;;
 紳;신;herrasmies, vyö;;
+洩;설;vuotaa, paljastaa;;
 斬;참;katkaista kaula, leikata;;
 撞;당;törmätä, lyödä;;
 擡;대;nostaa, kantaa;;
@@ -2014,7 +2025,7 @@
 剌;랄;katkaista, paha, poiketa;;
 萃;췌;kerätä, kokoontua;;
 擢;탁;vetää ylös, valita;;
-彷;방;harhailla, hämärästi, samanlainen;;
+彷;방;harhailla;;
 賠;배;korvata, maksaa vahingonkorvaus;;
 斥;척;torjua, karkottaa, tutkia;;
 碎;쇄;murskata, hajottaa;;
@@ -2043,6 +2054,8 @@
 云;운;sanoa, pilvi;;
 冤;원;vääryys, katkeruus;;
 儒;유;kungfutselaisuus, oppinut;;
+躙;린;tallata, polkea;;
+蹸;린;tallata, polkea;;
 寵;총;suosia, lellikki, armo;;
 蔽;폐;peittää, kätkeä;;
 杏;행;aprikoosi;;
@@ -2143,6 +2156,7 @@
 但;단;mutta, vain, ainoastaan;;
 只;지;vain, ainoastaan;;
 乎;호;kysymys-/huudahduspartikkeli;;
+泛;범;kellua, yleinen, laaja;;
 妃;비;kuningatar, prinssin puoliso;;
 尉;위;upseerinarvo (luutnantti), lohduttaa;;
 滔;도;tulvia, virrata vuolaasti;;
@@ -2167,6 +2181,7 @@
 捷;첩;voitto, nopea, näppärä;;
 撥;발;poistaa, säätää, määrätä;;
 跋;발;kävellä, jälkisana;;
+幇;방;auttaa, jengi, ryhmä;;
 胚;배;alkio;;
 磁;자;magneetti, posliini;;
 碧;벽;sinivihreä, jade;;
@@ -2196,6 +2211,7 @@
 猜;시;kadehtia, epäillä;;
 訊;신;kuulustella, kysyä, viesti;;
 吟;음;lausua, hyräillä, voihkia;;
+踪;종;jälki, jalanjälki;;
 璧;벽;jadekiekko, aarre;;
 叫;규;huutaa, kirkua;;
 曖;애;epäselvä, hämärä;;
@@ -2307,6 +2323,7 @@
 櫃;궤;arkku, kaappi, laatikko;;
 箔;박;kalvo, folio, bambuverho;;
 枝;지;oksa, haara;;
+碁;기;lautapeli (baduk/go);;
 餓;아;nälkäinen, nääntyä;;
 嗜;기;pitää jostakin, mieltymys;;
 喫;끽;syödä, juoda, polttaa;;
@@ -2433,6 +2450,7 @@
 嗔;진;suuttua, moittia;;
 瞋;진;mulkoilla vihaisesti;;
 咤;타;nuhdella, voivotella;;
+妒;투;olla mustasukkainen, kadehtia;;
 簒;찬;anastaa valta;;
 獗;궐;riehua, villiintyä;;
 蔬;소;vihannes, kasvis;;
@@ -2489,6 +2507,7 @@
 勁;경;vahva, voimakas;;
 箇;개;kappale (laskusana);;
 坑;갱;kuoppa, kaivoskuilu;;
+絶;절;katkaista, ehdoton, lakata;;
 絹;견;silkki;;
 猿;원;apina;;
 歉;겸;puute, nälkävuosi, pahoillaan;;
@@ -2515,6 +2534,7 @@
 趨;추;edetä, suuntaus, kiirehtiä;;
 崎;기;jyrkkä, epätasainen;;
 嶇;구;jyrkkä, kivikkoinen;;
+饑;기;nälkä, nälänhätä;;
 妓;기;gisaeng, kurtisaani, viihdyttäjä;;
 鑄;주;valaa (metallia), lyödä rahaa;;
 泡;포;kupla, vaahto;;
@@ -2552,7 +2572,11 @@
 苗;묘;taimi, verso;;
 壕;호;vallihauta, juoksuhauta;;
 厖;방;suuri, sekava, karvainen;;
+尨;방;karvainen koira, sekava;;
 彿;불;hämärästi, samanlainen;;
+髴;불;hämärästi, samanlainen;;
+髣;방;hämärästi, samanlainen;;
+痴;치;tyhmä, houkka;;
 曹;조;virasto, joukko, toveri;조;Cho
 佑;우;auttaa, suojella;;
 笊;조;bambusiivilä, kori;;
@@ -2624,12 +2648,15 @@
 拗;요;itsepäinen, katkaista;;
 憺;담;rauhallinen, tyyni;;
 嶄;참;jyrkkä, korkea, uusi;;
+凄;처;kylmä, kolkko, surullinen;;
 妾;첩;jalkavaimo, rakastajatar;;
 亮;량;kirkas, selkeä;;
 孀;상;leski;;
 抄;초;kopioida, poimia, tiivistää;;
+顦;초;laihtunut, uupunut;;
 憔;초;laihtunut, uupunut;;
 悴;췌;laihtunut, uupunut;;
+顇;췌;laihtunut, uupunut;;
 叢;총;tiheikkö, pensas, kokoelma;;
 膵;췌;haima;;
 痔;치;peräpukama;;
@@ -2660,7 +2687,7 @@
 疵;자;vika, arpi, virhe;;
 瑕;하;virhe, tahra, särö;;
 瘧;학;malaria, vilunväreet;;
-拏;나/라;ottaa kiinni, vetää (esim. 漢拏山 한라산);;
+拏;나;ottaa kiinni, vetää;;
 穽;정;ansa, kuoppa;;
 檻;함;häkki, kaide, vankila;;
 巷;항;kuja, katu;;
@@ -2691,6 +2718,7 @@
 嗣;사;perillinen, jatkaa;;
 襟;금;kaulus, mieli;;
 悅;열;iloinen, miellyttynyt;;
+戱;희;näytelmä, leikkiä;;
 哥;가;isoveli, laulu;;
 跏;가;risti-istunta;;
 趺;부;jalkapöytä, risti-istunta;;
@@ -2704,6 +2732,7 @@
 僵;강;jäykkä, kaatua;;
 姜;강;inkivääri (alkup. merkitys, nyk. läh. sukunimi);강;Kang
 悛;전;katua, muuttaa tapansa;;
+据;거;nojata, todiste, hallita;;
 坤;곤;maa, naispuolinen, lounas;;
 胛;갑;lapaluu;;
 繭;견;kotelo (silkki);;
@@ -2761,6 +2790,7 @@
 邏;나;partioida, kiertää;;
 洛;낙;joki (Nakdong/Luo);;
 駱;낙;kameli;;
+駞;타;kameli;;
 杆;간;keppi, tanko;;
 娘;낭;tyttö, neito, äiti;;
 櫓;노;airo, torni;;
@@ -2769,13 +2799,14 @@
 聾;농;kuuro;;
 稜;능;särmä, kulma, harjanne;;
 痰;담;lima, yskös;;
-邱;구;kukkula, mäki (esim. 大邱 대구);;
+邱;구;kukkula, mäki;;
 笒;금;bambulaji, harvinainen merkki;;
 倧;종;esi-isä, perustaja, hallitsija;;
 垈;대;tontti, rakennuspaikka;;
 腿;퇴;reisi, jalka;;
 嶼;서;saareke, pieni saari;;
 袍;포;takki, kaapu;;
+栢;백;mänty, sypressi;;
 壻;서;vävy;;
 胴;동;vartalo, ruumis;;
 疼;동;särkeä, kipu;;
@@ -2788,6 +2819,7 @@
 芒;망;vihne, hämärä, säde;;
 煤;매;kivihiili, noki;;
 萌;맹;versoa, itää;;
+麪;면;nuudeli, jauho;;
 瓜;과;meloni, kurpitsa;;
 鐸;탁;suuri kello;;
 蹈;도;astua, polkea, tanssia;;
@@ -2803,6 +2835,7 @@
 渤;발;meren kuohu, Bohai-lahti;;
 膀;방;virtsarakko;;
 胱;광;virtsarakko;;
+旁;방;sivu, vieressä;;
 鷺;로;haikara;;
 苔;태;sammal, levä;;
 疇;주;pelto, laji, kuka;;
@@ -2821,12 +2854,14 @@
 邙;망;kumpu, vuori (hautausmaa);;
 雰;분;ilmapiiri, sumu, lumisade;;
 緋;비;punainen, helakanpunainen;;
+秘;비;salainen;;
 脾;비;perna;;
 琵;비;luuttu (pipa);;
 琶;파;luuttu (pipa);;
 瀕;빈;lähellä (kuolemaa/reunaa);;
 殯;빈;arkun säilytys, hautajaiset;;
 顰;빈;rypistää kulmia;;
+嚬;빈;rypistää kulmia;;
 蹙;축;rypistää, ahdistaa, kiireinen;;
 祠;사;pyhäkkö, alttari;;
 而;이;ja, mutta, kuitenkin;;
@@ -2849,11 +2884,13 @@
 隍;황;kuiva vallihauta, suojelushenki;;
 逍;소;kuljeskella;;
 栓;전;tulppa, tappi, veritulppa;;
+㺚;달;saukko;;
 顫;전;väristä, täristä;;
 疱;포;rakkula;;
 爻;효;ennustusviiva;;
 菽;숙;papu;;
 夙;숙;aikainen, vanha;;
+笋;순;bambunverso;;
 馴;순;kesy, kesyttää;;
 膝;슬;polvi;;
 錐;추;naskali, kartio;;
@@ -2869,11 +2906,13 @@
 鴉;아;varis;;
 鰐;악;krokotiili;;
 鞍;안;satula;;
+菴;암;maja, pieni temppeli;;
 鴨;압;ankka, sorsa;;
 釘;정;naula;;
 隘;애;ahdas, sola;;
 腋;액;kainalo;;
 孃;양;neito, tyttö, äiti;;
+韈;말;sukka;;
 襪;말;sukka;;
 栮;이;puusieni, pikkupuu;;
 顎;악;leuka;;
@@ -2883,6 +2922,7 @@
 黎;여;musta, kansa, aamunkoitto;;
 亦;역;myös;;
 燕;연;pääsky, juhla;;
+愍;민;sääliä, surra;;
 鰱;연;lohi;;
 芯;심;sydänlanka, ydin;;
 嬰;영;vauva;;
@@ -2931,6 +2971,7 @@
 娶;취;mennä naimisiin (mies);;
 豬;저;sika;;
 蠍;갈;skorpioni;;
+舖;포;kauppa, levittää;;
 纏;전;kietoa, kiertyä;;
 歿;몰;kuolla;;
 鰒;복;merikorva (abalone);;
