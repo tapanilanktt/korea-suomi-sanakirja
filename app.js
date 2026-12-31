@@ -211,9 +211,69 @@ async function openHanjaInDict(hanjaChar) {
     runSearch(hanjaChar, 1, 0);
 }
 
+const HANJA_CHOSEONG = [
+    'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ',
+    'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'
+];
+const HANJA_JUNGSEONG = [
+    'ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ',
+    'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'
+];
+const HANJA_JONGSEONG = [
+    '', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ',
+    'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ',
+    'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'
+];
+const HANJA_COMPOUND_JAMO = {
+    'ㅘ': 'ㅗㅏ', 'ㅙ': 'ㅗㅐ', 'ㅚ': 'ㅗㅣ',
+    'ㅝ': 'ㅜㅓ', 'ㅞ': 'ㅜㅔ', 'ㅟ': 'ㅜㅣ',
+    'ㅢ': 'ㅡㅣ',
+    'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ',
+    'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ',
+    'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ',
+    'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ'
+};
+
+function decomposeHanjaJamo(str) {
+    let out = '';
+    for (const ch of (str || '')) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+            const offset = code - 0xAC00;
+            const cho = HANJA_CHOSEONG[Math.floor(offset / 588)];
+            const jung = HANJA_JUNGSEONG[Math.floor((offset % 588) / 28)];
+            const jong = HANJA_JONGSEONG[offset % 28];
+            out += cho + (HANJA_COMPOUND_JAMO[jung] || jung) + (HANJA_COMPOUND_JAMO[jong] || jong);
+        } else if (HANJA_COMPOUND_JAMO[ch]) {
+            out += HANJA_COMPOUND_JAMO[ch];
+        } else {
+            out += ch;
+        }
+    }
+    return out;
+}
+
+function extractHanjaChoseong(str) {
+    let out = '';
+    for (const ch of (str || '')) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+            const offset = code - 0xAC00;
+            out += HANJA_CHOSEONG[Math.floor(offset / 588)];
+        } else if (HANJA_CHOSEONG.includes(ch)) {
+            out += ch;
+        }
+    }
+    return out;
+}
+
 function runHanjaListSearch(list, rawQuery) {
     const q = (rawQuery || '').trim().toLowerCase();
     if (!q) return [];
+
+    const isHangulQuery = /^[ㄱ-ㅎㅏ-ㅣ가-힣]+$/.test(q);
+    const isChoseongQuery = isHangulQuery && Array.from(q).every((ch) => HANJA_CHOSEONG.includes(ch));
+    const qJamo = isHangulQuery ? decomposeHanjaJamo(q) : '';
 
     const matches = [];
     for (let i = 0; i < list.length; i++) {
@@ -224,13 +284,48 @@ function runHanjaListSearch(list, rawQuery) {
         const descExtra = (item.descExtra || '').toLowerCase();
 
         let score = 0;
-        if (term === q) score = 100;
-        else if (shortTrans === q) score = 95;
-        else if (shortTrans.startsWith(q)) score = 80;
-        else if (shortTrans.includes(q)) score = 60;
-        else if (desc.startsWith(q)) score = 50;
-        else if (desc.includes(q)) score = 35;
-        else if (descExtra.includes(q)) score = 25;
+        if (term === q) {
+            score = 100;
+        } else {
+            // Lukutavat tarkistetaan yksitellen, jotta esim. "낙 / 락" toimii myös haulla "ㄹ" tai "락"
+            const readings = shortTrans ? shortTrans.split('/').map((r) => r.trim()).filter(Boolean) : [];
+            for (const r of readings) {
+                if (r === q) {
+                    score = Math.max(score, 95);
+                } else if (r.startsWith(q)) {
+                    score = Math.max(score, 80);
+                } else if (isChoseongQuery) {
+                    const rCho = extractHanjaChoseong(r);
+                    if (rCho === q) score = Math.max(score, 72);
+                    else if (rCho.startsWith(q)) score = Math.max(score, 70);
+                } else if (isHangulQuery) {
+                    const rJamo = decomposeHanjaJamo(r);
+                    if (rJamo === qJamo) score = Math.max(score, 75);
+                    else if (rJamo.startsWith(qJamo)) score = Math.max(score, 65);
+                }
+            }
+
+            if (score === 0) {
+                if (shortTrans.includes(q)) score = 60;
+                else if (desc.startsWith(q)) score = 50;
+                else if (desc.includes(q)) score = 35;
+                else if (descExtra.includes(q)) score = 25;
+                else if (isHangulQuery && descExtra) {
+                    const surnameParts = descExtra.split('/').map((s) => s.trim()).filter(Boolean);
+                    for (const s of surnameParts) {
+                        if (isChoseongQuery) {
+                            if (extractHanjaChoseong(s).startsWith(q)) {
+                                score = 22;
+                                break;
+                            }
+                        } else if (decomposeHanjaJamo(s).startsWith(qJamo)) {
+                            score = 20;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
 
         if (score > 0) {
             matches.push({ item, score });
@@ -239,7 +334,10 @@ function runHanjaListSearch(list, rawQuery) {
 
     matches.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
-        return a.item.term.localeCompare(b.item.term, 'ko');
+        const ra = a.item.shortTrans || '';
+        const rb = b.item.shortTrans || '';
+        const cmp = ra.localeCompare(rb, 'ko');
+        return cmp !== 0 ? cmp : a.item.term.localeCompare(b.item.term, 'ko');
     });
 
     return matches;
@@ -599,9 +697,10 @@ function parseCSV(text, source) {
                     exotic: cols[5] || '',
                     descExtra: ''
                 });
-            } else {
-                // sanakirja.csv: hangeul;hanja;sanaluokka;suomennos;kuvaus;lisäkuvaus;...
+			} else {
+                // sanakirja.csv: hangeul;hanja;sanaluokka;tähdet;lainasanalähde;suomennos;kuvaus;lisäkuvaus;...
                 const hanja = extractHanja(cols[1] || '');
+                const parsedFreq = parseInt(cols[3], 10);
                 list.push({
                     source: 'dict',
                     term,
@@ -611,9 +710,11 @@ function parseCSV(text, source) {
                     hanjaLen: Array.from(hanja).length,
                     rawPos: cols[2] || '',
                     pos: translatePos(cols[2] || ''),
-                    shortTrans: cols[3] || '',
-                    desc: cols[4] || '',
-                    descExtra: cols[5] || '',
+                    freq: Number.isNaN(parsedFreq) ? 0 : parsedFreq,
+                    loanSource: cols[4] || '',
+                    shortTrans: cols[5] || '',
+                    desc: cols[6] || '',
+                    descExtra: cols[7] || '',
                     spice: '',
                     exotic: ''
                 });

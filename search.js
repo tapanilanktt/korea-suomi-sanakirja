@@ -29,6 +29,19 @@ const HANJA_MATCH_REGEX = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u{20000}-\u{
 // Pelkät alkukonsonantit (choseong-hakuun, esim. ㄱㅊ -> 김치)
 const CHOSEONG_ONLY_REGEX = /^[\u3131-\u314E]+$/;
 
+function getFreqValue(item) {
+    const f = Number(item && item.freq);
+    return Number.isFinite(f) && f > 0 ? f : 0;
+}
+
+function getFreqBonus(item) {
+    if (!item || item.source !== 'dict') return 0;
+    const f = getFreqValue(item);
+    if (f <= 0) return 0;
+    // KRDict-tähdet 1–3 -> bonus 2 / 4 / 6
+    return Math.min(f, 3) * 2;
+}
+
 /**
  * Suodattaa tekstistä pois kaiken muun paitsi hanja-merkit
  * (esim. hangeul, latinalaiset kirjaimet, numerot, välilyönnit).
@@ -706,7 +719,7 @@ function getReverseConjugationIndex(list) {
 
 /**
  * Hanja-haku: ohittaa fuzzy-/jamo-haun.
- * Järjestys: lyhyempi hanja-sana ensin, sitten vasemmanpuoleisin osuma ensin.
+ * Järjestys: lyhyempi hanja-sana ensin, sitten vasemmanpuoleisin osuma, sitten yleisyys (freq).
  */
 function runHanjaSearch(list, query) {
     const hanjaQuery = extractHanja(query);
@@ -729,6 +742,11 @@ function runHanjaSearch(list, query) {
         }
         if (a.idx !== b.idx) {
             return a.idx - b.idx;
+        }
+        const fa = getFreqValue(a.item);
+        const fb = getFreqValue(b.item);
+        if (fb !== fa) {
+            return fb - fa;
         }
         if (a.item.term.length !== b.item.term.length) {
             return a.item.term.length - b.item.term.length;
@@ -776,10 +794,12 @@ function getMatchScore(item, q, qJamo, currentMode, qIsChoseong = false) {
 
     if (baseScore === 0) return 0;
 
+    // Kerrotaan baseScore kymmenellä, jotta 2/4/6 freq-bonus ei ylitä osumaluokkien rajoja
+    const finalScore = baseScore * 10 + getFreqBonus(item);
     if (currentMode === 'food' && item.source === 'food') {
-        return baseScore + 1000;
+        return finalScore + 10000;
     }
-    return baseScore;
+    return finalScore;
 }
 
 function getFuzzyScore(item, qFuzzy, currentMode) {
@@ -793,10 +813,11 @@ function getFuzzyScore(item, qFuzzy, currentMode) {
 
     if (baseScore === 0) return 0;
 
+    const finalScore = baseScore * 10 + getFreqBonus(item);
     if (currentMode === 'food' && item.source === 'food') {
-        return baseScore + 1000;
+        return finalScore + 10000;
     }
-    return baseScore;
+    return finalScore;
 }
 
 function getFuzzyChoseongScore(item, qFuzzyChoseong, currentMode) {
@@ -810,15 +831,22 @@ function getFuzzyChoseongScore(item, qFuzzyChoseong, currentMode) {
 
     if (baseScore === 0) return 0;
 
+    const finalScore = baseScore * 10 + getFreqBonus(item);
     if (currentMode === 'food' && item.source === 'food') {
-        return baseScore + 1000;
+        return finalScore + 10000;
     }
-    return baseScore;
+    return finalScore;
 }
 
 function sortMatches(matches) {
     matches.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
+        const fa = getFreqValue(a.item);
+        const fb = getFreqValue(b.item);
+        if (fb !== fa) return fb - fa;
+        if (a.item.term.length !== b.item.term.length) {
+            return a.item.term.length - b.item.term.length;
+        }
         return a.item.term.localeCompare(b.item.term, 'ko');
     });
     return matches;
@@ -870,6 +898,9 @@ function collectFallbackMatches(list, exactCandidates, softCandidates, revHits) 
 
     matches.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
+        const fa = getFreqValue(a.item);
+        const fb = getFreqValue(b.item);
+        if (fb !== fa) return fb - fa;
         if (a.item.term.length !== b.item.term.length) {
             return a.item.term.length - b.item.term.length;
         }
