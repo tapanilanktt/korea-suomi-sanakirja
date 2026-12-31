@@ -1084,6 +1084,14 @@ body {
     transform: scale(0.96);
 }
 
+.loan-indicator {
+    font-size: 0.85em;
+    line-height: 1;
+    opacity: 0.6;
+    filter: grayscale(100%);
+    user-select: none;
+}
+
 /* ===== ANIMAATIOT ===== */
 @keyframes fadeIn {
     from {

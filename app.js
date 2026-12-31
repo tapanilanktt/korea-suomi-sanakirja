@@ -874,6 +874,9 @@ function renderCurrentPage(restoreScrollTop = 0) {
         if (item.pos && item.source !== 'food') {
             headerBadges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
         }
+		if (item.loanSource) {
+            headerBadges += `<span class="loan-indicator" title="Lainasana" aria-label="Lainasana">🌐</span>`;
+        }
 
         let hanjaButtonsHtml = '';
         if (currentMode === 'dict' && showHanja && item.hanja) {
@@ -896,13 +899,29 @@ function renderCurrentPage(restoreScrollTop = 0) {
             ? `<div class="badge-row">${foodMetaBadges}</div>`
             : '';
 
+		const hangulPron = (item.source === 'hanja' || typeof toHangulPronunciation !== 'function')
+            ? ''
+            : toHangulPronunciation(item.term);
         const pron = item.source === 'hanja' ? '' : toFinnishPronunciation(item.term);
         let pronHtml = '';
-        if (pron) {
+        if (hangulPron || pron) {
+            const hangulPronLine = hangulPron ? `<div><strong>${escapeHtml(hangulPron)}</strong></div>` : '';
+            const finnishPronLine = pron ? `<div>${escapeHtml(pron)}</div>` : '';
             pronHtml = `
-                <div class="details-label">Ääntäminen (suomeksi)</div>
+                <div class="details-label">Ääntäminen</div>
                 <div class="conjugation-box" style="margin-bottom: 8px;">
-                    <div><strong>${escapeHtml(pron)}</strong></div>
+                    ${hangulPronLine}
+                    ${finnishPronLine}
+                </div>
+            `;
+        }
+		
+		let loanHtml = '';
+        if (item.loanSource) {
+            loanHtml = `
+                <div class="details-label">Lainasana</div>
+                <div class="conjugation-box" style="margin-bottom: 8px;">
+                    <div>${escapeHtml(item.loanSource)}</div>
                 </div>
             `;
         }
@@ -928,7 +947,7 @@ function renderCurrentPage(restoreScrollTop = 0) {
             `;
         }
 
-        const hasDetails = Boolean(pronHtml || extraHtml || conjHtml);
+        const hasDetails = Boolean(pronHtml || loanHtml || extraHtml || conjHtml);
         const placeholderHtml = hasDetails
             ? ''
             : `<div class="details-placeholder">Ei lisätietoja sanasta <strong>${escapeHtml(item.term)}</strong>.</div>`;
@@ -960,9 +979,10 @@ function renderCurrentPage(restoreScrollTop = 0) {
             html += `<button type="button" class="hanja-dict-link-btn" data-dict-hanja="${escapeHtml(item.term)}">Sanat sanakirjassa →</button>`;
         }
 
-        html += `
+		html += `
             <div class="card-details">
                 ${pronHtml}
+                ${loanHtml}
                 ${extraHtml}
                 ${conjHtml}
                 ${placeholderHtml}
