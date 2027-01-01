@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Korea–Suomi Sanakirja & Ruokalajit</title>
+    <title>Korea–Suomi-Korea Sanakirja</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
@@ -25,6 +25,9 @@
 				<button class="menu-btn btn-hanja" id="hanjaMenuBtn" onclick="openMode('hanja')" style="display: none;">
                     🀄 Hanjat
                 </button>				
+				<button class="menu-btn btn-kpop" id="kpopMenuBtn" onclick="openMode('kpop')" style="display: none;">
+                    🎤 Kpop
+                </button>				
             </div>
             <div class="home-secondary-actions">
                 <button class="feedback-link-btn" onclick="openSettings()">
@@ -32,7 +35,7 @@
                 </button>
             </div>
             <footer class="home-footer">
-                <div class="app-version">Versio 1.30</div>
+                <div class="app-version">Versio 1.32</div>
                 <div>© 2027 Tapanilan kotitietokonetuki</div>
             </footer>
         </div>
@@ -84,13 +87,20 @@
                         </div>
                         <input type="checkbox" id="showHanjaCheckbox" class="settings-checkbox">
                     </label>
+                    <label class="settings-toggle-row" for="showKpopCheckbox">
+                        <div class="settings-toggle-text">
+                            <strong>Näytä Kpop</strong>
+                            <span>Näyttää Kpop sanaston.</span>
+                        </div>
+                        <input type="checkbox" id="showKpopCheckbox" class="settings-checkbox">
+                    </label>
                 </div>
 
                 <div class="settings-section">
                     <h2>Tietoja</h2>
                     <div class="settings-info-row">
                         <span>Versio</span>
-                        <strong>1.30</strong>
+                        <strong>1.32</strong>
                     </div>
                     <div class="settings-info-row">
                         <span>Tekijä</span>
@@ -166,6 +176,20 @@
                             <li><strong>Haku</strong> – Hakee hanja-merkillä, korealaisella lukutavalla (esim. <em>학</em>), suomennoksella tai sukunimellä</li>
                             <li><strong>Sanat sanakirjassa →</strong> – Avaa merkin Sanakirjan puolella ja näyttää kaikki sanat, joissa se esiintyy</li>
                             <li><strong>Takaisin</strong> – Palaa suoraan takaisin Hanjat-näkymän edelliseen hakuun</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- K-pop-sanaston ohje -->
+                <div id="kpopHelpContent" style="display: none;">
+                    <div class="help-section">
+                        <h3>🎤 K-pop-sanasto</h3>
+                        <p class="help-note">Tässä näkymässä voit hakea K-pop-termejä, ryhmiä, jäseniä, sooloartisteja ja yhtiöitä:</p>
+                        <ul>
+                            <li><strong>Monipuolinen haku</strong> – Hakee koreaksi (hangeul), alkukonsonanteilla (초성), englanninkielisellä nimellä tai suomennoksella</li>
+                            <li><strong>Järjestys</strong> – Osumien jälkeen tulokset järjestetään ranking-pisteiden mukaan (yhtiöt ja legendat 90–99, termit 89, ryhmät 60–89, jäsenet 0–59)</li>
+                            <li><strong>Sanakirja varalla</strong> – Jos osumia löytyy vähän, sovellus näyttää täydentäviä tuloksia yleisestä sanakirjasta</li>
+                            <li><strong>Lisätiedot</strong> – Korttia painamalla saat ääntämisohjeen ja lisähuomiot</li>
                         </ul>
                     </div>
                 </div>				

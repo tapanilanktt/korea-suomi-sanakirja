@@ -1,6 +1,7 @@
 /**
  * Hangeul-jamo -hakumoottori, alkukonsonanttihaku (초성) + pehmeä choseong-varahaku,
  * hanja-haku, pisteytys, äänneavain-varahaku (Taso 1 + 2) ja 0-osuman 3-portainen hangeul-varahaku.
+ * Tukee myös kerrostettuja näkymiä ('food' ja 'kpop'), joissa sanakirja toimii varalähteenä.
  */
 
 const JAMO_HANGUL_START = 0xAC00;
@@ -29,15 +30,24 @@ const HANJA_MATCH_REGEX = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u{20000}-\u{
 // Pelkät alkukonsonantit (choseong-hakuun, esim. ㄱㅊ -> 김치)
 const CHOSEONG_ONLY_REGEX = /^[\u3131-\u314E]+$/;
 
+function isLayeredMode(mode) {
+    return mode === 'food' || mode === 'kpop';
+}
+
 function getFreqValue(item) {
     const f = Number(item && item.freq);
     return Number.isFinite(f) && f > 0 ? f : 0;
 }
 
 function getFreqBonus(item) {
-    if (!item || item.source !== 'dict') return 0;
+    if (!item) return 0;
     const f = getFreqValue(item);
     if (f <= 0) return 0;
+    if (item.source === 'kpop') {
+        // K-pop-sanaston skaala 0–99 -> bonus 0–99
+        return Math.min(f, 99);
+    }
+    if (item.source !== 'dict') return 0;
     // KRDict-tähdet 1–3 -> bonus 2 / 4 / 6
     return Math.min(f, 3) * 2;
 }
@@ -794,10 +804,13 @@ function getMatchScore(item, q, qJamo, currentMode, qIsChoseong = false) {
 
     if (baseScore === 0) return 0;
 
-    // Kerrotaan baseScore kymmenellä, jotta 2/4/6 freq-bonus ei ylitä osumaluokkien rajoja
-    const finalScore = baseScore * 10 + getFreqBonus(item);
-    if (currentMode === 'food' && item.source === 'food') {
-        return finalScore + 10000;
+    // K-pop-tilassa kerrotaan baseScore sadalla, jotta 0–99 freq-bonus ei ylitä osumaluokkien rajoja
+    const finalScore = item.source === 'kpop'
+        ? baseScore * 100 + getFreqBonus(item)
+        : baseScore * 10 + getFreqBonus(item);
+
+    if (isLayeredMode(currentMode) && item.source === currentMode) {
+        return finalScore + 100000;
     }
     return finalScore;
 }
@@ -813,9 +826,12 @@ function getFuzzyScore(item, qFuzzy, currentMode) {
 
     if (baseScore === 0) return 0;
 
-    const finalScore = baseScore * 10 + getFreqBonus(item);
-    if (currentMode === 'food' && item.source === 'food') {
-        return finalScore + 10000;
+    const finalScore = item.source === 'kpop'
+        ? baseScore * 100 + getFreqBonus(item)
+        : baseScore * 10 + getFreqBonus(item);
+
+    if (isLayeredMode(currentMode) && item.source === currentMode) {
+        return finalScore + 100000;
     }
     return finalScore;
 }
@@ -831,9 +847,12 @@ function getFuzzyChoseongScore(item, qFuzzyChoseong, currentMode) {
 
     if (baseScore === 0) return 0;
 
-    const finalScore = baseScore * 10 + getFreqBonus(item);
-    if (currentMode === 'food' && item.source === 'food') {
-        return finalScore + 10000;
+    const finalScore = item.source === 'kpop'
+        ? baseScore * 100 + getFreqBonus(item)
+        : baseScore * 10 + getFreqBonus(item);
+
+    if (isLayeredMode(currentMode) && item.source === currentMode) {
+        return finalScore + 100000;
     }
     return finalScore;
 }
@@ -1049,24 +1068,24 @@ function runSuffixFallback(list, q, currentMode) {
         }
     }
 
-    if (currentMode === 'food') {
-        const foodOnly = [];
+    if (isLayeredMode(currentMode)) {
+        const primaryOnly = [];
         const dictOnly = [];
         for (let i = 0; i < list.length; i++) {
-            if (list[i].source === 'food') foodOnly.push(list[i]);
+            if (list[i].source === currentMode) primaryOnly.push(list[i]);
             else dictOnly.push(list[i]);
         }
 
-        const foodRev = new Map();
+        const primaryRev = new Map();
         const dictRev = new Map();
         revHits.forEach((score, item) => {
-            if (item.source === 'food') foodRev.set(item, score);
+            if (item.source === currentMode) primaryRev.set(item, score);
             else dictRev.set(item, score);
         });
 
-        const foodRes = collectFallbackMatches(foodOnly, exactCandidates, softCandidates, foodRev);
-        if (foodRes.length > 0) {
-            return { matches: foodRes, fallbackQuery: foodRes[0].item.term };
+        const primaryRes = collectFallbackMatches(primaryOnly, exactCandidates, softCandidates, primaryRev);
+        if (primaryRes.length > 0) {
+            return { matches: primaryRes, fallbackQuery: primaryRes[0].item.term };
         }
         const dictRes = collectFallbackMatches(dictOnly, exactCandidates, softCandidates, dictRev);
         return {
@@ -1092,7 +1111,7 @@ function runSearchQueryWithMeta(list, rawQuery, currentMode) {
     if (!q) return { matches: [], fallbackQuery: null };
 
     // Sanakirjamoodissa hanja-haku ohittaa jamo- ja fuzzy-haun
-    if (currentMode !== 'food' && containsHanja(q)) {
+    if (!isLayeredMode(currentMode) && containsHanja(q)) {
         return { matches: runHanjaSearch(list, q), fallbackQuery: null };
     }
 
@@ -1103,7 +1122,7 @@ function runSearchQueryWithMeta(list, rawQuery, currentMode) {
     const canUseFuzzy = !qIsChoseong && containsHangul(q) && q.length >= 2 && qFuzzy.length >= 3;
 
     // Normaali sanakirjamoodi
-    if (currentMode !== 'food') {
+    if (!isLayeredMode(currentMode)) {
         const matches = [];
         for (let i = 0; i < list.length; i++) {
             const item = list[i];
@@ -1163,63 +1182,63 @@ function runSearchQueryWithMeta(list, rawQuery, currentMode) {
         return runSuffixFallback(list, q, currentMode);
     }
 
-    // 1. Ravintolamoodi ('food'): normaali haku ravintolasanastosta
-    const foodMatches = [];
+    // 1. Kerrostettu moodi ('food' tai 'kpop'): normaali haku ensisijaisesta sanastosta
+    const primaryMatches = [];
     for (let i = 0; i < list.length; i++) {
         const item = list[i];
-        if (item.source === 'food') {
+        if (item.source === currentMode) {
             const score = getMatchScore(item, q, qJamo, currentMode, qIsChoseong);
             if (score > 0) {
-                foodMatches.push({ item, score });
+                primaryMatches.push({ item, score });
             }
         }
     }
 
-    sortMatches(foodMatches);
+    sortMatches(primaryMatches);
 
-    if (foodMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return { matches: foodMatches, fallbackQuery: null };
+    if (primaryMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+        return { matches: primaryMatches, fallbackQuery: null };
     }
 
-    // 2. Äänneavain- / choseong-varahaku ENSIN ravintolasanastosta
-    const seen = new Set(foodMatches.map(m => m.item));
-    let topFuzzyFood = [];
+    // 2. Äänneavain- / choseong-varahaku ENSIN ensisijaisesta sanastosta
+    const seen = new Set(primaryMatches.map(m => m.item));
+    let topFuzzyPrimary = [];
 
-    if (qIsChoseong && foodMatches.length <= CHOSEONG_FUZZY_MAX_RESULTS && qFuzzyChoseong.length >= 1) {
-        const fuzzyChoFood = [];
+    if (qIsChoseong && primaryMatches.length <= CHOSEONG_FUZZY_MAX_RESULTS && qFuzzyChoseong.length >= 1) {
+        const fuzzyChoPrimary = [];
         for (let i = 0; i < list.length; i++) {
             const item = list[i];
-            if (item.source !== 'food' || seen.has(item)) continue;
+            if (item.source !== currentMode || seen.has(item)) continue;
 
             const score = getFuzzyChoseongScore(item, qFuzzyChoseong, currentMode);
             if (score > 0) {
-                fuzzyChoFood.push({ item, score, isFuzzy: true });
+                fuzzyChoPrimary.push({ item, score, isFuzzy: true });
                 seen.add(item);
             }
         }
-        sortMatches(fuzzyChoFood);
-        topFuzzyFood = fuzzyChoFood.slice(0, MAX_FUZZY_RESULTS);
+        sortMatches(fuzzyChoPrimary);
+        topFuzzyPrimary = fuzzyChoPrimary.slice(0, MAX_FUZZY_RESULTS);
     } else if (canUseFuzzy) {
-        const fuzzyFoodMatches = [];
+        const fuzzyPrimaryMatches = [];
         for (let i = 0; i < list.length; i++) {
             const item = list[i];
-            if (item.source !== 'food' || seen.has(item)) continue;
+            if (item.source !== currentMode || seen.has(item)) continue;
 
             const score = getFuzzyScore(item, qFuzzy, currentMode);
             if (score > 0) {
-                fuzzyFoodMatches.push({ item, score, isFuzzy: true });
+                fuzzyPrimaryMatches.push({ item, score, isFuzzy: true });
                 seen.add(item);
             }
         }
-        sortMatches(fuzzyFoodMatches);
-        topFuzzyFood = fuzzyFoodMatches.slice(0, MAX_FUZZY_RESULTS);
+        sortMatches(fuzzyPrimaryMatches);
+        topFuzzyPrimary = fuzzyPrimaryMatches.slice(0, MAX_FUZZY_RESULTS);
     }
 
-    if (foodMatches.length + topFuzzyFood.length >= FUZZY_MIN_NORMAL_RESULTS) {
-        return { matches: [...foodMatches, ...topFuzzyFood], fallbackQuery: null };
+    if (primaryMatches.length + topFuzzyPrimary.length >= FUZZY_MIN_NORMAL_RESULTS) {
+        return { matches: [...primaryMatches, ...topFuzzyPrimary], fallbackQuery: null };
     }
 
-    // 3. Normaali sanakirjahaku (top 20)
+    // 3. Normaali sanakirjahaku varalta (top 20)
     const dictMatches = [];
     for (let i = 0; i < list.length; i++) {
         const item = list[i];
@@ -1235,16 +1254,16 @@ function runSearchQueryWithMeta(list, rawQuery, currentMode) {
     sortMatches(dictMatches);
     const topDictMatches = dictMatches.slice(0, MAX_DICT_FALLBACK_RESULTS);
 
-    if (foodMatches.length + topFuzzyFood.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
+    if (primaryMatches.length + topFuzzyPrimary.length + topDictMatches.length >= FUZZY_MIN_NORMAL_RESULTS) {
         return {
-            matches: [...foodMatches, ...topFuzzyFood, ...topDictMatches],
+            matches: [...primaryMatches, ...topFuzzyPrimary, ...topDictMatches],
             fallbackQuery: null
         };
     }
 
     // 4. Sanakirjan äänneavain- / choseong-varahakuosumat (top 20)
     let topFuzzyDict = [];
-    if (qIsChoseong && (foodMatches.length + dictMatches.length) <= CHOSEONG_FUZZY_MAX_RESULTS && qFuzzyChoseong.length >= 1) {
+    if (qIsChoseong && (primaryMatches.length + dictMatches.length) <= CHOSEONG_FUZZY_MAX_RESULTS && qFuzzyChoseong.length >= 1) {
         const fuzzyChoDict = [];
         for (let i = 0; i < list.length; i++) {
             const item = list[i];
@@ -1272,7 +1291,7 @@ function runSearchQueryWithMeta(list, rawQuery, currentMode) {
         topFuzzyDict = fuzzyDictMatches.slice(0, MAX_FUZZY_RESULTS);
     }
 
-    const combined = [...foodMatches, ...topFuzzyFood, ...topDictMatches, ...topFuzzyDict];
+    const combined = [...primaryMatches, ...topFuzzyPrimary, ...topDictMatches, ...topFuzzyDict];
     if (combined.length > 0) {
         return { matches: combined, fallbackQuery: null };
     }

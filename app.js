@@ -15,6 +15,11 @@ const SOURCES = {
         title: '🀄 Hanjat',
         file: HANJA_CHARS_FILE,
         placeholder: 'Hae hanjaa, lukutapaa (학), merkitystä tai sukunimeä...'
+    },
+    kpop: {
+        title: '🎤 Kpop',
+        file: 'kpop_sanasto.csv',
+        placeholder: 'Hae K-pop-termiä, ryhmää, jäsentä tai yhtiötä...'
     }
 };
 
@@ -24,8 +29,9 @@ const PAGE_SIZE = 20;
 // Hanja-selailupolun enimmäispituus (lukitun aloitussanan lisäksi)
 const MAX_HANJA_DEPTH = 5;
 
-// Asetusten tallennusavain
+// Asetusten tallennusavaimet
 const SETTING_SHOW_HANJA_KEY = 'settingShowHanja';
+const SETTING_SHOW_KPOP_KEY = 'settingShowKpop';
 
 function loadShowHanjaSetting() {
     try {
@@ -35,10 +41,19 @@ function loadShowHanjaSetting() {
     }
 }
 
+function loadShowKpopSetting() {
+    try {
+        return localStorage.getItem(SETTING_SHOW_KPOP_KEY) === 'true';
+    } catch (err) {
+        return false;
+    }
+}
+
 let showHanja = loadShowHanjaSetting();
+let showKpop = loadShowKpopSetting();
 
 let currentMode = null;
-let cache = { dict: null, food: null, hanja: null };
+let cache = { dict: null, food: null, hanja: null, kpop: null };
 let activeList = [];
 let currentMatches = [];
 let currentFallbackQuery = null;
@@ -69,8 +84,11 @@ const helpModalTitle = document.getElementById('helpModalTitle');
 const dictHelpContent = document.getElementById('dictHelpContent');
 const foodHelpContent = document.getElementById('foodHelpContent');
 const hanjaHelpContent = document.getElementById('hanjaHelpContent');
+const kpopHelpContent = document.getElementById('kpopHelpContent');
 const showHanjaCheckbox = document.getElementById('showHanjaCheckbox');
 const hanjaMenuBtn = document.getElementById('hanjaMenuBtn');
+const showKpopCheckbox = document.getElementById('showKpopCheckbox');
+const kpopMenuBtn = document.getElementById('kpopMenuBtn');
 
 function syncHanjaMenuVisibility() {
     if (hanjaMenuBtn) {
@@ -78,7 +96,14 @@ function syncHanjaMenuVisibility() {
     }
 }
 
+function syncKpopMenuVisibility() {
+    if (kpopMenuBtn) {
+        kpopMenuBtn.style.display = showKpop ? 'flex' : 'none';
+    }
+}
+
 syncHanjaMenuVisibility();
+syncKpopMenuVisibility();
 
 if (showHanjaCheckbox) {
     showHanjaCheckbox.checked = showHanja;
@@ -87,6 +112,19 @@ if (showHanjaCheckbox) {
         syncHanjaMenuVisibility();
         try {
             localStorage.setItem(SETTING_SHOW_HANJA_KEY, String(showHanja));
+        } catch (err) {
+            console.error('Asetuksen tallennus epäonnistui:', err);
+        }
+    });
+}
+
+if (showKpopCheckbox) {
+    showKpopCheckbox.checked = showKpop;
+    showKpopCheckbox.addEventListener('change', (e) => {
+        showKpop = e.target.checked;
+        syncKpopMenuVisibility();
+        try {
+            localStorage.setItem(SETTING_SHOW_KPOP_KEY, String(showKpop));
         } catch (err) {
             console.error('Asetuksen tallennus epäonnistui:', err);
         }
@@ -457,6 +495,7 @@ function openHelpModal() {
     if (dictHelpContent) dictHelpContent.style.display = 'none';
     if (foodHelpContent) foodHelpContent.style.display = 'none';
     if (hanjaHelpContent) hanjaHelpContent.style.display = 'none';
+    if (kpopHelpContent) kpopHelpContent.style.display = 'none';
 
     if (currentMode === 'dict') {
         if (helpModalTitle) helpModalTitle.textContent = 'Sanakirjan ohje';
@@ -464,6 +503,9 @@ function openHelpModal() {
     } else if (currentMode === 'hanja') {
         if (helpModalTitle) helpModalTitle.textContent = 'Hanjojen ohje';
         if (hanjaHelpContent) hanjaHelpContent.style.display = 'block';
+    } else if (currentMode === 'kpop') {
+        if (helpModalTitle) helpModalTitle.textContent = 'K-pop-sanaston ohje';
+        if (kpopHelpContent) kpopHelpContent.style.display = 'block';
     } else {
         if (helpModalTitle) helpModalTitle.textContent = 'Merkintöjen selitykset';
         if (foodHelpContent) foodHelpContent.style.display = 'block';
@@ -616,6 +658,7 @@ async function openMode(mode, pushToHistory = true) {
         helpBtn.style.display = 'flex';
         if (mode === 'dict') helpBtn.className = 'help-btn help-btn-dict';
         else if (mode === 'hanja') helpBtn.className = 'help-btn help-btn-hanja';
+        else if (mode === 'kpop') helpBtn.className = 'help-btn help-btn-kpop';
         else helpBtn.className = 'help-btn help-btn-food';
     }
 
@@ -640,17 +683,23 @@ async function openMode(mode, pushToHistory = true) {
                 const item = buildHanjaInfoItem(ch);
                 if (item) hanjaItems.push(item);
             });
-			hanjaItems.sort((a, b) => {
-				const ra = a.shortTrans || '';
-				const rb = b.shortTrans || '';
-				// Jos lukutapa puuttuu, siirretään loppuun
-				if (!ra && rb) return 1;
-				if (ra && !rb) return -1;
-				const cmp = ra.localeCompare(rb, 'ko');
-				return cmp !== 0 ? cmp : a.term.localeCompare(b.term, 'ko');
-			});			
+            hanjaItems.sort((a, b) => {
+                const ra = a.shortTrans || '';
+                const rb = b.shortTrans || '';
+                if (!ra && rb) return 1;
+                if (ra && !rb) return -1;
+                const cmp = ra.localeCompare(rb, 'ko');
+                return cmp !== 0 ? cmp : a.term.localeCompare(b.term, 'ko');
+            });
             activeList = hanjaItems;
             runSearch('', 1, 0);
+        } else if (mode === 'kpop') {
+            const [kpopData, dictData] = await Promise.all([
+                loadSource('kpop'),
+                loadSource('dict')
+            ]);
+            activeList = [...kpopData, ...dictData];
+            statusEl.textContent = `Ladattu ${kpopData.length} K-pop-termiä (+ ${dictData.length} sanakirjasanaa varalla).`;
         } else {
             const [foodData, dictData] = await Promise.all([
                 loadSource('food'),
@@ -697,12 +746,13 @@ function parseCSV(text, source) {
                     exotic: cols[5] || '',
                     descExtra: ''
                 });
-			} else {
-                // sanakirja.csv: hangeul;hanja;sanaluokka;tähdet;lainasanalähde;suomennos;kuvaus;lisäkuvaus;...
+            } else {
+                // sanakirja.csv & kpop_sanasto.csv:
+                // hangeul;hanja;sanaluokka;tähdet/freq;lainasanalähde;suomennos;kuvaus;lisäkuvaus
                 const hanja = extractHanja(cols[1] || '');
                 const parsedFreq = parseInt(cols[3], 10);
                 list.push({
-                    source: 'dict',
+                    source: source, // 'dict' tai 'kpop'
                     term,
                     jamo,
                     choseong,
@@ -728,7 +778,7 @@ function runSearch(query, restorePage = 1, restoreScrollTop = 0) {
     const q = (query || '').trim();
     currentPage = restorePage;
 
-	if (!q) {
+    if (!q) {
         if (currentMode === 'hanja') {
             currentMatches = activeList.map(item => ({ item, score: 0 }));
             currentFallbackQuery = null;
@@ -745,6 +795,8 @@ function runSearch(query, restorePage = 1, restoreScrollTop = 0) {
         renderHanjaBreadcrumb();
         if (currentMode === 'food' && cache.food && cache.dict) {
             statusEl.textContent = `Ladattu ${cache.food.length} ruokalajia (+ ${cache.dict.length} sanakirjasanaa varalla).`;
+        } else if (currentMode === 'kpop' && cache.kpop && cache.dict) {
+            statusEl.textContent = `Ladattu ${cache.kpop.length} K-pop-termiä (+ ${cache.dict.length} sanakirjasanaa varalla).`;
         } else {
             statusEl.textContent = `Ladattu ${activeList.length} sanaa. Kirjoita hakusana.`;
         }
@@ -863,7 +915,7 @@ function renderCurrentPage(restoreScrollTop = 0) {
 
     toShow.forEach(({ item }) => {
         const card = document.createElement('div');
-        const isFallbackDict = (currentMode === 'food' && item.source === 'dict');
+        const isFallbackDict = ((currentMode === 'food' || currentMode === 'kpop') && item.source === 'dict');
         card.className = isFallbackDict ? 'card from-dict' : 'card';
 
         let headerBadges = '';
@@ -874,7 +926,7 @@ function renderCurrentPage(restoreScrollTop = 0) {
         if (item.pos && item.source !== 'food') {
             headerBadges += `<span class="badge pos">${escapeHtml(item.pos)}</span>`;
         }
-		if (item.loanSource) {
+        if (item.loanSource) {
             headerBadges += `<span class="loan-indicator" title="Lainasana" aria-label="Lainasana">🌐</span>`;
         }
 
@@ -885,6 +937,13 @@ function renderCurrentPage(restoreScrollTop = 0) {
                 `<button type="button" class="hanja-btn" data-hanja="${escapeHtml(ch)}" title="Hae hanjalla ${escapeHtml(ch)}">${escapeHtml(ch)}</button>`
             ).join('');
             hanjaButtonsHtml = `<div class="hanja-row">${btns}</div>`;
+        } else if (
+            currentMode === 'kpop' &&
+            item.source === 'kpop' &&
+            item.hanja &&
+            /(Oikea nimi:|japanilainen|kiinalainen|taiwanilainen)/i.test(item.desc || '')
+        ) {
+            hanjaButtonsHtml = `<div class="native-name-row"><span class="native-name">${escapeHtml(item.hanja)}</span></div>`;
         }
 
         let foodMetaBadges = '';
@@ -899,7 +958,7 @@ function renderCurrentPage(restoreScrollTop = 0) {
             ? `<div class="badge-row">${foodMetaBadges}</div>`
             : '';
 
-		const hangulPron = (item.source === 'hanja' || typeof toHangulPronunciation !== 'function')
+        const hangulPron = (item.source === 'hanja' || typeof toHangulPronunciation !== 'function')
             ? ''
             : toHangulPronunciation(item.term);
         const pron = item.source === 'hanja' ? '' : toFinnishPronunciation(item.term);
@@ -915,8 +974,8 @@ function renderCurrentPage(restoreScrollTop = 0) {
                 </div>
             `;
         }
-		
-		let loanHtml = '';
+
+        let loanHtml = '';
         if (item.loanSource) {
             loanHtml = `
                 <div class="details-label">Lainasana</div>
@@ -979,7 +1038,7 @@ function renderCurrentPage(restoreScrollTop = 0) {
             html += `<button type="button" class="hanja-dict-link-btn" data-dict-hanja="${escapeHtml(item.term)}">Sanat sanakirjassa →</button>`;
         }
 
-		html += `
+        html += `
             <div class="card-details">
                 ${pronHtml}
                 ${loanHtml}

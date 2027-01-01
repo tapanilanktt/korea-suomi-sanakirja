@@ -41,6 +41,10 @@
 	--hanja: #4f46e5;
     --hanja-hover: #4338ca;
     --hanja-soft: #eef2ff;	
+
+    --kpop: #db2777;
+    --kpop-hover: #be185d;
+    --kpop-soft: #fdf2f8;
 }
 
 * {
@@ -1059,6 +1063,24 @@ body {
     background: var(--hanja-hover);
 }
 
+/* ===== K-POP ===== */
+.btn-kpop {
+    background-color: var(--kpop);
+}
+
+.btn-kpop:hover {
+    background-color: var(--kpop-hover);
+}
+
+.help-btn-kpop {
+    background: var(--kpop);
+    box-shadow: 0 2px 8px rgba(219, 39, 119, 0.3);
+}
+
+.help-btn-kpop:hover {
+    background: var(--kpop-hover);
+}
+
 .hanja-dict-link-btn {
     margin-top: 10px;
     background: var(--hanja-soft);
@@ -1120,4 +1142,20 @@ body {
         border-left: 1px solid var(--border);
         border-right: 1px solid var(--border);
     }
+}
+/* ===== ULKOMAISTEN K-POP-ARTISTIEN NATIIVI NIMI ===== */
+.native-name-row {
+    margin-top: 2px;
+}
+
+.native-name {
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--kpop);
+    background: var(--kpop-soft);
+    border: 1px solid #fbcfe8;
+    border-radius: 6px;
+    padding: 2px 8px;
+    letter-spacing: 0.03em;
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'korea-suomi-v30';
+const CACHE_NAME = 'korea-suomi-v33';
 
 const ASSETS_TO_CACHE = [
     './',
@@ -7,10 +7,13 @@ const ASSETS_TO_CACHE = [
     './search.js',
     './feedback.js',
     './korean.js',
+    './keyboard.js',
     './app.js',
     './manifest.json',
     './sanakirja.csv',
     './korean_ruokalajit.csv',
+    './hanja_merkit.csv',
+    './kpop_sanasto.csv',
     './icon-192.png',
     './icon-512.png'
 ];
