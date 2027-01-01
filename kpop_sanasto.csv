@@ -64,36 +64,36 @@
 떡상;;;89;;räjähdysmäinen nousu;Suosion tai listasijoituksen nopea kasvu.;
 존버;;;89;;sitkeä odottaminen;Comebackin tai tauon loppumisen kärsivällinen odottaminen.;
 혜자;;;89;;runsaasti vastinetta rahalle;Albumin tai fanipaketin sisältöön viittaava kehu, kun tavaraa on paljon.;
-선공개;;;89;pre-release;ennakkojulkaisu;Ennen albumia julkaistava kappale.;
+선공개;;;89;;ennakkojulkaisu;Ennen albumia julkaistava kappale.;
 트랙리스트;;;89;tracklist;kappalelista;Albumin kappaleiden luettelo, joka julkaistaan yleensä ennen comebackia.;
 완전체;;;89;;koko kokoonpano;Ryhmä, jossa kaikki jäsenet ovat mukana.;
 포인트 안무;;;89;point choreography;tunnusliike;Kappaleen helposti tunnistettava ja matkittava tanssiliike.;
 챌린지;;;89;challenge;tanssihaaste;Lyhytvideo, jossa kappaleen koreografian pätkä tanssitaan somessa.;
 올킬;;;89;all-kill;listojen valtaus;Kappale on yhtä aikaa ykkönen Korean tärkeimmillä musiikkilistoilla.;
 초동;;;89;;ensimmäisen viikon myynti;Fyysisen albumin myynti ensimmäisen julkaisuviikon aikana.;
-대상;;;89;daesang;pääpalkinto;Palkintogaalan arvostetuin palkinto.;Sanan hanja on 大賞.
-본상;;;89;bonsang;varsinainen palkinto;Useille vuoden menestyneimmille artisteille jaettava palkinto.;
-신인상;;;89;rookie award;tulokaspalkinto;Vuoden parhaalle uudelle artistille annettava palkinto.;
+대상;;;89;;pääpalkinto;Palkintogaalan arvostetuin palkinto.;Sanan hanja on 大賞.
+본상;;;89;;varsinainen palkinto;Useille vuoden menestyneimmille artisteille jaettava palkinto.;
+신인상;;;89;;tulokaspalkinto;Vuoden parhaalle uudelle artistille annettava palkinto.;
 서바이벌 프로그램;;;89;survival show;karsintaohjelma;TV-ohjelma, jossa kilpailijoista valitaan uuden ryhmän jäsenet.;
-데뷔조;;;89;debut team;debyyttiryhmä;Harjoittelijat, jotka on valittu debytoimaan.;
-월말평가;;;89;monthly evaluation;kuukausiarviointi;Harjoittelijoiden taitojen säännöllinen arviointi yhtiössä.;
+데뷔조;;;89;;debyyttiryhmä;Harjoittelijat, jotka on valittu debytoimaan.;
+월말평가;;;89;;kuukausiarviointi;Harjoittelijoiden taitojen säännöllinen arviointi yhtiössä.;
 자컨;;;89;;omatuotantoinen sisältö;Ryhmän tai yhtiön itse tuottama videosisältö.;Lyhenne sanoista 자체 콘텐츠.
 떡밥;;;89;;vihje / uusi sisältö;Faneille annettu vihje tai uusi puheenaihe.;Alun perin kalansyötti.
 케미;;;89;chemistry;kemia;Jäsenten välinen yhteensopivuus.;
-애교;;;89;aegyo;söpöily;Tahallisen suloinen puhe tai elehdintä.;
+애교;;;89;;söpöily;Tahallisen suloinen puhe tai elehdintä.;
 팬미팅;;;89;fan meeting;fanitapaaminen;Tilaisuus, jossa artisti viettää aikaa fanien kanssa ohjelman ja pelien parissa.;
 영통팬싸;;;89;video call fansign;videopuhelu-fansign;Fansign, joka toteutetaan videopuheluna.;
 역조공;;;89;;artistin lahja faneille;Artisti tarjoaa faneille ruokaa tai lahjoja.;
 조공;;;89;;fanilahja;Fanien artistille järjestämä lahja.;
 티켓팅;;;89;ticketing;lippujen varaaminen;Konserttilippujen ostaminen myynnin avautuessa.;
 피켓팅;;;89;;verinen lipputaisto;Erittäin kilpailtu lipunmyynti.;Sanoista 피 (veri) + 티켓팅.
-선예매;;;89;presale;ennakkomyynti;Esimerkiksi fanikerhon jäsenille ennen yleistä myyntiä avattava lipunmyynti.;
+선예매;;;89;;ennakkomyynti;Esimerkiksi fanikerhon jäsenille ennen yleistä myyntiä avattava lipunmyynti.;
 첫콘;;;89;;ensimmäinen konsertti;Konserttisarjan avauskeikka.;Lyhenne sanoista 첫 콘서트.
 막콘;;;89;;viimeinen konsertti;Konserttisarjan päätöskeikka.;Lyhenne sanoista 마지막 콘서트.
 앙콘;;;89;encore concert;encore-konsertti;Kiertueen jälkeen järjestettävä lisäkonsertti.;Lyhenne sanoista 앙코르 콘서트.
-떼창;;;89;sing-along;yhteislaulu;Yleisö laulaa yhteen ääneen artistin mukana.;
+떼창;;;89;;yhteislaulu;Yleisö laulaa yhteen ääneen artistin mukana.;
 슬로건;;;89;slogan;fanibanneri;Konsertissa pidettävä kangas tai kyltti, jossa on viesti.;
-생카;;;89;birthday cafe;syntymäpäiväkahvila;Fanien järjestämä teemakahvila idolin syntymäpäivän kunniaksi.;Lyhenne sanoista 생일 카페.
+생카;;;89;;syntymäpäiväkahvila;Fanien järjestämä teemakahvila idolin syntymäpäivän kunniaksi.;Lyhenne sanoista 생일 카페.
 나눔;;;89;;ilmaisjako;Fanit jakavat toisilleen itse tehtyjä tai hankittuja tavaroita.;
 분철;;;89;;yhteistilauksen jako;Albumit ostetaan porukalla ja sisältö jaetaan esimerkiksi jäsenen mukaan.;
 총대;;;89;;järjestäjä;Yhteistilauksen tai fanihankkeen vastuuhenkilö.;
@@ -102,326 +102,326 @@
 탑로더;;;89;toploader;korttisuojus;Kova muovitasku kuvakortin säilyttämiseen.;
 예절샷;;;89;;kuvakorttikuva;Valokuva, jossa kuvakortti poseeraa ruoan tai maiseman kanssa.;
 본진;;;89;;ykkösfandom;Ryhmä tai artisti, jota fanittaa ensisijaisesti.;
-올팬;;;89;OT fan;koko ryhmän fani;Fani, joka tukee kaikkia jäseniä tasapuolisesti.;
-겸덕;;;89;multi-stan;monen ryhmän fani;Fani, joka seuraa useaa ryhmää tai artistia.;
+올팬;;;89;;koko ryhmän fani;Fani, joka tukee kaikkia jäseniä tasapuolisesti.;
+겸덕;;;89;;monen ryhmän fani;Fani, joka seuraa useaa ryhmää tai artistia.;
 휴덕;;;89;;fanitustauko;Väliaikainen tauko fanittamisessa.;
 덕통사고;;;89;;äkillinen hurahtaminen;Yllättävä ja voimakas faniutuminen.;Leikittely sanalla 교통사고 (liikenneonnettomuus).
 입덕 부정기;;;89;;kieltämisvaihe;Vaihe, jossa ei vielä suostu myöntämään olevansa fani.;
 성덕;;;89;;onnistunut fani;Fani, joka on päässyt tapaamaan suosikkinsa tai saanut tältä huomiota.;Lyhenne sanoista 성공한 덕후.
 원픽;;;89;one pick;ykkösvalinta;Se, jonka valitsisi yli muiden.;
-방탄소년단;防彈少年團;yhtye;88;BTS;BTS;Seitsemänjäseninen poikaryhmä (BigHit Music). Debyytti 2013.;Fandom: ARMY (아미).
-블랙핑크;;yhtye;87;BLACKPINK;BLACKPINK;Neljäjäseninen tyttöryhmä (YG Entertainment). Debyytti 2016.;Fandom: BLINK (블링크).
-트와이스;;yhtye;85;TWICE;TWICE;Yhdeksänjäseninen tyttöryhmä (JYP Entertainment). Debyytti 2015.;Fandom: ONCE (원스).
-세븐틴;;yhtye;85;SEVENTEEN;SEVENTEEN;13-jäseninen poikaryhmä (Pledis Entertainment). Debyytti 2015.;Fandom: CARAT (캐럿).
-스트레이 키즈;;yhtye;84;Stray Kids;Stray Kids;Kahdeksanjäseninen poikaryhmä (JYP Entertainment). Debyytti 2018.;Lyhyesti 스키즈. Fandom: STAY (스테이).
-뉴진스;;yhtye;84;NewJeans;NewJeans;Tyttöryhmä (ADOR). Debyytti 2022.;Fandom: Bunnies (버니즈).
-에스파;;yhtye;83;aespa;aespa;Neljäjäseninen tyttöryhmä (SM Entertainment). Debyytti 2020.;Fandom: MY (마이).
-아이브;;yhtye;83;IVE;IVE;Kuusijäseninen tyttöryhmä (Starship Entertainment). Debyytti 2021.;Fandom: DIVE (다이브).
-르세라핌;;yhtye;81;LE SSERAFIM;LE SSERAFIM;Viisijäseninen tyttöryhmä (Source Music). Debyytti 2022.;Fandom: FEARNOT (피어나).
-레드벨벳;;yhtye;81;Red Velvet;Red Velvet;Viisijäseninen tyttöryhmä (SM Entertainment). Debyytti 2014.;Fandom: ReVeluv (레베럽).
-소녀시대;少女時代;yhtye;85;Girls' Generation;Girls' Generation / SNSD;Legendaarinen 2. sukupolven tyttöryhmä (SM Entertainment). Debyytti 2007.;Fandom: SONE (소원).
-빅뱅;;yhtye;86;BIGBANG;BIGBANG;2. sukupolven poikaryhmä (YG Entertainment). Debyytti 2006.;Fandom: V.I.P.
-엑소;;yhtye;84;EXO;EXO;Poikaryhmä (SM Entertainment). Debyytti 2012.;Fandom: EXO-L (엑소엘).
-샤이니;;yhtye;82;SHINee;SHINee;Poikaryhmä (SM Entertainment). Debyytti 2008.;Fandom: SHINee World (샤월).
-엔시티;;yhtye;80;NCT;NCT;Laaja poikaryhmäkonsepti useine alaryhmineen (NCT 127, NCT DREAM, WayV, NCT WISH).;Fandom: NCTzen (시즈니).
-에이티즈;;yhtye;78;ATEEZ;ATEEZ;Kahdeksanjäseninen poikaryhmä (KQ Entertainment). Debyytti 2018.;Fandom: ATINY (에이티니).
-엔하이픈;;yhtye;79;ENHYPEN;ENHYPEN;Seitsemänjäseninen poikaryhmä (Belift Lab). Debyytti 2020.;Fandom: ENGENE (엔진).
-투모로우바이투게더;;yhtye;80;TOMORROW X TOGETHER;TXT / TOMORROW X TOGETHER;Viisijäseninen poikaryhmä (BigHit Music). Debyytti 2019.;Lyhyesti 투바투. Fandom: MOA (모아).
-있지;;yhtye;78;ITZY;ITZY;Viisijäseninen tyttöryhmä (JYP Entertainment). Debyytti 2019.;Fandom: MIDZY (믿지).
-(여자)아이들;;yhtye;77;(G)I-DLE;(G)I-DLE;Viisijäseninen tyttöryhmä (Cube Entertainment). Debyytti 2018.;Fandom: Neverland (네버랜드). Tunnetaan nykyään nimellä i-dle (아이들).
-마마무;;yhtye;78;MAMAMOO;MAMAMOO;Neljäjäseninen tyttöryhmä (RBW). Debyytti 2014.;Fandom: MooMoo (무무).
-아일릿;;yhtye;76;ILLIT;ILLIT;Viisijäseninen tyttöryhmä (Belift Lab). Debyytti 2024.;Fandom: GLLIT (글릿).
-베이비몬스터;;yhtye;76;BABYMONSTER;BABYMONSTER;Seitsemänjäseninen tyttöryhmä (YG Entertainment). Debyytti 2024.;Fandom: MONSTIEZ (몬스티즈).
-엔믹스;;yhtye;75;NMIXX;NMIXX;Kuusijäseninen tyttöryhmä (JYP Entertainment). Debyytti 2022.;Fandom: NSWER (엔써).
-투어스;;yhtye;74;TWS;TWS;Kuusijäseninen poikaryhmä (Pledis Entertainment). Debyytti 2024.;Fandom: 42 (사이).
-라이즈;;yhtye;75;RIIZE;RIIZE;Poikaryhmä (SM Entertainment). Debyytti 2023.;Fandom: BRIIZE (브리즈).
-제로베이스원;;yhtye;74;ZEROBASEONE;ZEROBASEONE / ZB1;Viisijäseninen poikaryhmä (WAKEONE), alun perin yhdeksänjäseninen. Debyytti 2023.;Lyhyesti 제베원. Fandom: ZEROSE (제로즈).
-슈퍼주니어;;yhtye;80;Super Junior;Super Junior;2. sukupolven poikaryhmä (SM Entertainment). Debyytti 2005.;Lyhyesti 슈주. Fandom: E.L.F.
-2NE1;;yhtye;82;2NE1;2NE1;2. sukupolven neljäjäseninen tyttöryhmä (YG Entertainment). Debyytti 2009.;Fandom: Black Jack.
-데이식스;;yhtye;80;DAY6;DAY6;Korealainen pop-rock-bändi (JYP Entertainment). Debyytti 2015.;Fandom: My Day (마이데이).
-아이들;;yhtye;80;i-dle;i-dle;Viisijäseninen tyttöryhmä (Cube Entertainment). Ryhmän virallinen nimi sen jälkeen, kun (G)I-DLE luopui (G)-etuliitteestä toukokuussa 2025.;Fandom: Neverland (네버랜드). Aiempi nimi: (여자)아이들 / (G)I-DLE.
-에이핑크;;yhtye;74;Apink;Apink;2. sukupolven tyttöryhmä. Debyytti 2011.;Fandom: Panda (판다).
-걸스데이;;yhtye;73;Girl's Day;Girl's Day;2. sukupolven tyttöryhmä. Debyytti 2010.;Fandom: Dai5y.
-시스타;;yhtye;74;SISTAR;SISTAR;Neljäjäseninen 2. sukupolven tyttöryhmä (Starship Entertainment). Debyytti 2010.;Fandom: STAR1.
-원더걸스;;yhtye;79;Wonder Girls;Wonder Girls;Legendaarinen 2. sukupolven tyttöryhmä (JYP Entertainment). Debyytti 2007.;Fandom: Wonderful.
-카라;;yhtye;76;KARA;KARA;2. sukupolven tyttöryhmä (DSP Media). Debyytti 2007.;Fandom: Kamilia.
-미쓰에이;;yhtye;73;miss A;miss A;Neljäjäseninen 2. sukupolven tyttöryhmä (JYP Entertainment). Debyytti 2010.;Fandom: say A.
-에프엑스;;yhtye;74;f(x);f(x);2. sukupolven tyttöryhmä (SM Entertainment). Debyytti 2009.;Fandom: MeU.
-브라운 아이드 걸스;;yhtye;60;Brown Eyed Girls;Brown Eyed Girls;Neljäjäseninen tyttöryhmä. Debyytti 2006.;Lyhyesti 브아걸. Fandom: Everlasting.
-포미닛;;yhtye;60;4Minute;4Minute;Viisijäseninen 2. sukupolven tyttöryhmä (Cube Entertainment). Debyytti 2009.;Fandom: 4NIA.
-티아라;;yhtye;73;T-ARA;T-ARA;2. sukupolven tyttöryhmä. Debyytti 2009.;Fandom: Queen's.
-AOA;;yhtye;60;AOA;AOA / Ace of Angels;2.–3. sukupolven tyttöryhmä (FNC Entertainment). Debyytti 2012.;Fandom: Elvis.
-이엑스아이디;;yhtye;60;EXID;EXID;Viisijäseninen tyttöryhmä. Debyytti 2012.;Fandom: LEGGO.
-여자친구;;yhtye;74;GFRIEND;GFRIEND;Kuusijäseninen 3. sukupolven tyttöryhmä (Source Music). Debyytti 2015.;Fandom: Buddy (버디).
-비비지;;yhtye;68;VIVIZ;VIVIZ;Kolmijäseninen tyttöryhmä (ent. GFRIEND-jäseniä). Debyytti 2022.;Fandom: Na.V (나비).
-오마이걸;;yhtye;73;OH MY GIRL;OH MY GIRL;3. sukupolven tyttöryhmä (WM Entertainment). Debyytti 2015.;Lyhyesti 옴걸. Fandom: Miracle (미라클).
-러블리즈;;yhtye;60;Lovelyz;Lovelyz;Kahdeksanjäseninen tyttöryhmä (Woollim Entertainment). Debyytti 2014.;Fandom: Lovelinus.
-우주소녀;宇宙少女;yhtye;60;WJSN;WJSN / Cosmic Girls;3. sukupolven tyttöryhmä (Starship Entertainment). Debyytti 2016.;Fandom: Ujung (우정).
-드림캐쳐;;yhtye;69;Dreamcatcher;Dreamcatcher;Seitsemänjäseninen rock-vaikutteinen tyttöryhmä. Debyytti 2017.;Lyhyesti 드캐. Fandom: InSomnia.
-모모랜드;;yhtye;60;MOMOLAND;MOMOLAND;3. sukupolven tyttöryhmä. Debyytti 2016.;Fandom: Merry-Go-Round.
-프로미스나인;;yhtye;70;fromis_9;fromis_9;Tyttöryhmä. Debyytti 2018.;Lyhyesti 프미나. Fandom: flover.
-이달의 소녀;;yhtye;68;LOONA;LOONA;12-jäseninen tyttöryhmäkonsepti. Debyytti 2018.;Fandom: Orbit.
-아르테미스;;yhtye;63;ARTMS;ARTMS;Viisijäseninen tyttöryhmä (Modhaus, ent. LOONA-jäseniä). Debyytti 2024.;Fandom: OURII.
-루셈블;;yhtye;61;Loossemble;Loossemble;Viisijäseninen tyttöryhmä (ent. LOONA-jäseniä). Debyytti 2023.;Fandom: C.Loo.
-스테이씨;;yhtye;71;STAYC;STAYC;Kuusijäseninen 4. sukupolven tyttöryhmä (High Up Entertainment). Debyytti 2020.;Fandom: SWITH.
-케플러;;yhtye;68;Kep1er;Kep1er;4. sukupolven tyttöryhmä (WAKEONE). Debyytti 2022.;Fandom: Kep1ian.
-키스오브라이프;;yhtye;72;KISS OF LIFE;KISS OF LIFE;Neljäjäseninen tyttöryhmä (S2 Entertainment). Debyytti 2023.;Lyhyesti 키오프. Fandom: KISSY.
-트리플에스;;yhtye;71;tripleS;tripleS;24-jäseninen tyttöryhmä (Modhaus). Debyytti 2023.;Fandom: WAV.
-피프티피프티;;yhtye;69;FIFTY FIFTY;FIFTY FIFTY;Tyttöryhmä (ATTRAKT). Debyytti 2022.;Fandom: TWENY.
-하이키;;yhtye;66;H1-KEY;H1-KEY;Neljäjäseninen tyttöryhmä. Debyytti 2022.;Fandom: M1-KEY.
-빌리;;yhtye;65;Billlie;Billlie;Seitsemänjäseninen tyttöryhmä (Mystic Story). Debyytti 2021.;Fandom: Belllie've.
-퍼플키스;;yhtye;63;PURPLE KISS;PURPLE KISS;Tyttöryhmä (RBW). Debyytti 2021.;Fandom: PLORY.
-위클리;;yhtye;64;Weeekly;Weeekly;Tyttöryhmä (IST Entertainment). Debyytti 2020.;Fandom: Daileee.
-체리블렛;;yhtye;60;Cherry Bullet;Cherry Bullet;Tyttöryhmä (FNC Entertainment). Debyytti 2019.;Fandom: Lullet.
-로켓펀치;;yhtye;60;Rocket Punch;Rocket Punch;Tyttöryhmä (Woollim Entertainment). Debyytti 2019.;Fandom: Ketchy.
-에버글로우;;yhtye;66;EVERGLOW;EVERGLOW;Kuusijäseninen tyttöryhmä (Yuehua Entertainment). Debyytti 2019.;Fandom: FOREVER.
-시그니처;;yhtye;60;cignature;cignature;Tyttöryhmä (J9 Entertainment). Debyytti 2020.;Fandom: signfan.
-라잇썸;;yhtye;60;LIGHTSUM;LIGHTSUM;Tyttöryhmä (Cube Entertainment). Debyytti 2021.;Fandom: SUMIT.
-아이즈원;;yhtye;74;IZ*ONE;IZ*ONE;12-jäseninen korealais-japanilainen projektityttöryhmä. Debyytti 2018.;Fandom: WIZ*ONE.
-아이오아이;;yhtye;72;I.O.I;I.O.I;11-jäseninen projektityttöryhmä (Produce 101). Debyytti 2016.;
-영파씨;;yhtye;63;YOUNG POSSE;YOUNG POSSE;Viisijäseninen hiphop-vaikutteinen tyttöryhmä. Debyytti 2023.;Fandom: TELEPOSSE.
-유니스;;yhtye;63;UNIS;UNIS;Kahdeksanjäseninen tyttöryhmä (F&F Entertainment). Debyytti 2024.;Fandom: EverAfter.
-리센느;;yhtye;61;RESCENE;RESCENE;Viisijäseninen tyttöryhmä. Debyytti 2024.;Fandom: REMINE.
-미야오;;yhtye;68;MEOVV;MEOVV;Viisijäseninen tyttöryhmä (THEBLACKLABEL). Debyytti 2024.;
-이즈나;;yhtye;68;izna;izna;Seitsemänjäseninen tyttöryhmä (WAKEONE). Debyytti 2024.;Fandom: naya.
-배드빌런;;yhtye;63;BADVILLAIN;BADVILLAIN;Seitsemänjäseninen tyttöryhmä (BPM). Debyytti 2024.;Toiminta näyttää pysähtyneen 2026. Hajoamista ei ole virallisesti vahvistettu.
-큐더블유이알;;yhtye;70;QWER;QWER;Neljäjäseninen tyttöbändi. Debyytti 2023.;Fandom: Bawige.
-에이치오티;;yhtye;76;H.O.T.;H.O.T.;1. sukupolven pioneeripoikaryhmä (SM Entertainment). Debyytti 1996.;Fandom: Club H.O.T.
-젝스키스;;yhtye;72;SECHSKIES;SECHSKIES;1. sukupolven poikaryhmä. Debyytti 1997.;Lyhyesti 젝키. Fandom: Yellowkies.
-신화;神話;yhtye;74;SHINHWA;SHINHWA;Pisimpään yhdessä toiminut 1. sukupolven poikaryhmä. Debyytti 1998.;Fandom: Shinhwa Changjo.
-지오디;;yhtye;75;g.o.d;g.o.d;1. sukupolven viisijäseninen poikaryhmä. Debyytti 1999.;Fandom: fan god.
-에스이에스;;yhtye;73;S.E.S.;S.E.S.;1. sukupolven kolmijäseninen tyttöryhmä (SM Entertainment). Debyytti 1997.;Fandom: Friend.
-핑클;;yhtye;73;Fin.K.L;Fin.K.L;1. sukupolven neljäjäseninen tyttöryhmä. Debyytti 1998.;Fandom: Pinky.
-동방신기;東方神起;yhtye;80;TVXQ;TVXQ / DBSK;2. sukupolven poikaryhmä (SM Entertainment). Debyytti 2003.;Fandom: Cassiopeia.
-투피엠;;yhtye;77;2PM;2PM;Kuusijäseninen 2. sukupolven poikaryhmä (JYP Entertainment). Debyytti 2008.;Fandom: HOTTEST.
-투에이엠;;yhtye;60;2AM;2AM;Neljäjäseninen balladipoikaryhmä. Debyytti 2008.;Fandom: I AM.
-하이라이트;;yhtye;74;HIGHLIGHT;HIGHLIGHT;2. sukupolven poikaryhmä (aiemmin BEAST). Debyytti 2009.;Fandom: Light.
-인피니트;;yhtye;73;INFINITE;INFINITE;Kuusijäseninen 2. sukupolven poikaryhmä. Debyytti 2010.;Fandom: INSPIRIT.
-블락비;;yhtye;73;Block B;Block B;Seitsemänjäseninen hiphop-poikaryhmä. Debyytti 2011.;Fandom: BBC.
-비투비;;yhtye;74;BTOB;BTOB;Vahvasta laulutaidostaan tunnettu poikaryhmä. Debyytti 2012.;Fandom: Melody.
-빅스;;yhtye;60;VIXX;VIXX;Konseptiryhmänä tunnettu poikaryhmä (Jellyfish Entertainment). Debyytti 2012.;Fandom: ST★RLIGHT.
-뉴이스트;;yhtye;60;NU'EST;NU'EST;Viisijäseninen poikaryhmä (Pledis Entertainment). Debyytti 2012.;Fandom: L.O.Λ.E.
-틴탑;;yhtye;60;TEEN TOP;TEEN TOP;2. sukupolven poikaryhmä (TOP Media). Debyytti 2010.;Fandom: Angel.
-위너;;yhtye;74;WINNER;WINNER;Neljäjäseninen poikaryhmä (YG Entertainment). Debyytti 2014.;Fandom: INNER CIRCLE.
-아이콘;;yhtye;73;iKON;iKON;Kuusijäseninen poikaryhmä. Debyytti 2015.;Fandom: iKONIC.
-갓세븐;;yhtye;74;GOT7;GOT7;Seitsemänjäseninen 3. sukupolven poikaryhmä. Debyytti 2014.;Fandom: IGOT7 / Ahgase.
-몬스타엑스;;yhtye;73;MONSTA X;MONSTA X;Kuusijäseninen poikaryhmä (Starship Entertainment). Debyytti 2015.;Fandom: MONBEBE.
-아스트로;;yhtye;70;ASTRO;ASTRO;Poikaryhmä (Fantagio). Debyytti 2016.;Fandom: AROHA.
-펜타곤;;yhtye;68;PENTAGON;PENTAGON;Poikaryhmä (Cube Entertainment). Debyytti 2016.;Fandom: UNIVERSE.
-에스에프나인;;yhtye;68;SF9;SF9;Poikaryhmä (FNC Entertainment). Debyytti 2016.;Fandom: FANTASY.
-더보이즈;;yhtye;72;THE BOYZ;THE BOYZ;11-jäseninen 4. sukupolven poikaryhmä. Debyytti 2017.;Lyhyesti 덥즈. Fandom: THE B.
-온앤오프;;yhtye;66;ONF;ONF;Kuusijäseninen poikaryhmä (WM Entertainment). Debyytti 2017.;Fandom: FUSE.
-골든차일드;;yhtye;60;Golden Child;Golden Child;Poikaryhmä (Woollim Entertainment). Debyytti 2017.;Fandom: Goldenness.
-워너원;;yhtye;76;Wanna One;Wanna One;11-jäseninen projektipoikaryhmä (Produce 101 kausi 2). Debyytti 2017.;Fandom: Wannable.
-에이비식스;;yhtye;60;AB6IX;AB6IX;Neljäjäseninen poikaryhmä (Brand New Music). Debyytti 2019.;Fandom: ABNEW.
-씨아이엑스;;yhtye;60;CIX;CIX;Poikaryhmä (C9 Entertainment). Debyytti 2019.;Fandom: FIX.
-원어스;;yhtye;60;ONEUS;ONEUS;Poikaryhmä (RBW). Debyytti 2019.;Fandom: TO MOON.
-베리베리;;yhtye;60;VERIVERY;VERIVERY;Poikaryhmä (Jellyfish Entertainment). Debyytti 2019.;Fandom: VERRER.
-트레저;;yhtye;72;TREASURE;TREASURE;10-jäseninen poikaryhmä (YG Entertainment). Debyytti 2020.;Fandom: TREASURE MAKER.
-크래비티;;yhtye;67;CRAVITY;CRAVITY;Yhdeksänjäseninen poikaryhmä (Starship Entertainment). Debyytti 2020.;Fandom: LUVITY.
-피원하모니;;yhtye;68;P1Harmony;P1Harmony;Kuusijäseninen poikaryhmä (FNC Entertainment). Debyytti 2020.;Fandom: P1ece.
-웨이브이;;yhtye;69;WayV;WayV;NCT:n kiinankielinen alaryhmä (SM Entertainment). Debyytti 2019.;Fandom: WayZenNi.
-템페스트;;yhtye;60;TEMPEST;TEMPEST;Poikaryhmä (Yuehua Entertainment). Debyytti 2022.;Fandom: iE.
-싸이커스;;yhtye;65;xikers;xikers;10-jäseninen poikaryhmä (KQ Entertainment). Debyytti 2023.;Fandom: roadY.
-보이넥스트도어;;yhtye;73;BOYNEXTDOOR;BOYNEXTDOOR;Kuusijäseninen poikaryhmä (KOZ Entertainment). Debyytti 2023.;Lyhyesti 보넥도. Fandom: ONEDOOR.
-앤팀;;yhtye;68;&TEAM;&TEAM;Yhdeksänjäseninen kansainvälinen poikaryhmä (HYBE). Debyytti 2022.;Fandom: LUNÉ.
-넥스지;;yhtye;64;NEXZ;NEXZ;Seitsemänjäseninen poikaryhmä (JYP Entertainment). Debyytti 2024.;Fandom: NEX2Y.
-에잇턴;;yhtye;60;8TURN;8TURN;Kahdeksanjäseninen poikaryhmä (MNH Entertainment). Debyytti 2023.;Fandom: TURNING.
-이븐;;yhtye;60;EVNNE;EVNNE;Seitsemänjäseninen poikaryhmä (Jellyfish Entertainment). Debyytti 2023.;Fandom: ENNVE.
-에이펙스;;yhtye;60;EPEX;EPEX;Kahdeksanjäseninen poikaryhmä (C9 Entertainment). Debyytti 2021.;Fandom: ZENITH.
-오메가엑스;;yhtye;60;OMEGA X;OMEGA X;11-jäseninen poikaryhmä. Debyytti 2021.;Fandom: FOR X.
-다크비;;yhtye;60;DKB;DKB;Poikaryhmä (Brave Entertainment). Debyytti 2020.;Fandom: BB.
-에이씨이;;yhtye;60;A.C.E;A.C.E;Viisijäseninen poikaryhmä (Beat Interactive). Debyytti 2017.;Fandom: CHOICE.
-카드;;yhtye;67;KARD;KARD;Neljäjäseninen sekaryhmä (co-ed, DSP Media). Debyytti 2017.;Fandom: HIDDEN KARD.
-악뮤;;yhtye;78;AKMU;AKMU / Akdong Musician;Sisaruspari-duo (Lee Chan-hyuk ja Lee Su-hyun). Debyytti 2014.;Fandom: AKKADEMY.
-다비치;;yhtye;75;DAVICHI;DAVICHI;Kaksijäseninen naisballadiduo. Debyytti 2008.;Fandom: Davichi Chord.
-볼빨간사춘기;;yhtye;74;BOL4;BOL4 / Bolbbalgan4;Indie/pop-projekti (Ahn Ji-young). Debyytti 2016.;Lyhyesti 볼사. Fandom: loBoly.
-에픽하이;;yhtye;77;Epik High;Epik High;Kolmijäseninen hiphop-ryhmä (Tablo, Mithra Jin, DJ Tukutz). Debyytti 2003.;Fandom: High Skool.
-엔플라잉;;yhtye;71;N.Flying;N.Flying;Pop-rock-bändi (FNC Entertainment). Debyytti 2015.;Fandom: N.Fia.
-씨엔블루;;yhtye;73;CNBLUE;CNBLUE;Kolmijäseninen rock-bändi (FNC Entertainment). Debyytti 2010.;Fandom: BOICE.
-에프티아일랜드;;yhtye;72;FTISLAND;FTISLAND;Pop-rock-bändi (FNC Entertainment). Debyytti 2007.;Fandom: Primadonna.
-올데이 프로젝트;;yhtye;66;ALLDAY PROJECT;ALLDAY PROJECT;Viisijäseninen sekaryhmä (co-ed, THEBLACKLABEL). Debyytti 2025.;Lyhyesti 올데프.
-지드래곤;;jäsen/soloisti;59;G-DRAGON;G-Dragon / GD;BIGBANGin johtaja ja yksi K-popin vaikutusvaltaisimmista sooloartisteista ja tuottajista. (빅뱅);Lyhyesti 지디.
-박진영;朴軫永;legenda;99;J.Y. Park;J.Y. Park / JYP;Legendaarinen sooloartisti, tuottaja ja JYP Entertainmentin perustaja.;Lempinimi 떡고.
-태연;太妍;jäsen/soloisti;58;TAEYEON;Taeyeon;Girls' Generationin päävokalisti ja erittäin menestynyt sooloartisti (SM Entertainment). (소녀시대);Fandom: SONE.
-아이유;;jäsen/soloisti;58;IU;IU;Etelä-Korean suosituimpia sooloartisteja, laulaja-lauluntekijä ja näyttelijä (EDAM Entertainment).;Fandom: Uaena (유애나).
-싸이;;legenda;99;PSY;PSY;Kansainvälisestä hitistään Gangnam Style tunnettu sooloartisti ja P NATIONin perustaja.;
-태양;太陽;jäsen/soloisti;54;TAEYANG;Taeyang;BIGBANGin jäsen ja menestynyt R&B-/pop-sooloartisti (THEBLACKLABEL). (빅뱅);
-보아;;jäsen/soloisti;56;BoA;BoA;Niin kutsuttu 'K-popin kuningatar', uranuurtajasooloartisti. Debyytti 2000.;Fandom: Jumping BoA.
-비;雨;jäsen/soloisti;54;Rain;Rain;2. sukupolven ikoninen sooloartisti, tanssija ja näyttelijä.;
-이효리;李孝利;jäsen/soloisti;55;Lee Hyori;Lee Hyori;Entinen Fin.K.L-jäsen ja 2000-luvun merkittävin soolotähti. (핑클);
-선미;宣美;jäsen/soloisti;52;SUNMI;Sunmi;Entinen Wonder Girls -jäsen ja hittikappaleistaan tunnettu sooloartisti. (원더걸스);
-현아;炫雅;jäsen/soloisti;51;HyunA;HyunA;Entinen 4Minute-jäsen ja tunnettu sooloartisti. (포미닛);
-청하;請夏;jäsen/soloisti;50;CHUNG HA;Chungha;Entinen I.O.I-jäsen ja tanssihiteistään tunnettu sooloartisti. (아이오아이);
-전소미;全昭彌;jäsen/soloisti;49;JEON SOMI;Jeon Somi;Entinen I.O.I-jäsen ja sooloartisti (THEBLACKLABEL). (아이오아이);
-지코;;jäsen/soloisti;53;ZICO;Zico;Block B:n johtaja, räppäri, tuottaja ja KOZ Entertainmentin perustaja. (블락비);
-박재범;朴載範;jäsen/soloisti;53;Jay Park;Jay Park;Räppäri, laulaja ja AOMG-/MORE VISION -yhtiöiden perustaja.;
-크러쉬;;jäsen/soloisti;50;Crush;Crush;Suosittu R&B- ja soul-sooloartisti (P NATION).;
-헤이즈;;jäsen/soloisti;49;Heize;Heize;Laulaja-lauluntekijä ja räppäri (P NATION).;
-태민;泰民;jäsen/soloisti;52;TAEMIN;Taemin;SHINeen jäsen ja arvostettu sooloartisti sekä tanssija. (샤이니);
-백현;伯賢;jäsen/soloisti;52;BAEKHYUN;Baekhyun;EXO-jäsen ja miljoonamyyntejä tehnyt R&B-sooloartisti. (엑소);
-카이;;jäsen/soloisti;50;KAI;Kai;EXO-jäsen ja tanssitaidoistaan tunnettu sooloartisti. (엑소);
-화사;華莎;jäsen/soloisti;52;HWASA;Hwasa;MAMAMOOn jäsen ja karismaattinen sooloartisti (P NATION). (마마무);
-제니;;jäsen/soloisti;56;JENNIE;Jennie;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
-로제;;jäsen/soloisti;56;ROSÉ;Rosé;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
-리사;;jäsen/soloisti;55;LISA;Lisa;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
-지수;;jäsen/soloisti;54;JISOO;Jisoo;BLACKPINKin jäsen, sooloartisti ja näyttelijä. (블랙핑크);
-정국;柾國;jäsen/soloisti;56;JUNG KOOK;Jungkook;BTS:n nuorin jäsen ja kansainvälinen soolosupertähti. (방탄소년단);
-지민;智旻;jäsen/soloisti;55;Jimin;Jimin;BTS:n jäsen ja menestynyt sooloartisti. (방탄소년단);
-뷔;;jäsen/soloisti;55;V;V;BTS:n jäsen ja sooloartisti. (방탄소년단);
-슈가;;jäsen/soloisti;54;SUGA;Suga / Agust D;BTS:n räppäri, tuottaja ja sooloartisti. (방탄소년단);
-제이홉;;jäsen/soloisti;53;j-hope;j-hope;BTS:n jäsen ja sooloartisti. (방탄소년단);
-알엠;;jäsen/soloisti;54;RM;RM;BTS:n johtaja, räppäri ja sooloartisti. (방탄소년단);
-진;碩珍;jäsen/soloisti;53;Jin;Jin;BTS:n vanhin jäsen ja sooloartisti. (방탄소년단);
-나연;娜璉;jäsen/soloisti;50;NAYEON;Nayeon;TWICEn jäsen ja sooloartisti. (트와이스);
-임영웅;林英雄;jäsen/soloisti;56;Lim Young-woong;Lim Young-woong;Etelä-Korean äärimmäisen suosittu trot- ja balladilaulaja.;Fandom: Youngwoong Era (영웅시대).
-성시경;成始璄;jäsen/soloisti;51;Sung Si-kyung;Sung Si-kyung;Tunnettu korealainen balladilaulaja.;
-박효신;朴孝信;jäsen/soloisti;52;Park Hyo-shin;Park Hyo-shin;Yksi Etelä-Korean arvostetuimmista balladi- ja musikaalilaulajista.;
-권은비;權恩妃;jäsen/soloisti;48;KWON EUNBI;Kwon Eunbi;Entinen IZ*ONE-johtaja ja suosittu sooloartisti. (아이즈원);
-비비;;jäsen/soloisti;49;BIBI;BIBI;Suosittu laulaja-lauluntekijä ja näyttelijä.;
-딘;;jäsen/soloisti;48;DEAN;DEAN;Arvostettu korealainen R&B-artisti ja tuottaja.;
-이무진;李茂珍;jäsen/soloisti;48;Lee Mujin;Lee Mujin;Suosittu laulaja-lauluntekijä.;
-하이브;;yritys;98;HYBE;HYBE;Etelä-Korean suurin viihdeyhtiö (ent. Big Hit Entertainment). Sen alaisuudessa toimivat mm. BigHit Music, Pledis, ADOR, Source Music, Belift Lab ja KOZ.;Perustaja: Bang Si-hyuk.
-에스엠엔터테인먼트;;yritys;98;SM Entertainment;SM Entertainment;Yksi K-popin historian merkittävimmistä levy-yhtiöistä (perustettu 1995). Artisteina mm. TVXQ, Super Junior, Girls' Generation, SHINee, EXO, Red Velvet, NCT, aespa ja RIIZE.;Lyhyesti SM.
-제이와이피엔터테인먼트;;yritys;98;JYP Entertainment;JYP Entertainment;Yksi Korean suurimmista viihdeyhtiöistä (perustaja Park Jin-young). Artisteina mm. 2PM, DAY6, TWICE, Stray Kids, ITZY, NMIXX ja NEXZ.;Lyhyesti JYP.
-와이지엔터테인먼트;;yritys;98;YG Entertainment;YG Entertainment;Yksi K-popin 'Big 4' -yhtiöistä. Artisteina mm. BIGBANG, 2NE1, WINNER, BLACKPINK, TREASURE ja BABYMONSTER.;Lyhyesti YG.
-빅히트 뮤직;;yritys;96;BIGHIT MUSIC;BIGHIT MUSIC;HYBEn alainen levy-yhtiö. Artisteina mm. BTS ja TOMORROW X TOGETHER (TXT).;
-플레디스 엔터테인먼트;;yritys;95;Pledis Entertainment;Pledis Entertainment;HYBEn alainen levy-yhtiö. Artisteina mm. SEVENTEEN, TWS ja fromis_9 (aiemmin).;
-어도어;;yritys;94;ADOR;ADOR;HYBEn alainen levy-yhtiö, jonka tunnetuin ryhmä on NewJeans.;
-소스뮤직;;yritys;94;Source Music;Source Music;HYBEn alainen levy-yhtiö. Artisteina LE SSERAFIM (aiemmin GFRIEND).;
-빌리프랩;;yritys;94;BELIFT LAB;BELIFT LAB;HYBEn alainen levy-yhtiö. Artisteina ENHYPEN ja ILLIT.;
-케이오지 엔터테인먼트;;yritys;93;KOZ Entertainment;KOZ Entertainment;Zicon perustama ja HYBEn omistama levy-yhtiö. Artisteina mm. Zico ja BOYNEXTDOOR.;
-스타쉽엔터테인먼트;;yritys;95;Starship Entertainment;Starship Entertainment;Kakao Entertainmentin alainen suosittu levy-yhtiö. Artisteina mm. MONSTA X, WJSN, CRAVITY ja IVE.;
-큐브엔터테인먼트;;yritys;94;Cube Entertainment;Cube Entertainment;Tunnettu korealainen levy-yhtiö. Artisteina mm. i-dle, BTOB (aiemmin), PENTAGON ja LIGHTSUM.;
-더블랙레이블;;yritys;94;THEBLACKLABEL;THEBLACKLABEL;Tuottaja Teddyn perustama levy-yhtiö. Artisteina mm. TAEYANG, JEON SOMI, MEOVV ja ALLDAY PROJECT.;
-에프엔씨엔터테인먼트;;yritys;93;FNC Entertainment;FNC Entertainment;Erityisesti bändeistään tunnettu yhtiö. Artisteina mm. FTISLAND, CNBLUE, N.Flying, SF9 ja P1Harmony.;
-알비더블유;;yritys;93;RBW;RBW;Viihdeyhtiö, jonka artisteina ovat mm. MAMAMOO, ONEUS ja PURPLE KISS.;
-웨이크원;;yritys;93;WAKEONE;WAKEONE;CJ ENM:n alainen levy-yhtiö. Artisteina mm. Kep1er, ZEROBASEONE ja izna.;
-케이큐엔터테인먼트;;yritys;93;KQ Entertainment;KQ Entertainment;Levy-yhtiö, jonka tunnetuimmat ryhmät ovat ATEEZ ja xikers.;
-울림엔터테인먼트;;yritys;92;Woollim Entertainment;Woollim Entertainment;Viihdeyhtiö. Artisteina mm. INFINITE, Lovelyz (aiemmin), Golden Child ja Rocket Punch.;
-젤리피쉬엔터테인먼트;;yritys;91;Jellyfish Entertainment;Jellyfish Entertainment;Viihdeyhtiö. Artisteina mm. VIXX, VERIVERY ja EVNNE.;
-피네이션;;yritys;94;P NATION;P NATION;PSY:n perustama levy-yhtiö. Artisteina mm. PSY, Crush, Heize ja Hwasa.;
-카카오엔터테인먼트;;yritys;96;Kakao Entertainment;Kakao Entertainment;Suuri viihdekonserni, joka omistaa mm. Starshipin, EDAMin ja Melon-palvelun.;
-이담엔터테인먼트;;yritys;93;EDAM Entertainment;EDAM Entertainment;Kakao Entertainmentin alainen levy-yhtiö, jonka päätähti on IU.;
-모드하우스;;yritys;92;MODHAUS;MODHAUS;Jaden Jeongin perustama moderni K-pop-yhtiö, joka tunnetaan fanien äänestyksiin perustuvasta konseptistaan. Artisteina tripleS ja ARTMS.;
-하이업엔터테인먼트;;yritys;91;High Up Entertainment;High Up Entertainment;Tuottajaduo Black Eyed Pilseungin perustama yhtiö. Tunnetuin ryhmä: STAYC.;
-미스틱스토리;;yritys;91;Mystic Story;Mystic Story;SM Entertainmentin tytäryhtiö. Tunnetuin tyttöryhmä: Billlie.;
-에스투엔터테인먼트;;yritys;90;S2 Entertainment;S2 Entertainment;Hong Seung-sungin perustama levy-yhtiö. Tunnetuin ryhmä: KISS OF LIFE.;
-어트랙트;;yritys;90;ATTRAKT;ATTRAKT;Levy-yhtiö, jonka tunnetuin ryhmä on FIFTY FIFTY.;
-비피엠엔터테인먼트;;yritys;91;BPM Entertainment;BPM Entertainment;Big Planet Made Entertainment, BADVILLAINin yhtiö. Useat artistit lähtivät 2026 yhtiön vaikeuksien vuoksi.;
-윤서연;尹舒姸;jäsen/soloisti;23;Yoon SeoYeon;Yoon SeoYeon;tripleS-ryhmän jäsen S1. (트리플에스);S1 · MODHAUS.
-정혜린;鄭慧潾;jäsen/soloisti;22;Jeong HyeRin;Jeong HyeRin;tripleS-ryhmän jäsen S2. (트리플에스);S2 · MODHAUS.
-이지우;李知禹;jäsen/soloisti;21;Lee JiWoo;Lee JiWoo;tripleS-ryhmän jäsen S3. (트리플에스);S3 · MODHAUS.
-김채연;金采嬿;jäsen/soloisti;20;Kim ChaeYeon;Kim ChaeYeon;tripleS-ryhmän jäsen S4. (트리플에스);S4 · MODHAUS.
-김유연;金琉然;jäsen/soloisti;19;Kim YooYeon;Kim YooYeon;tripleS-ryhmän jäsen S5. (트리플에스);S5 · MODHAUS.
-김수민;金秀珉;jäsen/soloisti;18;Kim SooMin;Kim SooMin;tripleS-ryhmän jäsen S6. (트리플에스);S6 · MODHAUS.
-김나경;金拏炅;jäsen/soloisti;17;Kim NaKyoung;Kim NaKyoung;tripleS-ryhmän jäsen S7. (트리플에스);S7 · MODHAUS.
-공유빈;孔裕彬;jäsen/soloisti;16;Gong YuBin;Gong YuBin;tripleS-ryhmän jäsen S8. (트리플에스);S8 · MODHAUS.
-카에데;山田楓;jäsen/soloisti;15;Kaede;Kaede;tripleS-ryhmän jäsen S9. Oikea nimi: Yamada Kaede. (트리플에스);S9 · MODHAUS.
-서다현;徐多賢;jäsen/soloisti;14;Seo DaHyun;Seo DaHyun;tripleS-ryhmän jäsen S10. (트리플에스);S10 · MODHAUS.
-코토네;嘉味元琴音;jäsen/soloisti;13;Kotone;Kotone;tripleS-ryhmän jäsen S11. Oikea nimi: Kamimoto Kotone. (트리플에스);S11 · MODHAUS.
-곽연지;郭延知;jäsen/soloisti;12;Kwak YeonJi;Kwak YeonJi;tripleS-ryhmän jäsen S12. (트리플에스);S12 · MODHAUS.
-니엔;許念慈;jäsen/soloisti;11;Nien;Nien;tripleS-ryhmän jäsen S13. Oikea nimi: Hsu Nien-tzu. (트리플에스);S13 · MODHAUS.
-박소현;朴昭玹;jäsen/soloisti;10;Park SoHyun;Park SoHyun;tripleS-ryhmän jäsen S14. (트리플에스);S14 · MODHAUS.
-신위;周心语;jäsen/soloisti;9;Xinyu;Xinyu;tripleS-ryhmän jäsen S15. Oikea nimi: Zhou Xinyu. (트리플에스);S15 · MODHAUS.
-마유;高麗真友;jäsen/soloisti;8;Mayu;Mayu;tripleS-ryhmän jäsen S16. Oikea nimi: Koma Mayu. (트리플에스);S16 · MODHAUS.
-린;川上凜;jäsen/soloisti;7;Lynn;Lynn;tripleS-ryhmän jäsen S17. Oikea nimi: Kawakami Lynn. (트리플에스);S17 · MODHAUS.
-주빈;;jäsen/soloisti;6;JooBin;JooBin;tripleS-ryhmän jäsen S18. (트리플에스);S18 · MODHAUS.
-정하연;鄭夏沇;jäsen/soloisti;5;Jeong HaYeon;Jeong HaYeon;tripleS-ryhmän jäsen S19. (트리플에스);S19 · MODHAUS.
-박시온;朴示溫;jäsen/soloisti;4;Park ShiOn;Park ShiOn;tripleS-ryhmän jäsen S20. (트리플에스);S20 · MODHAUS.
-김채원;金采湲;jäsen/soloisti;3;Kim ChaeWon;Kim ChaeWon;tripleS-ryhmän jäsen S21. (트리플에스);S21 · MODHAUS.
-설린;;jäsen/soloisti;2;Sullin;Sullin;tripleS-ryhmän jäsen S22. (트리플에스);S22 · MODHAUS.
-서아;;jäsen/soloisti;1;SeoAh;SeoAh;tripleS-ryhmän jäsen S23. (트리플에스);S23 · MODHAUS.
-지연;池姸;jäsen/soloisti;0;JiYeon;JiYeon;tripleS-ryhmän jäsen S24. (트리플에스);S24 · MODHAUS.
-민지;;jäsen/soloisti;14;MINJI;Minji;NewJeans-tyttöryhmän jäsen. (뉴진스);
-하니;;jäsen/soloisti;14;HANNI;Hanni;NewJeans-tyttöryhmän jäsen. (뉴진스);
-다니엘;;jäsen/soloisti;13;DANIELLE;Danielle;Entinen NewJeans-jäsen. ADOR purki sopimuksen joulukuussa 2025. (뉴진스);
-해린;;jäsen/soloisti;14;HAERIN;Haerin;NewJeans-tyttöryhmän jäsen. (뉴진스);
-혜인;;jäsen/soloisti;13;HYEIN;Hyein;NewJeans-tyttöryhmän jäsen. (뉴진스);
-카리나;;jäsen/soloisti;15;KARINA;Karina;aespa-tyttöryhmän johtaja. (에스파);
-윈터;;jäsen/soloisti;15;WINTER;Winter;aespa-tyttöryhmän jäsen. (에스파);
-지젤;内永枝利;jäsen/soloisti;13;GISELLE;Giselle;aespa-tyttöryhmän jäsen. Oikea nimi: Uchinaga Aeri. (에스파);
-닝닝;宁艺卓;jäsen/soloisti;13;NINGNING;Ningning;aespa-tyttöryhmän jäsen. Oikea nimi: Ning Yizhuo. (에스파);
-장원영;張員瑛;jäsen/soloisti;15;JANG WONYOUNG;Jang Wonyoung;IVE-tyttöryhmän jäsen, entinen IZ*ONE. (아이브, 아이즈원);
-안유진;安兪眞;jäsen/soloisti;15;AN YUJIN;An Yujin;IVE-tyttöryhmän johtaja, entinen IZ*ONE. (아이브, 아이즈원);
-가을;;jäsen/soloisti;11;GAEUL;Gaeul;IVE-tyttöryhmän jäsen. (아이브);
-레이;直井怜;jäsen/soloisti;12;REI;Rei;IVE-tyttöryhmän japanilainen jäsen. Oikea nimi: Naoi Rei. (아이브);
-리즈;;jäsen/soloisti;11;LIZ;Liz;IVE-tyttöryhmän jäsen. (아이브);
-이서;;jäsen/soloisti;11;LEESEO;Leeseo;IVE-tyttöryhmän nuorin jäsen. (아이브);
-사쿠라;宮脇咲良;jäsen/soloisti;13;SAKURA;Sakura;LE SSERAFIM -tyttöryhmän jäsen, entinen IZ*ONE. Oikea nimi: Miyawaki Sakura. (르세라핌, 아이즈원);
-김채원;金采源;jäsen/soloisti;13;KIM CHAEWON;Kim Chaewon;LE SSERAFIM -tyttöryhmän johtaja, entinen IZ*ONE. (르세라핌, 아이즈원);
-허윤진;許允眞;jäsen/soloisti;13;HUH YUNJIN;Huh Yunjin;LE SSERAFIM -tyttöryhmän jäsen. (르세라핌);
-카즈하;中村一葉;jäsen/soloisti;12;KAZUHA;Kazuha;LE SSERAFIM -tyttöryhmän japanilainen jäsen. Oikea nimi: Nakamura Kazuha. (르세라핌);
-홍은채;洪恩採;jäsen/soloisti;11;HONG EUNCHAE;Hong Eunchae;LE SSERAFIM -tyttöryhmän nuorin jäsen. (르세라핌);
-전소연;田小娟;jäsen/soloisti;14;SOYEON;Soyeon;i-dle -tyttöryhmän johtaja, päätoiminen tuottaja ja räppäri. (아이들);
-미연;薇娟;jäsen/soloisti;12;MIYEON;Miyeon;i-dle -tyttöryhmän jäsen. (아이들);
-민니;;jäsen/soloisti;12;MINNIE;Minnie;i-dle -tyttöryhmän thaimaalainen jäsen. (아이들);
-우기;宋雨琦;jäsen/soloisti;13;YUQI;Yuqi;i-dle -tyttöryhmän kiinalainen jäsen. Oikea nimi: Song Yuqi. (아이들);
-슈화;葉舒華;jäsen/soloisti;11;SHUHUA;Shuhua;i-dle -tyttöryhmän taiwanilainen jäsen. Oikea nimi: Yeh Shu-hua. (아이들);
-지효;志效;jäsen/soloisti;13;JIHYO;Jihyo;TWICEn johtaja ja päävokalisti. (트와이스);
-사나;湊﨑紗夏;jäsen/soloisti;13;SANA;Sana;TWICEn japanilainen jäsen. Oikea nimi: Minatozaki Sana. (트와이스);
-모모;平井もも;jäsen/soloisti;13;MOMO;Momo;TWICEn japanilainen jäsen. Oikea nimi: Hirai Momo. (트와이스);
-미나;名井南;jäsen/soloisti;13;MINA;Mina;TWICEn japanilainen jäsen. Oikea nimi: Myoui Mina. (트와이스);
-쯔위;周子瑜;jäsen/soloisti;13;TZUYU;Tzuyu;TWICEn taiwanilainen nuorin jäsen. Oikea nimi: Chou Tzu-yu. (트와이스);
-정연;定延;jäsen/soloisti;11;JEONGYEON;Jeongyeon;TWICEn jäsen. (트와이스);
-다현;多賢;jäsen/soloisti;11;DAHYUN;Dahyun;TWICEn jäsen. (트와이스);
-채영;彩瑛;jäsen/soloisti;11;CHAEYOUNG;Chaeyoung;TWICEn jäsen. (트와이스);
-방찬;;jäsen/soloisti;13;Bang Chan;Bang Chan;Stray Kidsin johtaja ja tuottaja (3RACHA). (스트레이 키즈);
-리노;;jäsen/soloisti;12;Lee Know;Lee Know;Stray Kidsin jäsen. (스트레이 키즈);
-창빈;;jäsen/soloisti;12;Changbin;Changbin;Stray Kidsin räppäri ja tuottaja (3RACHA). (스트레이 키즈);
-현진;;jäsen/soloisti;14;Hyunjin;Hyunjin;Stray Kidsin jäsen. (스트레이 키즈);
-한;;jäsen/soloisti;13;HAN;Han;Stray Kidsin jäsen ja tuottaja (3RACHA). (스트레이 키즈);
-필릭스;;jäsen/soloisti;14;Felix;Felix;Stray Kidsin australialais-korealainen jäsen. (스트레이 키즈);
-승민;;jäsen/soloisti;11;Seungmin;Seungmin;Stray Kidsin vokalisti. (스트레이 키즈);
-아이엔;;jäsen/soloisti;11;I.N;I.N;Stray Kidsin nuorin jäsen. (스트레이 키즈);
-에스쿱스;;jäsen/soloisti;11;S.COUPS;S.Coups;SEVENTEENin yleisjohtaja. (세븐틴);
-정한;;jäsen/soloisti;12;JEONGHAN;Jeonghan;SEVENTEENin jäsen. (세븐틴);
-호시;;jäsen/soloisti;13;HOSHI;Hoshi;SEVENTEENin performanssitiimin johtaja. (세븐틴);
-우지;;jäsen/soloisti;13;WOOZI;Woozi;SEVENTEENin päätoiminen tuottaja. (세븐틴);
-민규;;jäsen/soloisti;13;MINGYU;Mingyu;SEVENTEENin jäsen. (세븐틴);
-도겸;;jäsen/soloisti;11;DK;DK;SEVENTEENin päävokalisti. (세븐틴);
-승관;;jäsen/soloisti;12;SEUNGKWAN;Seungkwan;SEVENTEENin päävokalisti. (세븐틴);
-아이린;;jäsen/soloisti;13;IRENE;Irene;Red Velvetin johtaja. (레드벨벳);
-슬기;;jäsen/soloisti;13;SEULGI;Seulgi;Red Velvetin jäsen. (레드벨벳);
-웬디;;jäsen/soloisti;13;WENDY;Wendy;Red Velvetin päävokalisti. (레드벨벳);
-조이;;jäsen/soloisti;13;JOY;Joy;Red Velvetin jäsen ja näyttelijä. (레드벨벳);
-예리;;jäsen/soloisti;11;YERI;Yeri;Red Velvetin nuorin jäsen. (레드벨벳);
-예지;;jäsen/soloisti;12;YEJI;Yeji;ITZYn johtaja. (있지);
-리아;;jäsen/soloisti;11;LIA;Lia;ITZYn päävokalisti. (있지);
-류진;;jäsen/soloisti;12;RYUJIN;Ryujin;ITZYn jäsen. (있지);
-채령;;jäsen/soloisti;11;CHAERYEONG;Chaeryeong;ITZYn jäsen. (있지);
-유나;;jäsen/soloisti;12;YUNA;Yuna;ITZYn nuorin jäsen. (있지);
-윤아;;jäsen/soloisti;10;YUNAH;Yunah;ILLIT-tyttöryhmän jäsen. (아일릿);
-민주;;jäsen/soloisti;11;MINJU;Minju;ILLIT-tyttöryhmän jäsen. (아일릿);
-모카;境萌花;jäsen/soloisti;11;MOKA;Moka;ILLIT-tyttöryhmän japanilainen jäsen. Oikea nimi: Sakai Moka. (아일릿);
-원희;;jäsen/soloisti;11;WONHEE;Wonhee;ILLIT-tyttöryhmän jäsen. (아일릿);
-이로하;外園いろは;jäsen/soloisti;10;IROHA;Iroha;ILLIT-tyttöryhmän japanilainen nuorin jäsen. Oikea nimi: Hokazono Iroha. (아일릿);
-해원;;jäsen/soloisti;12;HAEWON;Haewon;NMIXXin johtaja. (엔믹스);
-설윤;;jäsen/soloisti;12;SULLYOON;Sullyoon;NMIXXin jäsen. (엔믹스);
-릴리;;jäsen/soloisti;11;LILY;Lily;NMIXXin päävokalisti. (엔믹스);
-연준;;jäsen/soloisti;13;YEONJUN;Yeonjun;TXT:n jäsen. (투모로우바이투게더);
-수빈;;jäsen/soloisti;12;SOOBIN;Soobin;TXT:n johtaja. (투모로우바이투게더);
-범규;;jäsen/soloisti;11;BEOMGYU;Beomgyu;TXT:n jäsen. (투모로우바이투게더);
-홍중;;jäsen/soloisti;11;HONGJOONG;Hongjoong;ATEEZin kapteeni. (에이티즈);
-산;;jäsen/soloisti;12;SAN;San;ATEEZin jäsen. (에이티즈);
-성화;;jäsen/soloisti;11;SEONGHWA;Seonghwa;ATEEZin jäsen. (에이티즈);
-정원;;jäsen/soloisti;11;JUNGWON;Jungwon;ENHYPENin johtaja. (엔하이픈);
-희승;;jäsen/soloisti;11;HEESEUNG;Heeseung;ENHYPENin jäsen. (엔하이픈);
-선우;;jäsen/soloisti;11;SUNOO;Sunoo;ENHYPENin jäsen. (엔하이픈);
-니키;西村力;jäsen/soloisti;11;NI-KI;Ni-ki;ENHYPENin japanilainen nuorin jäsen. Oikea nimi: Nishimura Riki. (엔하이픈);
-원빈;;jäsen/soloisti;12;WONBIN;Wonbin;RIIZEn jäsen. (라이즈);
-쇼타로;大﨑将太郎;jäsen/soloisti;11;SHOTARO;Shotaro;RIIZEn japanilainen jäsen. Oikea nimi: Osaki Shotaro. (라이즈);
-성찬;;jäsen/soloisti;11;SUNGCHAN;Sungchan;RIIZEn jäsen. (라이즈);
-디오;;jäsen/soloisti;12;D.O.;D.O.;EXOn päävokalisti ja näyttelijä. (엑소);
-찬열;;jäsen/soloisti;11;CHANYEOL;Chanyeol;EXOn jäsen. (엑소);
-세훈;;jäsen/soloisti;11;SEHUN;Sehun;EXOn nuorin jäsen. (엑소);
-키;;jäsen/soloisti;13;KEY;Key;SHINeen jäsen ja viihdeohjelmatähti. (샤이니);
-민호;;jäsen/soloisti;12;MINHO;Minho;SHINeen jäsen ja näyttelijä. (샤이니);
-온유;;jäsen/soloisti;12;ONEW;Onew;SHINeen johtaja. (샤이니);
-나띠;;jäsen/soloisti;11;NATTY;Natty;KISS OF LIFEn thaimaalainen jäsen. (키스오브라이프);
-쥴리;;jäsen/soloisti;10;JULIE;Julie;KISS OF LIFEn johtaja. (키스오브라이프);
-벨;;jäsen/soloisti;10;BELLE;Belle;KISS OF LIFEn jäsen. (키스오브라이프);
-하늘;;jäsen/soloisti;9;HANEUL;Haneul;KISS OF LIFEn nuorin jäsen. (키스오브라이프);
+방탄소년단;;yhtye;88;;BTS;Seitsemänjäseninen poikaryhmä (BigHit Music). Debyytti 2013.;Fandom: ARMY (아미).
+블랙핑크;;yhtye;87;;BLACKPINK;Neljäjäseninen tyttöryhmä (YG Entertainment). Debyytti 2016.;Fandom: BLINK (블링크).
+트와이스;;yhtye;85;;TWICE;Yhdeksänjäseninen tyttöryhmä (JYP Entertainment). Debyytti 2015.;Fandom: ONCE (원스).
+세븐틴;;yhtye;85;;SEVENTEEN;13-jäseninen poikaryhmä (Pledis Entertainment). Debyytti 2015.;Fandom: CARAT (캐럿).
+스트레이 키즈;;yhtye;84;;Stray Kids;Kahdeksanjäseninen poikaryhmä (JYP Entertainment). Debyytti 2018.;Lyhyesti 스키즈. Fandom: STAY (스테이).
+뉴진스;;yhtye;84;;NewJeans;Tyttöryhmä (ADOR). Debyytti 2022.;Fandom: Bunnies (버니즈).
+에스파;;yhtye;83;;aespa;Neljäjäseninen tyttöryhmä (SM Entertainment). Debyytti 2020.;Fandom: MY (마이).
+아이브;;yhtye;83;;IVE;Kuusijäseninen tyttöryhmä (Starship Entertainment). Debyytti 2021.;Fandom: DIVE (다이브).
+르세라핌;;yhtye;81;;LE SSERAFIM;Viisijäseninen tyttöryhmä (Source Music). Debyytti 2022.;Fandom: FEARNOT (피어나).
+레드벨벳;;yhtye;81;;Red Velvet;Viisijäseninen tyttöryhmä (SM Entertainment). Debyytti 2014.;Fandom: ReVeluv (레베럽).
+소녀시대;;yhtye;85;;Girls' Generation / SNSD;Legendaarinen 2. sukupolven tyttöryhmä (SM Entertainment). Debyytti 2007.;Fandom: SONE (소원).
+빅뱅;;yhtye;86;;BIGBANG;2. sukupolven poikaryhmä (YG Entertainment). Debyytti 2006.;Fandom: V.I.P.
+엑소;;yhtye;84;;EXO;Poikaryhmä (SM Entertainment). Debyytti 2012.;Fandom: EXO-L (엑소엘).
+샤이니;;yhtye;82;;SHINee;Poikaryhmä (SM Entertainment). Debyytti 2008.;Fandom: SHINee World (샤월).
+엔시티;;yhtye;80;;NCT;Laaja poikaryhmäkonsepti useine alaryhmineen (NCT 127, NCT DREAM, WayV, NCT WISH).;Fandom: NCTzen (시즈니).
+에이티즈;;yhtye;78;;ATEEZ;Kahdeksanjäseninen poikaryhmä (KQ Entertainment). Debyytti 2018.;Fandom: ATINY (에이티니).
+엔하이픈;;yhtye;79;;ENHYPEN;Seitsemänjäseninen poikaryhmä (Belift Lab). Debyytti 2020.;Fandom: ENGENE (엔진).
+투모로우바이투게더;;yhtye;80;;TXT / TOMORROW X TOGETHER;Viisijäseninen poikaryhmä (BigHit Music). Debyytti 2019.;Lyhyesti 투바투. Fandom: MOA (모아).
+있지;;yhtye;78;;ITZY;Viisijäseninen tyttöryhmä (JYP Entertainment). Debyytti 2019.;Fandom: MIDZY (믿지).
+(여자)아이들;;yhtye;77;;(G)I-DLE;Viisijäseninen tyttöryhmä (Cube Entertainment). Debyytti 2018.;Fandom: Neverland (네버랜드). Tunnetaan nykyään nimellä i-dle (아이들).
+마마무;;yhtye;78;;MAMAMOO;Neljäjäseninen tyttöryhmä (RBW). Debyytti 2014.;Fandom: MooMoo (무무).
+아일릿;;yhtye;76;;ILLIT;Viisijäseninen tyttöryhmä (Belift Lab). Debyytti 2024.;Fandom: GLLIT (글릿).
+베이비몬스터;;yhtye;76;;BABYMONSTER;Seitsemänjäseninen tyttöryhmä (YG Entertainment). Debyytti 2024.;Fandom: MONSTIEZ (몬스티즈).
+엔믹스;;yhtye;75;;NMIXX;Kuusijäseninen tyttöryhmä (JYP Entertainment). Debyytti 2022.;Fandom: NSWER (엔써).
+투어스;;yhtye;74;;TWS;Kuusijäseninen poikaryhmä (Pledis Entertainment). Debyytti 2024.;Fandom: 42 (사이).
+라이즈;;yhtye;75;;RIIZE;Poikaryhmä (SM Entertainment). Debyytti 2023.;Fandom: BRIIZE (브리즈).
+제로베이스원;;yhtye;74;;ZEROBASEONE / ZB1;Viisijäseninen poikaryhmä (WAKEONE), alun perin yhdeksänjäseninen. Debyytti 2023.;Lyhyesti 제베원. Fandom: ZEROSE (제로즈).
+슈퍼주니어;;yhtye;80;;Super Junior;2. sukupolven poikaryhmä (SM Entertainment). Debyytti 2005.;Lyhyesti 슈주. Fandom: E.L.F.
+2NE1;;yhtye;82;;2NE1;2. sukupolven neljäjäseninen tyttöryhmä (YG Entertainment). Debyytti 2009.;Fandom: Black Jack.
+데이식스;;yhtye;80;;DAY6;Korealainen pop-rock-bändi (JYP Entertainment). Debyytti 2015.;Fandom: My Day (마이데이).
+아이들;;yhtye;80;;i-dle;Viisijäseninen tyttöryhmä (Cube Entertainment). Ryhmän virallinen nimi sen jälkeen, kun (G)I-DLE luopui (G)-etuliitteestä toukokuussa 2025.;Fandom: Neverland (네버랜드). Aiempi nimi: (여자)아이들 / (G)I-DLE.
+에이핑크;;yhtye;74;;Apink;2. sukupolven tyttöryhmä. Debyytti 2011.;Fandom: Panda (판다).
+걸스데이;;yhtye;73;;Girl's Day;2. sukupolven tyttöryhmä. Debyytti 2010.;Fandom: Dai5y.
+시스타;;yhtye;74;;SISTAR;Neljäjäseninen 2. sukupolven tyttöryhmä (Starship Entertainment). Debyytti 2010.;Fandom: STAR1.
+원더걸스;;yhtye;79;;Wonder Girls;Legendaarinen 2. sukupolven tyttöryhmä (JYP Entertainment). Debyytti 2007.;Fandom: Wonderful.
+카라;;yhtye;76;;KARA;2. sukupolven tyttöryhmä (DSP Media). Debyytti 2007.;Fandom: Kamilia.
+미쓰에이;;yhtye;73;;miss A;Neljäjäseninen 2. sukupolven tyttöryhmä (JYP Entertainment). Debyytti 2010.;Fandom: say A.
+에프엑스;;yhtye;74;;f(x);2. sukupolven tyttöryhmä (SM Entertainment). Debyytti 2009.;Fandom: MeU.
+브라운 아이드 걸스;;yhtye;60;;Brown Eyed Girls;Neljäjäseninen tyttöryhmä. Debyytti 2006.;Lyhyesti 브아걸. Fandom: Everlasting.
+포미닛;;yhtye;60;;4Minute;Viisijäseninen 2. sukupolven tyttöryhmä (Cube Entertainment). Debyytti 2009.;Fandom: 4NIA.
+티아라;;yhtye;73;;T-ARA;2. sukupolven tyttöryhmä. Debyytti 2009.;Fandom: Queen's.
+AOA;;yhtye;60;;AOA / Ace of Angels;2.–3. sukupolven tyttöryhmä (FNC Entertainment). Debyytti 2012.;Fandom: Elvis.
+이엑스아이디;;yhtye;60;;EXID;Viisijäseninen tyttöryhmä. Debyytti 2012.;Fandom: LEGGO.
+여자친구;;yhtye;74;;GFRIEND;Kuusijäseninen 3. sukupolven tyttöryhmä (Source Music). Debyytti 2015.;Fandom: Buddy (버디).
+비비지;;yhtye;68;;VIVIZ;Kolmijäseninen tyttöryhmä (ent. GFRIEND-jäseniä). Debyytti 2022.;Fandom: Na.V (나비).
+오마이걸;;yhtye;73;;OH MY GIRL;3. sukupolven tyttöryhmä (WM Entertainment). Debyytti 2015.;Lyhyesti 옴걸. Fandom: Miracle (미라클).
+러블리즈;;yhtye;60;;Lovelyz;Kahdeksanjäseninen tyttöryhmä (Woollim Entertainment). Debyytti 2014.;Fandom: Lovelinus.
+우주소녀;;yhtye;60;;WJSN / Cosmic Girls;3. sukupolven tyttöryhmä (Starship Entertainment). Debyytti 2016.;Fandom: Ujung (우정).
+드림캐쳐;;yhtye;69;;Dreamcatcher;Seitsemänjäseninen rock-vaikutteinen tyttöryhmä. Debyytti 2017.;Lyhyesti 드캐. Fandom: InSomnia.
+모모랜드;;yhtye;60;;MOMOLAND;3. sukupolven tyttöryhmä. Debyytti 2016.;Fandom: Merry-Go-Round.
+프로미스나인;;yhtye;70;;fromis_9;Tyttöryhmä. Debyytti 2018.;Lyhyesti 프미나. Fandom: flover.
+이달의 소녀;;yhtye;68;;LOONA;12-jäseninen tyttöryhmäkonsepti. Debyytti 2018.;Fandom: Orbit.
+아르테미스;;yhtye;63;;ARTMS;Viisijäseninen tyttöryhmä (Modhaus, ent. LOONA-jäseniä). Debyytti 2024.;Fandom: OURII.
+루셈블;;yhtye;61;;Loossemble;Viisijäseninen tyttöryhmä (ent. LOONA-jäseniä). Debyytti 2023.;Fandom: C.Loo.
+스테이씨;;yhtye;71;;STAYC;Kuusijäseninen 4. sukupolven tyttöryhmä (High Up Entertainment). Debyytti 2020.;Fandom: SWITH.
+케플러;;yhtye;68;;Kep1er;4. sukupolven tyttöryhmä (WAKEONE). Debyytti 2022.;Fandom: Kep1ian.
+키스오브라이프;;yhtye;72;;KISS OF LIFE;Neljäjäseninen tyttöryhmä (S2 Entertainment). Debyytti 2023.;Lyhyesti 키오프. Fandom: KISSY.
+트리플에스;;yhtye;71;;tripleS;24-jäseninen tyttöryhmä (Modhaus). Debyytti 2023.;Fandom: WAV.
+피프티피프티;;yhtye;69;;FIFTY FIFTY;Tyttöryhmä (ATTRAKT). Debyytti 2022.;Fandom: TWENY.
+하이키;;yhtye;66;;H1-KEY;Neljäjäseninen tyttöryhmä. Debyytti 2022.;Fandom: M1-KEY.
+빌리;;yhtye;65;;Billlie;Seitsemänjäseninen tyttöryhmä (Mystic Story). Debyytti 2021.;Fandom: Belllie've.
+퍼플키스;;yhtye;63;;PURPLE KISS;Tyttöryhmä (RBW). Debyytti 2021.;Fandom: PLORY.
+위클리;;yhtye;64;;Weeekly;Tyttöryhmä (IST Entertainment). Debyytti 2020.;Fandom: Daileee.
+체리블렛;;yhtye;60;;Cherry Bullet;Tyttöryhmä (FNC Entertainment). Debyytti 2019.;Fandom: Lullet.
+로켓펀치;;yhtye;60;;Rocket Punch;Tyttöryhmä (Woollim Entertainment). Debyytti 2019.;Fandom: Ketchy.
+에버글로우;;yhtye;66;;EVERGLOW;Kuusijäseninen tyttöryhmä (Yuehua Entertainment). Debyytti 2019.;Fandom: FOREVER.
+시그니처;;yhtye;60;;cignature;Tyttöryhmä (J9 Entertainment). Debyytti 2020.;Fandom: signfan.
+라잇썸;;yhtye;60;;LIGHTSUM;Tyttöryhmä (Cube Entertainment). Debyytti 2021.;Fandom: SUMIT.
+아이즈원;;yhtye;74;;IZ*ONE;12-jäseninen korealais-japanilainen projektityttöryhmä. Debyytti 2018.;Fandom: WIZ*ONE.
+아이오아이;;yhtye;72;;I.O.I;11-jäseninen projektityttöryhmä (Produce 101). Debyytti 2016.;
+영파씨;;yhtye;63;;YOUNG POSSE;Viisijäseninen hiphop-vaikutteinen tyttöryhmä. Debyytti 2023.;Fandom: TELEPOSSE.
+유니스;;yhtye;63;;UNIS;Kahdeksanjäseninen tyttöryhmä (F&F Entertainment). Debyytti 2024.;Fandom: EverAfter.
+리센느;;yhtye;61;;RESCENE;Viisijäseninen tyttöryhmä. Debyytti 2024.;Fandom: REMINE.
+미야오;;yhtye;68;;MEOVV;Viisijäseninen tyttöryhmä (THEBLACKLABEL). Debyytti 2024.;
+이즈나;;yhtye;68;;izna;Seitsemänjäseninen tyttöryhmä (WAKEONE). Debyytti 2024.;Fandom: naya.
+배드빌런;;yhtye;63;;BADVILLAIN;Seitsemänjäseninen tyttöryhmä (BPM). Debyytti 2024.;Toiminta näyttää pysähtyneen 2026. Hajoamista ei ole virallisesti vahvistettu.
+큐더블유이알;;yhtye;70;;QWER;Neljäjäseninen tyttöbändi. Debyytti 2023.;Fandom: Bawige.
+에이치오티;;yhtye;76;;H.O.T.;1. sukupolven pioneeripoikaryhmä (SM Entertainment). Debyytti 1996.;Fandom: Club H.O.T.
+젝스키스;;yhtye;72;;SECHSKIES;1. sukupolven poikaryhmä. Debyytti 1997.;Lyhyesti 젝키. Fandom: Yellowkies.
+신화;;yhtye;74;;SHINHWA;Pisimpään yhdessä toiminut 1. sukupolven poikaryhmä. Debyytti 1998.;Fandom: Shinhwa Changjo.
+지오디;;yhtye;75;;g.o.d;1. sukupolven viisijäseninen poikaryhmä. Debyytti 1999.;Fandom: fan god.
+에스이에스;;yhtye;73;;S.E.S.;1. sukupolven kolmijäseninen tyttöryhmä (SM Entertainment). Debyytti 1997.;Fandom: Friend.
+핑클;;yhtye;73;;Fin.K.L;1. sukupolven neljäjäseninen tyttöryhmä. Debyytti 1998.;Fandom: Pinky.
+동방신기;;yhtye;80;;TVXQ / DBSK;2. sukupolven poikaryhmä (SM Entertainment). Debyytti 2003.;Fandom: Cassiopeia.
+투피엠;;yhtye;77;;2PM;Kuusijäseninen 2. sukupolven poikaryhmä (JYP Entertainment). Debyytti 2008.;Fandom: HOTTEST.
+투에이엠;;yhtye;60;;2AM;Neljäjäseninen balladipoikaryhmä. Debyytti 2008.;Fandom: I AM.
+하이라이트;;yhtye;74;;HIGHLIGHT;2. sukupolven poikaryhmä (aiemmin BEAST). Debyytti 2009.;Fandom: Light.
+인피니트;;yhtye;73;;INFINITE;Kuusijäseninen 2. sukupolven poikaryhmä. Debyytti 2010.;Fandom: INSPIRIT.
+블락비;;yhtye;73;;Block B;Seitsemänjäseninen hiphop-poikaryhmä. Debyytti 2011.;Fandom: BBC.
+비투비;;yhtye;74;;BTOB;Vahvasta laulutaidostaan tunnettu poikaryhmä. Debyytti 2012.;Fandom: Melody.
+빅스;;yhtye;60;;VIXX;Konseptiryhmänä tunnettu poikaryhmä (Jellyfish Entertainment). Debyytti 2012.;Fandom: ST★RLIGHT.
+뉴이스트;;yhtye;60;;NU'EST;Viisijäseninen poikaryhmä (Pledis Entertainment). Debyytti 2012.;Fandom: L.O.Λ.E.
+틴탑;;yhtye;60;;TEEN TOP;2. sukupolven poikaryhmä (TOP Media). Debyytti 2010.;Fandom: Angel.
+위너;;yhtye;74;;WINNER;Neljäjäseninen poikaryhmä (YG Entertainment). Debyytti 2014.;Fandom: INNER CIRCLE.
+아이콘;;yhtye;73;;iKON;Kuusijäseninen poikaryhmä. Debyytti 2015.;Fandom: iKONIC.
+갓세븐;;yhtye;74;;GOT7;Seitsemänjäseninen 3. sukupolven poikaryhmä. Debyytti 2014.;Fandom: IGOT7 / Ahgase.
+몬스타엑스;;yhtye;73;;MONSTA X;Kuusijäseninen poikaryhmä (Starship Entertainment). Debyytti 2015.;Fandom: MONBEBE.
+아스트로;;yhtye;70;;ASTRO;Poikaryhmä (Fantagio). Debyytti 2016.;Fandom: AROHA.
+펜타곤;;yhtye;68;;PENTAGON;Poikaryhmä (Cube Entertainment). Debyytti 2016.;Fandom: UNIVERSE.
+에스에프나인;;yhtye;68;;SF9;Poikaryhmä (FNC Entertainment). Debyytti 2016.;Fandom: FANTASY.
+더보이즈;;yhtye;72;;THE BOYZ;11-jäseninen 4. sukupolven poikaryhmä. Debyytti 2017.;Lyhyesti 덥즈. Fandom: THE B.
+온앤오프;;yhtye;66;;ONF;Kuusijäseninen poikaryhmä (WM Entertainment). Debyytti 2017.;Fandom: FUSE.
+골든차일드;;yhtye;60;;Golden Child;Poikaryhmä (Woollim Entertainment). Debyytti 2017.;Fandom: Goldenness.
+워너원;;yhtye;76;;Wanna One;11-jäseninen projektipoikaryhmä (Produce 101 kausi 2). Debyytti 2017.;Fandom: Wannable.
+에이비식스;;yhtye;60;;AB6IX;Neljäjäseninen poikaryhmä (Brand New Music). Debyytti 2019.;Fandom: ABNEW.
+씨아이엑스;;yhtye;60;;CIX;Poikaryhmä (C9 Entertainment). Debyytti 2019.;Fandom: FIX.
+원어스;;yhtye;60;;ONEUS;Poikaryhmä (RBW). Debyytti 2019.;Fandom: TO MOON.
+베리베리;;yhtye;60;;VERIVERY;Poikaryhmä (Jellyfish Entertainment). Debyytti 2019.;Fandom: VERRER.
+트레저;;yhtye;72;;TREASURE;10-jäseninen poikaryhmä (YG Entertainment). Debyytti 2020.;Fandom: TREASURE MAKER.
+크래비티;;yhtye;67;;CRAVITY;Yhdeksänjäseninen poikaryhmä (Starship Entertainment). Debyytti 2020.;Fandom: LUVITY.
+피원하모니;;yhtye;68;;P1Harmony;Kuusijäseninen poikaryhmä (FNC Entertainment). Debyytti 2020.;Fandom: P1ece.
+웨이브이;;yhtye;69;;WayV;NCT:n kiinankielinen alaryhmä (SM Entertainment). Debyytti 2019.;Fandom: WayZenNi.
+템페스트;;yhtye;60;;TEMPEST;Poikaryhmä (Yuehua Entertainment). Debyytti 2022.;Fandom: iE.
+싸이커스;;yhtye;65;;xikers;10-jäseninen poikaryhmä (KQ Entertainment). Debyytti 2023.;Fandom: roadY.
+보이넥스트도어;;yhtye;73;;BOYNEXTDOOR;Kuusijäseninen poikaryhmä (KOZ Entertainment). Debyytti 2023.;Lyhyesti 보넥도. Fandom: ONEDOOR.
+앤팀;;yhtye;68;;&TEAM;Yhdeksänjäseninen kansainvälinen poikaryhmä (HYBE). Debyytti 2022.;Fandom: LUNÉ.
+넥스지;;yhtye;64;;NEXZ;Seitsemänjäseninen poikaryhmä (JYP Entertainment). Debyytti 2024.;Fandom: NEX2Y.
+에잇턴;;yhtye;60;;8TURN;Kahdeksanjäseninen poikaryhmä (MNH Entertainment). Debyytti 2023.;Fandom: TURNING.
+이븐;;yhtye;60;;EVNNE;Seitsemänjäseninen poikaryhmä (Jellyfish Entertainment). Debyytti 2023.;Fandom: ENNVE.
+에이펙스;;yhtye;60;;EPEX;Kahdeksanjäseninen poikaryhmä (C9 Entertainment). Debyytti 2021.;Fandom: ZENITH.
+오메가엑스;;yhtye;60;;OMEGA X;11-jäseninen poikaryhmä. Debyytti 2021.;Fandom: FOR X.
+다크비;;yhtye;60;;DKB;Poikaryhmä (Brave Entertainment). Debyytti 2020.;Fandom: BB.
+에이씨이;;yhtye;60;;A.C.E;Viisijäseninen poikaryhmä (Beat Interactive). Debyytti 2017.;Fandom: CHOICE.
+카드;;yhtye;67;;KARD;Neljäjäseninen sekaryhmä (co-ed, DSP Media). Debyytti 2017.;Fandom: HIDDEN KARD.
+악뮤;;yhtye;78;;AKMU / Akdong Musician;Sisaruspari-duo (Lee Chan-hyuk ja Lee Su-hyun). Debyytti 2014.;Fandom: AKKADEMY.
+다비치;;yhtye;75;;DAVICHI;Kaksijäseninen naisballadiduo. Debyytti 2008.;Fandom: Davichi Chord.
+볼빨간사춘기;;yhtye;74;;BOL4 / Bolbbalgan4;Indie/pop-projekti (Ahn Ji-young). Debyytti 2016.;Lyhyesti 볼사. Fandom: loBoly.
+에픽하이;;yhtye;77;;Epik High;Kolmijäseninen hiphop-ryhmä (Tablo, Mithra Jin, DJ Tukutz). Debyytti 2003.;Fandom: High Skool.
+엔플라잉;;yhtye;71;;N.Flying;Pop-rock-bändi (FNC Entertainment). Debyytti 2015.;Fandom: N.Fia.
+씨엔블루;;yhtye;73;;CNBLUE;Kolmijäseninen rock-bändi (FNC Entertainment). Debyytti 2010.;Fandom: BOICE.
+에프티아일랜드;;yhtye;72;;FTISLAND;Pop-rock-bändi (FNC Entertainment). Debyytti 2007.;Fandom: Primadonna.
+올데이 프로젝트;;yhtye;66;;ALLDAY PROJECT;Viisijäseninen sekaryhmä (co-ed, THEBLACKLABEL). Debyytti 2025.;Lyhyesti 올데프.
+지드래곤;;jäsen/soloisti;59;;G-Dragon / GD;BIGBANGin johtaja ja yksi K-popin vaikutusvaltaisimmista sooloartisteista ja tuottajista. (빅뱅);Lyhyesti 지디.
+박진영;;legenda;99;;J.Y. Park / JYP;Legendaarinen sooloartisti, tuottaja ja JYP Entertainmentin perustaja.;Lempinimi 떡고.
+태연;;jäsen/soloisti;58;;Taeyeon;Girls' Generationin päävokalisti ja erittäin menestynyt sooloartisti (SM Entertainment). (소녀시대);Fandom: SONE.
+아이유;;jäsen/soloisti;58;;IU;Etelä-Korean suosituimpia sooloartisteja, laulaja-lauluntekijä ja näyttelijä (EDAM Entertainment).;Fandom: Uaena (유애나).
+싸이;;legenda;99;;PSY;Kansainvälisestä hitistään Gangnam Style tunnettu sooloartisti ja P NATIONin perustaja.;
+태양;;jäsen/soloisti;54;;Taeyang;BIGBANGin jäsen ja menestynyt R&B-/pop-sooloartisti (THEBLACKLABEL). (빅뱅);
+보아;;jäsen/soloisti;56;;BoA;Niin kutsuttu 'K-popin kuningatar', uranuurtajasooloartisti. Debyytti 2000.;Fandom: Jumping BoA.
+비;;jäsen/soloisti;54;;Rain;2. sukupolven ikoninen sooloartisti, tanssija ja näyttelijä.;
+이효리;;jäsen/soloisti;55;;Lee Hyori;Entinen Fin.K.L-jäsen ja 2000-luvun merkittävin soolotähti. (핑클);
+선미;;jäsen/soloisti;52;;Sunmi;Entinen Wonder Girls -jäsen ja hittikappaleistaan tunnettu sooloartisti. (원더걸스);
+현아;;jäsen/soloisti;51;;HyunA;Entinen 4Minute-jäsen ja tunnettu sooloartisti. (포미닛);
+청하;;jäsen/soloisti;50;;Chungha;Entinen I.O.I-jäsen ja tanssihiteistään tunnettu sooloartisti. (아이오아이);
+전소미;;jäsen/soloisti;49;;Jeon Somi;Entinen I.O.I-jäsen ja sooloartisti (THEBLACKLABEL). (아이오아이);
+지코;;jäsen/soloisti;53;;Zico;Block B:n johtaja, räppäri, tuottaja ja KOZ Entertainmentin perustaja. (블락비);
+박재범;;jäsen/soloisti;53;;Jay Park;Räppäri, laulaja ja AOMG-/MORE VISION -yhtiöiden perustaja.;
+크러쉬;;jäsen/soloisti;50;;Crush;Suosittu R&B- ja soul-sooloartisti (P NATION).;
+헤이즈;;jäsen/soloisti;49;;Heize;Laulaja-lauluntekijä ja räppäri (P NATION).;
+태민;;jäsen/soloisti;52;;Taemin;SHINeen jäsen ja arvostettu sooloartisti sekä tanssija. (샤이니);
+백현;;jäsen/soloisti;52;;Baekhyun;EXO-jäsen ja miljoonamyyntejä tehnyt R&B-sooloartisti. (엑소);
+카이;;jäsen/soloisti;50;;Kai;EXO-jäsen ja tanssitaidoistaan tunnettu sooloartisti. (엑소);
+화사;;jäsen/soloisti;52;;Hwasa;MAMAMOOn jäsen ja karismaattinen sooloartisti (P NATION). (마마무);
+제니;;jäsen/soloisti;56;;Jennie;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
+로제;;jäsen/soloisti;56;;Rosé;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
+리사;;jäsen/soloisti;55;;Lisa;BLACKPINKin jäsen ja kansainvälinen sooloartisti. (블랙핑크);
+지수;;jäsen/soloisti;54;;Jisoo;BLACKPINKin jäsen, sooloartisti ja näyttelijä. (블랙핑크);
+정국;;jäsen/soloisti;56;;Jungkook;BTS:n nuorin jäsen ja kansainvälinen soolosupertähti. (방탄소년단);
+지민;;jäsen/soloisti;55;;Jimin;BTS:n jäsen ja menestynyt sooloartisti. (방탄소년단);
+뷔;;jäsen/soloisti;55;;V;BTS:n jäsen ja sooloartisti. (방탄소년단);
+슈가;;jäsen/soloisti;54;;Suga / Agust D;BTS:n räppäri, tuottaja ja sooloartisti. (방탄소년단);
+제이홉;;jäsen/soloisti;53;;j-hope;BTS:n jäsen ja sooloartisti. (방탄소년단);
+알엠;;jäsen/soloisti;54;;RM;BTS:n johtaja, räppäri ja sooloartisti. (방탄소년단);
+진;;jäsen/soloisti;53;;Jin;BTS:n vanhin jäsen ja sooloartisti. (방탄소년단);
+나연;;jäsen/soloisti;50;;Nayeon;TWICEn jäsen ja sooloartisti. (트와이스);
+임영웅;;jäsen/soloisti;56;;Lim Young-woong;Etelä-Korean äärimmäisen suosittu trot- ja balladilaulaja.;Fandom: Youngwoong Era (영웅시대).
+성시경;;jäsen/soloisti;51;;Sung Si-kyung;Tunnettu korealainen balladilaulaja.;
+박효신;;jäsen/soloisti;52;;Park Hyo-shin;Yksi Etelä-Korean arvostetuimmista balladi- ja musikaalilaulajista.;
+권은비;;jäsen/soloisti;48;;Kwon Eunbi;Entinen IZ*ONE-johtaja ja suosittu sooloartisti. (아이즈원);
+비비;;jäsen/soloisti;49;;BIBI;Suosittu laulaja-lauluntekijä ja näyttelijä.;
+딘;;jäsen/soloisti;48;;DEAN;Arvostettu korealainen R&B-artisti ja tuottaja.;
+이무진;;jäsen/soloisti;48;;Lee Mujin;Suosittu laulaja-lauluntekijä.;
+하이브;;yritys;98;;HYBE;Etelä-Korean suurin viihdeyhtiö (ent. Big Hit Entertainment). Sen alaisuudessa toimivat mm. BigHit Music, Pledis, ADOR, Source Music, Belift Lab ja KOZ.;Perustaja: Bang Si-hyuk.
+에스엠엔터테인먼트;;yritys;98;;SM Entertainment;Yksi K-popin historian merkittävimmistä levy-yhtiöistä (perustettu 1995). Artisteina mm. TVXQ, Super Junior, Girls' Generation, SHINee, EXO, Red Velvet, NCT, aespa ja RIIZE.;Lyhyesti SM.
+제이와이피엔터테인먼트;;yritys;98;;JYP Entertainment;Yksi Korean suurimmista viihdeyhtiöistä (perustaja Park Jin-young). Artisteina mm. 2PM, DAY6, TWICE, Stray Kids, ITZY, NMIXX ja NEXZ.;Lyhyesti JYP.
+와이지엔터테인먼트;;yritys;98;;YG Entertainment;Yksi K-popin 'Big 4' -yhtiöistä. Artisteina mm. BIGBANG, 2NE1, WINNER, BLACKPINK, TREASURE ja BABYMONSTER.;Lyhyesti YG.
+빅히트 뮤직;;yritys;96;;BIGHIT MUSIC;HYBEn alainen levy-yhtiö. Artisteina mm. BTS ja TOMORROW X TOGETHER (TXT).;
+플레디스 엔터테인먼트;;yritys;95;;Pledis Entertainment;HYBEn alainen levy-yhtiö. Artisteina mm. SEVENTEEN, TWS ja fromis_9 (aiemmin).;
+어도어;;yritys;94;;ADOR;HYBEn alainen levy-yhtiö, jonka tunnetuin ryhmä on NewJeans.;
+소스뮤직;;yritys;94;;Source Music;HYBEn alainen levy-yhtiö. Artisteina LE SSERAFIM (aiemmin GFRIEND).;
+빌리프랩;;yritys;94;;BELIFT LAB;HYBEn alainen levy-yhtiö. Artisteina ENHYPEN ja ILLIT.;
+케이오지 엔터테인먼트;;yritys;93;;KOZ Entertainment;Zicon perustama ja HYBEn omistama levy-yhtiö. Artisteina mm. Zico ja BOYNEXTDOOR.;
+스타쉽엔터테인먼트;;yritys;95;;Starship Entertainment;Kakao Entertainmentin alainen suosittu levy-yhtiö. Artisteina mm. MONSTA X, WJSN, CRAVITY ja IVE.;
+큐브엔터테인먼트;;yritys;94;;Cube Entertainment;Tunnettu korealainen levy-yhtiö. Artisteina mm. i-dle, BTOB (aiemmin), PENTAGON ja LIGHTSUM.;
+더블랙레이블;;yritys;94;;THEBLACKLABEL;Tuottaja Teddyn perustama levy-yhtiö. Artisteina mm. TAEYANG, JEON SOMI, MEOVV ja ALLDAY PROJECT.;
+에프엔씨엔터테인먼트;;yritys;93;;FNC Entertainment;Erityisesti bändeistään tunnettu yhtiö. Artisteina mm. FTISLAND, CNBLUE, N.Flying, SF9 ja P1Harmony.;
+알비더블유;;yritys;93;;RBW;Viihdeyhtiö, jonka artisteina ovat mm. MAMAMOO, ONEUS ja PURPLE KISS.;
+웨이크원;;yritys;93;;WAKEONE;CJ ENM:n alainen levy-yhtiö. Artisteina mm. Kep1er, ZEROBASEONE ja izna.;
+케이큐엔터테인먼트;;yritys;93;;KQ Entertainment;Levy-yhtiö, jonka tunnetuimmat ryhmät ovat ATEEZ ja xikers.;
+울림엔터테인먼트;;yritys;92;;Woollim Entertainment;Viihdeyhtiö. Artisteina mm. INFINITE, Lovelyz (aiemmin), Golden Child ja Rocket Punch.;
+젤리피쉬엔터테인먼트;;yritys;91;;Jellyfish Entertainment;Viihdeyhtiö. Artisteina mm. VIXX, VERIVERY ja EVNNE.;
+피네이션;;yritys;94;;P NATION;PSY:n perustama levy-yhtiö. Artisteina mm. PSY, Crush, Heize ja Hwasa.;
+카카오엔터테인먼트;;yritys;96;;Kakao Entertainment;Suuri viihdekonserni, joka omistaa mm. Starshipin, EDAMin ja Melon-palvelun.;
+이담엔터테인먼트;;yritys;93;;EDAM Entertainment;Kakao Entertainmentin alainen levy-yhtiö, jonka päätähti on IU.;
+모드하우스;;yritys;92;;MODHAUS;Jaden Jeongin perustama moderni K-pop-yhtiö, joka tunnetaan fanien äänestyksiin perustuvasta konseptistaan. Artisteina tripleS ja ARTMS.;
+하이업엔터테인먼트;;yritys;91;;High Up Entertainment;Tuottajaduo Black Eyed Pilseungin perustama yhtiö. Tunnetuin ryhmä: STAYC.;
+미스틱스토리;;yritys;91;;Mystic Story;SM Entertainmentin tytäryhtiö. Tunnetuin tyttöryhmä: Billlie.;
+에스투엔터테인먼트;;yritys;90;;S2 Entertainment;Hong Seung-sungin perustama levy-yhtiö. Tunnetuin ryhmä: KISS OF LIFE.;
+어트랙트;;yritys;90;;ATTRAKT;Levy-yhtiö, jonka tunnetuin ryhmä on FIFTY FIFTY.;
+비피엠엔터테인먼트;;yritys;91;;BPM Entertainment;Big Planet Made Entertainment, BADVILLAINin yhtiö. Useat artistit lähtivät 2026 yhtiön vaikeuksien vuoksi.;
+윤서연;;jäsen/soloisti;23;;Yoon SeoYeon;tripleS-ryhmän jäsen S1. (트리플에스);S1 · MODHAUS.
+정혜린;;jäsen/soloisti;22;;Jeong HyeRin;tripleS-ryhmän jäsen S2. (트리플에스);S2 · MODHAUS.
+이지우;;jäsen/soloisti;21;;Lee JiWoo;tripleS-ryhmän jäsen S3. (트리플에스);S3 · MODHAUS.
+김채연;;jäsen/soloisti;20;;Kim ChaeYeon;tripleS-ryhmän jäsen S4. (트리플에스);S4 · MODHAUS.
+김유연;;jäsen/soloisti;19;;Kim YooYeon;tripleS-ryhmän jäsen S5. (트리플에스);S5 · MODHAUS.
+김수민;;jäsen/soloisti;18;;Kim SooMin;tripleS-ryhmän jäsen S6. (트리플에스);S6 · MODHAUS.
+김나경;;jäsen/soloisti;17;;Kim NaKyoung;tripleS-ryhmän jäsen S7. (트리플에스);S7 · MODHAUS.
+공유빈;;jäsen/soloisti;16;;Gong YuBin;tripleS-ryhmän jäsen S8. (트리플에스);S8 · MODHAUS.
+카에데;山田楓;jäsen/soloisti;15;;Kaede;tripleS-ryhmän jäsen S9. Oikea nimi: Yamada Kaede. (트리플에스);S9 · MODHAUS.
+서다현;;jäsen/soloisti;14;;Seo DaHyun;tripleS-ryhmän jäsen S10. (트리플에스);S10 · MODHAUS.
+코토네;嘉味元琴音;jäsen/soloisti;13;;Kotone;tripleS-ryhmän jäsen S11. Oikea nimi: Kamimoto Kotone. (트리플에스);S11 · MODHAUS.
+곽연지;;jäsen/soloisti;12;;Kwak YeonJi;tripleS-ryhmän jäsen S12. (트리플에스);S12 · MODHAUS.
+니엔;許念慈;jäsen/soloisti;11;;Nien;tripleS-ryhmän jäsen S13. Oikea nimi: Hsu Nien-tzu. (트리플에스);S13 · MODHAUS.
+박소현;;jäsen/soloisti;10;;Park SoHyun;tripleS-ryhmän jäsen S14. (트리플에스);S14 · MODHAUS.
+신위;周心语;jäsen/soloisti;9;;Xinyu;tripleS-ryhmän jäsen S15. Oikea nimi: Zhou Xinyu. (트리플에스);S15 · MODHAUS.
+마유;高麗真友;jäsen/soloisti;8;;Mayu;tripleS-ryhmän jäsen S16. Oikea nimi: Koma Mayu. (트리플에스);S16 · MODHAUS.
+린;川上凜;jäsen/soloisti;7;;Lynn;tripleS-ryhmän jäsen S17. Oikea nimi: Kawakami Lynn. (트리플에스);S17 · MODHAUS.
+주빈;;jäsen/soloisti;6;;JooBin;tripleS-ryhmän jäsen S18. (트리플에스);S18 · MODHAUS.
+정하연;;jäsen/soloisti;5;;Jeong HaYeon;tripleS-ryhmän jäsen S19. (트리플에스);S19 · MODHAUS.
+박시온;;jäsen/soloisti;4;;Park ShiOn;tripleS-ryhmän jäsen S20. (트리플에스);S20 · MODHAUS.
+김채원;;jäsen/soloisti;3;;Kim ChaeWon;tripleS-ryhmän jäsen S21. (트리플에스);S21 · MODHAUS.
+설린;;jäsen/soloisti;2;;Sullin;tripleS-ryhmän jäsen S22. (트리플에스);S22 · MODHAUS.
+서아;;jäsen/soloisti;1;;SeoAh;tripleS-ryhmän jäsen S23. (트리플에스);S23 · MODHAUS.
+지연;;jäsen/soloisti;0;;JiYeon;tripleS-ryhmän jäsen S24. (트리플에스);S24 · MODHAUS.
+민지;;jäsen/soloisti;14;;Minji;NewJeans-tyttöryhmän jäsen. (뉴진스);
+하니;;jäsen/soloisti;14;;Hanni;NewJeans-tyttöryhmän jäsen. (뉴진스);
+다니엘;;jäsen/soloisti;13;;Danielle;Entinen NewJeans-jäsen. ADOR purki sopimuksen joulukuussa 2025. (뉴진스);
+해린;;jäsen/soloisti;14;;Haerin;NewJeans-tyttöryhmän jäsen. (뉴진스);
+혜인;;jäsen/soloisti;13;;Hyein;NewJeans-tyttöryhmän jäsen. (뉴진스);
+카리나;;jäsen/soloisti;15;;Karina;aespa-tyttöryhmän johtaja. (에스파);
+윈터;;jäsen/soloisti;15;;Winter;aespa-tyttöryhmän jäsen. (에스파);
+지젤;内永枝利;jäsen/soloisti;13;;Giselle;aespa-tyttöryhmän jäsen. Oikea nimi: Uchinaga Aeri. (에스파);
+닝닝;宁艺卓;jäsen/soloisti;13;;Ningning;aespa-tyttöryhmän jäsen. Oikea nimi: Ning Yizhuo. (에스파);
+장원영;;jäsen/soloisti;15;;Jang Wonyoung;IVE-tyttöryhmän jäsen, entinen IZ*ONE. (아이브, 아이즈원);
+안유진;;jäsen/soloisti;15;;An Yujin;IVE-tyttöryhmän johtaja, entinen IZ*ONE. (아이브, 아이즈원);
+가을;;jäsen/soloisti;11;;Gaeul;IVE-tyttöryhmän jäsen. (아이브);
+레이;直井怜;jäsen/soloisti;12;;Rei;IVE-tyttöryhmän japanilainen jäsen. Oikea nimi: Naoi Rei. (아이브);
+리즈;;jäsen/soloisti;11;;Liz;IVE-tyttöryhmän jäsen. (아이브);
+이서;;jäsen/soloisti;11;;Leeseo;IVE-tyttöryhmän nuorin jäsen. (아이브);
+사쿠라;宮脇咲良;jäsen/soloisti;13;;Sakura;LE SSERAFIM -tyttöryhmän jäsen, entinen IZ*ONE. Oikea nimi: Miyawaki Sakura. (르세라핌, 아이즈원);
+김채원;;jäsen/soloisti;13;;Kim Chaewon;LE SSERAFIM -tyttöryhmän johtaja, entinen IZ*ONE. (르세라핌, 아이즈원);
+허윤진;;jäsen/soloisti;13;;Huh Yunjin;LE SSERAFIM -tyttöryhmän jäsen. (르세라핌);
+카즈하;中村一葉;jäsen/soloisti;12;;Kazuha;LE SSERAFIM -tyttöryhmän japanilainen jäsen. Oikea nimi: Nakamura Kazuha. (르세라핌);
+홍은채;;jäsen/soloisti;11;;Hong Eunchae;LE SSERAFIM -tyttöryhmän nuorin jäsen. (르세라핌);
+전소연;;jäsen/soloisti;14;;Soyeon;i-dle -tyttöryhmän johtaja, päätoiminen tuottaja ja räppäri. (아이들);
+미연;;jäsen/soloisti;12;;Miyeon;i-dle -tyttöryhmän jäsen. (아이들);
+민니;;jäsen/soloisti;12;;Minnie;i-dle -tyttöryhmän thaimaalainen jäsen. (아이들);
+우기;宋雨琦;jäsen/soloisti;13;;Yuqi;i-dle -tyttöryhmän kiinalainen jäsen. Oikea nimi: Song Yuqi. (아이들);
+슈화;葉舒華;jäsen/soloisti;11;;Shuhua;i-dle -tyttöryhmän taiwanilainen jäsen. Oikea nimi: Yeh Shu-hua. (아이들);
+지효;;jäsen/soloisti;13;;Jihyo;TWICEn johtaja ja päävokalisti. (트와이스);
+사나;湊﨑紗夏;jäsen/soloisti;13;;Sana;TWICEn japanilainen jäsen. Oikea nimi: Minatozaki Sana. (트와이스);
+모모;平井もも;jäsen/soloisti;13;;Momo;TWICEn japanilainen jäsen. Oikea nimi: Hirai Momo. (트와이스);
+미나;名井南;jäsen/soloisti;13;;Mina;TWICEn japanilainen jäsen. Oikea nimi: Myoui Mina. (트와이스);
+쯔위;周子瑜;jäsen/soloisti;13;;Tzuyu;TWICEn taiwanilainen nuorin jäsen. Oikea nimi: Chou Tzu-yu. (트와이스);
+정연;;jäsen/soloisti;11;;Jeongyeon;TWICEn jäsen. (트와이스);
+다현;;jäsen/soloisti;11;;Dahyun;TWICEn jäsen. (트와이스);
+채영;;jäsen/soloisti;11;;Chaeyoung;TWICEn jäsen. (트와이스);
+방찬;;jäsen/soloisti;13;;Bang Chan;Stray Kidsin johtaja ja tuottaja (3RACHA). (스트레이 키즈);
+리노;;jäsen/soloisti;12;;Lee Know;Stray Kidsin jäsen. (스트레이 키즈);
+창빈;;jäsen/soloisti;12;;Changbin;Stray Kidsin räppäri ja tuottaja (3RACHA). (스트레이 키즈);
+현진;;jäsen/soloisti;14;;Hyunjin;Stray Kidsin jäsen. (스트레이 키즈);
+한;;jäsen/soloisti;13;;Han;Stray Kidsin jäsen ja tuottaja (3RACHA). (스트레이 키즈);
+필릭스;;jäsen/soloisti;14;;Felix;Stray Kidsin australialais-korealainen jäsen. (스트레이 키즈);
+승민;;jäsen/soloisti;11;;Seungmin;Stray Kidsin vokalisti. (스트레이 키즈);
+아이엔;;jäsen/soloisti;11;;I.N;Stray Kidsin nuorin jäsen. (스트레이 키즈);
+에스쿱스;;jäsen/soloisti;11;;S.Coups;SEVENTEENin yleisjohtaja. (세븐틴);
+정한;;jäsen/soloisti;12;;Jeonghan;SEVENTEENin jäsen. (세븐틴);
+호시;;jäsen/soloisti;13;;Hoshi;SEVENTEENin performanssitiimin johtaja. (세븐틴);
+우지;;jäsen/soloisti;13;;Woozi;SEVENTEENin päätoiminen tuottaja. (세븐틴);
+민규;;jäsen/soloisti;13;;Mingyu;SEVENTEENin jäsen. (세븐틴);
+도겸;;jäsen/soloisti;11;;DK;SEVENTEENin päävokalisti. (세븐틴);
+승관;;jäsen/soloisti;12;;Seungkwan;SEVENTEENin päävokalisti. (세븐틴);
+아이린;;jäsen/soloisti;13;;Irene;Red Velvetin johtaja. (레드벨벳);
+슬기;;jäsen/soloisti;13;;Seulgi;Red Velvetin jäsen. (레드벨벳);
+웬디;;jäsen/soloisti;13;;Wendy;Red Velvetin päävokalisti. (레드벨벳);
+조이;;jäsen/soloisti;13;;Joy;Red Velvetin jäsen ja näyttelijä. (레드벨벳);
+예리;;jäsen/soloisti;11;;Yeri;Red Velvetin nuorin jäsen. (레드벨벳);
+예지;;jäsen/soloisti;12;;Yeji;ITZYn johtaja. (있지);
+리아;;jäsen/soloisti;11;;Lia;ITZYn päävokalisti. (있지);
+류진;;jäsen/soloisti;12;;Ryujin;ITZYn jäsen. (있지);
+채령;;jäsen/soloisti;11;;Chaeryeong;ITZYn jäsen. (있지);
+유나;;jäsen/soloisti;12;;Yuna;ITZYn nuorin jäsen. (있지);
+윤아;;jäsen/soloisti;10;;Yunah;ILLIT-tyttöryhmän jäsen. (아일릿);
+민주;;jäsen/soloisti;11;;Minju;ILLIT-tyttöryhmän jäsen. (아일릿);
+모카;境萌花;jäsen/soloisti;11;;Moka;ILLIT-tyttöryhmän japanilainen jäsen. Oikea nimi: Sakai Moka. (아일릿);
+원희;;jäsen/soloisti;11;;Wonhee;ILLIT-tyttöryhmän jäsen. (아일릿);
+이로하;外園いろは;jäsen/soloisti;10;;Iroha;ILLIT-tyttöryhmän japanilainen nuorin jäsen. Oikea nimi: Hokazono Iroha. (아일릿);
+해원;;jäsen/soloisti;12;;Haewon;NMIXXin johtaja. (엔믹스);
+설윤;;jäsen/soloisti;12;;Sullyoon;NMIXXin jäsen. (엔믹스);
+릴리;;jäsen/soloisti;11;;Lily;NMIXXin päävokalisti. (엔믹스);
+연준;;jäsen/soloisti;13;;Yeonjun;TXT:n jäsen. (투모로우바이투게더);
+수빈;;jäsen/soloisti;12;;Soobin;TXT:n johtaja. (투모로우바이투게더);
+범규;;jäsen/soloisti;11;;Beomgyu;TXT:n jäsen. (투모로우바이투게더);
+홍중;;jäsen/soloisti;11;;Hongjoong;ATEEZin kapteeni. (에이티즈);
+산;;jäsen/soloisti;12;;San;ATEEZin jäsen. (에이티즈);
+성화;;jäsen/soloisti;11;;Seonghwa;ATEEZin jäsen. (에이티즈);
+정원;;jäsen/soloisti;11;;Jungwon;ENHYPENin johtaja. (엔하이픈);
+희승;;jäsen/soloisti;11;;Heeseung;ENHYPENin jäsen. (엔하이픈);
+선우;;jäsen/soloisti;11;;Sunoo;ENHYPENin jäsen. (엔하이픈);
+니키;西村力;jäsen/soloisti;11;;Ni-ki;ENHYPENin japanilainen nuorin jäsen. Oikea nimi: Nishimura Riki. (엔하이픈);
+원빈;;jäsen/soloisti;12;;Wonbin;RIIZEn jäsen. (라이즈);
+쇼타로;大﨑将太郎;jäsen/soloisti;11;;Shotaro;RIIZEn japanilainen jäsen. Oikea nimi: Osaki Shotaro. (라이즈);
+성찬;;jäsen/soloisti;11;;Sungchan;RIIZEn jäsen. (라이즈);
+디오;;jäsen/soloisti;12;;D.O.;EXOn päävokalisti ja näyttelijä. (엑소);
+찬열;;jäsen/soloisti;11;;Chanyeol;EXOn jäsen. (엑소);
+세훈;;jäsen/soloisti;11;;Sehun;EXOn nuorin jäsen. (엑소);
+키;;jäsen/soloisti;13;;Key;SHINeen jäsen ja viihdeohjelmatähti. (샤이니);
+민호;;jäsen/soloisti;12;;Minho;SHINeen jäsen ja näyttelijä. (샤이니);
+온유;;jäsen/soloisti;12;;Onew;SHINeen johtaja. (샤이니);
+나띠;;jäsen/soloisti;11;;Natty;KISS OF LIFEn thaimaalainen jäsen. (키스오브라이프);
+쥴리;;jäsen/soloisti;10;;Julie;KISS OF LIFEn johtaja. (키스오브라이프);
+벨;;jäsen/soloisti;10;;Belle;KISS OF LIFEn jäsen. (키스오브라이프);
+하늘;;jäsen/soloisti;9;;Haneul;KISS OF LIFEn nuorin jäsen. (키스오브라이프);
 수민;;jäsen/soloisti;26;;Sumin;STAYC (스테이씨) -tyttöryhmän johtaja ja räppäri.;
 시은;;jäsen/soloisti;27;;Sieun;STAYC (스테이씨) -tyttöryhmän päävokalisti.;
 아이사;;jäsen/soloisti;26;;ISA;STAYC (스테이씨) -tyttöryhmän vokalisti.;
